@@ -1,0 +1,35 @@
+MIT License — Public Verification Scripts & Benchmark Documentation
+
+Copyright (c) 2026 AXONPHYX
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the verification scripts (`scripts/`) and benchmark documentation (`README.md`,
+`demos/**/*.md`) in this public showcase repository (the "Showcase Materials"),
+to deal in the Showcase Materials without restriction, including without
+limitation the rights to use, copy, modify, merge, publish, distribute,
+sublicense, and/or sell copies of the Showcase Materials, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Showcase Materials.
+
+THE SHOWCASE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES
+OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SHOWCASE MATERIALS.
+
+---
+
+Upstream CAD Provenance & Third-Party Notices:
+- Benchmark 1 mesh derives from the modular orthopedic hip stem CAD geometry
+  published by the University of Navarra on Zenodo under CC-BY-4.0:
+  https://doi.org/10.5281/zenodo.19084723
+- Benchmark 2 mesh derives from the multi-port flanged manifold CAD assembly:
+  https://github.com/Parsahm86/Multi-port-Flanged-Manifold-solidworks
+- The AXONPHYX solver engine binaries, brand trademarks, and logo artwork
+  (`assets/axonphyx-*.png`) remain the property of AXONPHYX. This repository
+  contains public FEA benchmark decks, verification certificates, and
+  read-only checksum inspection tools only.

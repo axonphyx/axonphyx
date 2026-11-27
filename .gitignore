@@ -1,0 +1,47 @@
+# Python / runtime artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# Compiled binaries & solver artifacts (strictly excluded from public showcase)
+*.so
+*.pyd
+*.dll
+*.dylib
+*.c
+*.o
+
+# Neural weights, datasets & raw CAD geometry
+*.eqx
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.h5
+*.hdf5
+*.pkl
+*.step
+*.stp
+
+# Local solver run outputs (CalculiX / LS-DYNA)
+*.frd
+*.dat
+*.sta
+*.cvg
+*.12d
+*.rout
+*.eig
+d3plot*
+d3hsp
+messag
+glstat
+matsum
+
+# Environment & credentials
+.env
+.env.*
+*.pem
+*.key
