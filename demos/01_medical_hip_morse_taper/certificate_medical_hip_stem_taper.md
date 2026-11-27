@@ -8,7 +8,7 @@
 - **Disjoint calibration/test split SHA-256:** `dec503237f9f6750a0142ef851de406c19451655eb39a344312e2cea7d56863e`
 - **Certificate JSON SHA-256:** `8ad345c96f6751feef85bda0ad1fe9301d675072d2454a346e39a89d4036638c`
 - **Upstream CAD source (`.step`):** `medical_hip_stem_taper.step` (SHA-256: `e1af9605341cc204c9cba56d0f96553f7ddb56ce97a8b2334f3fc2e3bc81ca8e`)
-- **Volumetric mesh:** `C3D10` — `12304` nodes, `7073` elements, $h_{\max} = 1.0\;\text{mm}$
+- **Volumetric mesh:** `C3D10` — `12304` nodes, `7073` elements, h<sub>max</sub> = 1.0 mm
 
 ## Verification-Required Diagnostics
 - `V50_OOD_GEOM_FEATURE: g=1.067 outside [1.099, 1.337]`
@@ -23,8 +23,8 @@
 | `peak_force_n` | 5358.654843159281 | ±58.069155003272044 | [5300.9003126161515, 5417.038622622696] | 1.08% | 100.0% Held-out (n=50) |
 
 ## Fracture & NASGRO Fatigue Criteria (ΔK₁)
-- $K_{\text{eq}} = 11.4824\;\text{MPa}\sqrt{\text{m}}$ vs $K_{\text{Ic}} = 65.0\;\text{MPa}\sqrt{\text{m}}$
-- Applied range vs threshold: $\Delta K_{\text{app}} = 10.3341\;\text{MPa}\sqrt{\text{m}}$ vs $\Delta K_{\text{th}}(R) = 2.8511\;\text{MPa}\sqrt{\text{m}}$ (material $R \to 1$ parameter $\Delta K_1 = 2.2\;\text{MPa}\sqrt{\text{m}}$)
+- K<sub>eq</sub> = 11.4824 MPa√m vs K<sub>Ic</sub> = 65.0 MPa√m
+- Applied range vs threshold: ΔK<sub>app</sub> = 10.3341 MPa√m vs ΔK<sub>th</sub>(R) = 2.8511 MPa√m (material R → 1 parameter ΔK<sub>1</sub> = 2.2 MPa√m)
 - Active propagation: `True` • Unstable fracture: `False`
 
 ## Applied Boundary Conditions (B-Rep)

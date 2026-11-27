@@ -1,6 +1,6 @@
 # AXONPHYX Public Benchmark V&V Audit Summary
 
-All volumetric `C3D10` meshes, field outputs, weak PDE residuals ($R_{\text{PDE}}$), conformal intervals ($\hat{y} \pm q_{95\%}$), and CalculiX 2.21 cross-checks recorded below originate from live execution on an air-gapped workstation equipped with an 8 GB NVIDIA Quadro M4000 GPU. No synthetic overrides or forced certification flags were used.
+All volumetric `C3D10` meshes, field outputs, weak PDE residuals (R<sub>PDE</sub>), conformal intervals (ŷ ± q<sub>95%</sub>), and CalculiX 2.21 cross-checks recorded below originate from live execution on an air-gapped workstation equipped with an 8 GB NVIDIA Quadro M4000 GPU. No synthetic overrides or forced certification flags were used.
 
 ## Benchmark Summary Table
 
@@ -8,18 +8,18 @@ All volumetric `C3D10` meshes, field outputs, weak PDE residuals ($R_{\text{PDE}
 | :--- | :---: | :---: |
 | Element type | Quadratic `C3D10` | Quadratic `C3D10` |
 | Mesh size (nodes / elements) | 12,304 / 7,073 | 14,945 / 7,903 |
-| Target mesh size $h_{\max}$ | $1.0\text{ mm}$ | $1.2\text{ mm}$ ($0.4\text{ mm}$ ports) |
-| Minimum Jacobian $\det(J)$ | $5.405 \times 10^{-5} > 0$ | $4.511 \times 10^{-2} > 0$ |
-| Weak PDE residual $R_{\text{PDE,max}}$ | `0.0112` (limit $\le 0.05$) | `0.0147` (limit $\le 0.05$) |
-| Peak Von Mises stress $\sigma_{\text{vm,max}}$ | `148.6 MPa` ($3.47\text{ kN}$ gait load) | `158.0 MPa` |
-| Contact pressure $p_c$ / micro-slip $s_{\text{slip}}$ | `181.3 MPa` / `49.7 µm` | `40.1 MPa` / `19.0 µm` |
-| Peak temperature $T_{\max}$ | — (isothermal mechanical) | `354.3 K` ($t = 4.0\text{ s}$) |
-| Fracture / sealing criterion | $K_I / K_{\text{Ic}} = 11.5 / 65.0$, $\Delta K_{\text{app}} / \Delta K_{\text{th}} = 10.33 / 2.85\text{ MPa}\sqrt{\text{m}}$ | $p_{c,95\%}^- = 40.08\text{ MPa} \ge 35.0\text{ MPa}$ (**SEALED**) |
+| Target mesh size h<sub>max</sub> | 1.0 mm | 1.2 mm (0.4 mm ports) |
+| Minimum Jacobian det(J) | 5.405 × 10<sup>−5</sup> > 0 | 4.511 × 10<sup>−2</sup> > 0 |
+| Weak PDE residual R<sub>PDE,max</sub> | `0.0112` (limit ≤ 0.05) | `0.0147` (limit ≤ 0.05) |
+| Peak Von Mises stress σ<sub>vm,max</sub> | `148.6 MPa` (3.47 kN gait load) | `158.0 MPa` |
+| Contact pressure p<sub>c</sub> / micro-slip s<sub>slip</sub> | `181.3 MPa` / `49.7 µm` | `40.1 MPa` / `19.0 µm` |
+| Peak temperature T<sub>max</sub> | — (isothermal mechanical) | `354.3 K` (t = 4.0 s) |
+| Fracture / sealing criterion | K<sub>I</sub> / K<sub>Ic</sub> = 11.5 / 65.0, ΔK<sub>app</sub> / ΔK<sub>th</sub> = 10.33 / 2.85 MPa√m | p<sub>c,95%</sub><sup>−</sup> = 40.08 MPa ≥ 35.0 MPa (**SEALED**) |
 | Credibility & UQ verdict (ASME V&V 40) | `VERIFICATION_REQUIRED` (OOD geometry guard) | `VERIFICATION_REQUIRED` (OOD load/geometry guard) |
 
 ## Out-of-Domain Safety Behavior & Closed-Loop Active Learning
 
-Both benchmark assemblies use complex multi-surface B-Rep CAD geometries outside the calibration envelope of standard cylindrical strata. Rather than extrapolating silently, the ASME V&V 40 conformal monitor flags both runs as `VERIFICATION_REQUIRED` with explicit geometric and load diagnostics while still satisfying weak equilibrium ($R_{\text{PDE,max}} < 0.02$). Out-of-domain cases can trigger an automated CalculiX / `code_aster` reference solve followed by continuous low-rank (LoRA) adapter updates. Samples used for LoRA fine-tuning are strictly excluded from the held-out conformal calibration split (`n = 50`) to preserve exchangeability.
+Both benchmark assemblies use complex multi-surface B-Rep CAD geometries outside the calibration envelope of standard cylindrical strata. Rather than extrapolating silently, the ASME V&V 40 conformal monitor flags both runs as `VERIFICATION_REQUIRED` with explicit geometric and load diagnostics while still satisfying weak equilibrium (R<sub>PDE,max</sub> < 0.02). Out-of-domain cases can trigger an automated CalculiX / `code_aster` reference solve followed by continuous low-rank (LoRA) adapter updates. Samples used for LoRA fine-tuning are strictly excluded from the held-out conformal calibration split (`n = 50`) to preserve exchangeability.
 
 ## Measured Execution Times (Quadro M4000 8 GB, `C3D10`)
 
@@ -33,7 +33,7 @@ Both benchmark assemblies use complex multi-surface B-Rep CAD geometries outside
 
 ## Independent Reference Solver Cross-Check
 
-- **Short-transient thermal reference validation (`316L`, CalculiX 2.21):** On a dedicated short-transient thermal validation case (distinct from the full $t = 4.0\text{ s}$, $T_{\text{fluid}} = 355\text{ K}$ demonstrator run that reaches $354.3\text{ K}$), peak wall temperature matched CalculiX 2.21 with `0.0%` relative discrepancy (`297.9985 K` vs. `297.9985 K`, weak equilibrium residual $R_{\text{PDE,max}} = 0.0145$).
+- **Short-transient thermal reference validation (`316L`, CalculiX 2.21):** On a dedicated short-transient thermal validation case (distinct from the full t = 4.0 s, T<sub>fluid</sub> = 355 K demonstrator run that reaches 354.3 K), peak wall temperature matched CalculiX 2.21 with `0.0%` relative discrepancy (`297.9985 K` vs. `297.9985 K`, weak equilibrium residual R<sub>PDE,max</sub> = 0.0145).
 - **Exported FEA decks:** Both benchmarks include CalculiX 2.21-verified `.inp` (`C3D10` standard node order, `*SURFACE`, `*DSLOAD`, `*FILM`, `*COUPLED TEMPERATURE-DISPLACEMENT`) and LS-DYNA `.k` decks verified against `demos/SHA256SUMS.txt` via `python3 scripts/verify_benchmarks.py`.
 
 ## Workstation Hardware Footprint

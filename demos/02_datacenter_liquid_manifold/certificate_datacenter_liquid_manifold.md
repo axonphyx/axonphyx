@@ -8,7 +8,7 @@
 - **Disjoint calibration/test split SHA-256:** `dec503237f9f6750a0142ef851de406c19451655eb39a344312e2cea7d56863e`
 - **Certificate JSON SHA-256:** `038e1d596985f24db6e78f4c4e466b64b054f74bc39e172c6296d0fa96e95a89`
 - **Upstream CAD source (`.step`):** `datacenter_liquid_manifold.step` (SHA-256: `20531e4ffb712abff7eeaf4289f58453952050dbf20317ddb5f7bc08b4c46074`)
-- **Volumetric mesh:** `C3D10` — `14945` nodes, `7903` elements, $h_{\max} = 1.2\;\text{mm}$
+- **Volumetric mesh:** `C3D10` — `14945` nodes, `7903` elements, h<sub>max</sub> = 1.2 mm
 
 ## Verification-Required Diagnostics
 - `V50_OOD_LOAD_FEATURE: load=0.052 outside [0.080, 0.222]`
@@ -24,7 +24,7 @@
 
 ## 95% Conformal Sealing Guarantee (Mortar Contact)
 - Mean contact pressure: `40.111 MPa`
-- 95% conformal lower bound $p_{c,95\%}^-$: `40.082 MPa` (required $\ge 35.0\;\text{MPa}$)
+- 95% conformal lower bound p<sub>c,95%</sub><sup>−</sup>: `40.082 MPa` (required ≥ 35.0 MPa)
 - Sealed at 95% confidence: `True`
 
 ## Applied Boundary Conditions (B-Rep)
