@@ -1,287 +1,333 @@
 #!/usr/bin/env python3
-"""Closed-form analytical verification benchmarks against CalculiX (ccx).
+"""Independent verification of AXONPHYX live outputs against closed-form solutions and CalculiX (ccx).
 
-Verifies three canonical thermomechanical problems with exact analytical solutions
-using Python 3 standard library + CalculiX (ccx):
-  1. Thick-walled Lame cylinder under internal pressure (radial u_r and hoop stress)
-  2. 1D semi-infinite transient heat conduction with Robin convection (erfc exact)
-  3. 3D cantilever beam in bending (Timoshenko deflection)
+Uses Python 3 standard library + CalculiX (`ccx`) only (no proprietary code, no third-party packages).
+Re-runs all 5 exported decks in `demos/03_verification_suite/` with `/usr/bin/ccx` and verifies
+AXONPHYX's live solver outputs (`*_axonphyx.json`) against exact closed-form theory and `ccx`:
+  1. Thick-walled Lame elastic cylinder (C3D8, 316L, plane strain) -> AXONPHYX vs Exact vs ccx
+  2. 1D semi-infinite transient Robin conduction (C3D8, 316L, erfc) -> AXONPHYX vs Exact vs ccx
+  3. 3D cantilever beam in bending (C3D10 quadratic, Ti-6Al-4V)    -> AXONPHYX vs Timoshenko vs ccx
+  4. 2-body non-conforming frictional shrink-fit contact (mu=0.15) -> AXONPHYX Dual-Mortar vs Exact Lame vs ccx *CONTACT PAIR
+  5. Elastoplastic thick-walled 316L cylinder (*PLASTIC Voce)      -> AXONPHYX J2 Voce vs ccx *PLASTIC (u, sigma_vm, PEEQ)
 """
 from __future__ import annotations
 
+import json
 import math
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
-
-def _run_ccx(td: Path, stem: str, inp_text: str) -> Path:
-    (td / f"{stem}.inp").write_text(inp_text, encoding="utf-8")
-    env = dict(os.environ, OMP_NUM_THREADS="2")
-    proc = subprocess.run(["ccx", stem], cwd=td, env=env, capture_output=True, text=True, timeout=60)
-    if proc.returncode != 0:
-        raise RuntimeError(f"ccx failed on {stem} (rc={proc.returncode}):\n{proc.stdout[-500:]}")
-    return td / f"{stem}.dat"
+SUITE_DIR = Path(__file__).resolve().parents[1] / "demos" / "03_verification_suite"
 
 
-def _parse_dat_u_nt(dat_path: Path, n_nodes: int) -> tuple[list[tuple[float, float, float]], list[float]]:
-    u = [(0.0, 0.0, 0.0)] * n_nodes
-    nt = [0.0] * n_nodes
+def _parse_inp_nodes_elems(inp_path: Path) -> tuple[list[tuple[float, float, float]], list[list[int]]]:
+    nodes: list[tuple[float, float, float]] = []
+    elems: list[list[int]] = []
     mode = ""
-    for line in dat_path.read_text(encoding="utf-8", errors="replace").splitlines():
-        lo = line.lower()
-        if "displacements (vx,vy,vz)" in lo:
-            mode = "U"
+    for raw in inp_path.read_text(encoding="utf-8").splitlines():
+        s = raw.strip()
+        if not s or s.startswith("**"):
             continue
-        if "temperatures for set" in lo:
-            mode = "NT"
+        if s.startswith("*"):
+            up = s.upper()
+            if up.startswith("*NODE") and not up.startswith("*NODE PRINT") and not up.startswith("*NODE FILE"):
+                mode = "NODE"
+            elif up.startswith("*ELEMENT"):
+                mode = "ELEM"
+            else:
+                mode = ""
             continue
-        toks = line.split()
-        if mode == "U" and len(toks) == 4 and toks[0].isdigit():
-            u[int(toks[0]) - 1] = (float(toks[1]), float(toks[2]), float(toks[3]))
-        elif mode == "NT" and len(toks) == 2 and toks[0].isdigit():
-            nt[int(toks[0]) - 1] = float(toks[1])
-    return u, nt
+        parts = [p.strip() for p in s.split(",") if p.strip()]
+        if mode == "NODE" and len(parts) >= 4:
+            nodes.append((float(parts[1]), float(parts[2]), float(parts[3])))
+        elif mode == "ELEM" and len(parts) >= 5:
+            elems.append([int(v) - 1 for v in parts[1:]])
+    return nodes, elems
 
 
-def bench_lame_cylinder(td: Path) -> bool:
-    """Quarter-sector thick-walled cylinder (plane strain, R_i=20 mm, R_o=40 mm, p_i=100 MPa)."""
-    ri, ro, hz = 20.0, 40.0, 5.0
-    E, nu, pi = 193000.0, 0.30, 100.0
-    nr, nt, nz = 12, 16, 1
+def _run_ccx_deck(inp_path: Path, n_nodes: int, n_elems: int) -> dict:
+    with tempfile.TemporaryDirectory(prefix=f"axonphyx_v03_{inp_path.stem}_") as td:
+        td_p = Path(td)
+        stem = inp_path.stem
+        shutil.copy2(inp_path, td_p / f"{stem}.inp")
+        env = dict(os.environ, OMP_NUM_THREADS="2")
+        proc = subprocess.run(["ccx", stem], cwd=td_p, env=env, capture_output=True, text=True, timeout=120)
+        if proc.returncode != 0 or "Job finished" not in proc.stdout:
+            raise RuntimeError(f"ccx failed on {stem} (rc={proc.returncode}):\n{proc.stdout[-500:]}")
+        if "*ERROR" in proc.stdout:
+            raise RuntimeError(f"ccx reported *ERROR on {stem}:\n{proc.stdout[-500:]}")
 
-    nodes = []
-    idx_map = {}
-    nid = 1
-    for iz in range(nz + 1):
-        z = hz * iz / nz
-        for it in range(nt + 1):
-            th = (0.5 * math.pi) * it / nt
-            for ir in range(nr + 1):
-                r = ri + (ro - ri) * ir / nr
-                nodes.append((nid, r * math.cos(th), r * math.sin(th), z, r, ir, it, iz))
-                idx_map[(ir, it, iz)] = nid
-                nid += 1
+        dat_text = (td_p / f"{stem}.dat").read_text(encoding="utf-8", errors="replace")
+        u = [(0.0, 0.0, 0.0)] * n_nodes
+        nt = [0.0] * n_nodes
+        s_acc = [[0.0] * 6 for _ in range(n_elems)]
+        s_cnt = [0] * n_elems
+        peeq_acc = [0.0] * n_elems
+        peeq_cnt = [0] * n_elems
+        cf_vectors: list[tuple[float, float, float]] = []
+        mode = ""
+        dat_lines = dat_text.splitlines()
+        for idx_l, line in enumerate(dat_lines):
+            lo = line.lower()
+            if "total surface force" in lo:
+                mode = ""
+                for off in (1, 2, 3):
+                    if idx_l + off < len(dat_lines):
+                        ps = dat_lines[idx_l + off].split()
+                        if len(ps) >= 3:
+                            try:
+                                cf_vectors.append((float(ps[0]), float(ps[1]), float(ps[2])))
+                                break
+                            except ValueError:
+                                continue
+                continue
+            if "displacements (vx,vy,vz)" in lo:
+                mode = "U"
+                u = [(0.0, 0.0, 0.0)] * n_nodes
+                continue
+            if "temperatures for set" in lo:
+                mode = "NT"
+                nt = [0.0] * n_nodes
+                continue
+            if "stresses (elem, integ.pnt." in lo:
+                mode = "S"
+                s_acc = [[0.0] * 6 for _ in range(n_elems)]
+                s_cnt = [0] * n_elems
+                continue
+            if "equivalent plastic strain" in lo:
+                mode = "PEEQ"
+                peeq_acc = [0.0] * n_elems
+                peeq_cnt = [0] * n_elems
+                continue
+            toks = line.split()
+            if not toks:
+                continue
+            if mode == "U" and len(toks) == 4 and toks[0].isdigit():
+                u[int(toks[0]) - 1] = (float(toks[1]), float(toks[2]), float(toks[3]))
+            elif mode == "NT" and len(toks) == 2 and toks[0].isdigit():
+                nt[int(toks[0]) - 1] = float(toks[1])
+            elif mode == "S" and len(toks) == 8 and toks[0].isdigit():
+                ei = int(toks[0]) - 1
+                for k in range(6):
+                    s_acc[ei][k] += float(toks[2 + k])
+                s_cnt[ei] += 1
+            elif mode == "PEEQ" and len(toks) == 3 and toks[0].isdigit():
+                ei = int(toks[0]) - 1
+                peeq_acc[ei] += float(toks[2])
+                peeq_cnt[ei] += 1
 
-    elems = []
-    inner_faces = []
-    eid = 1
-    for iz in range(nz):
-        for it in range(nt):
-            for ir in range(nr):
-                n1 = idx_map[(ir, it, iz)]
-                n2 = idx_map[(ir + 1, it, iz)]
-                n3 = idx_map[(ir + 1, it + 1, iz)]
-                n4 = idx_map[(ir, it + 1, iz)]
-                n5 = idx_map[(ir, it, iz + 1)]
-                n6 = idx_map[(ir + 1, it, iz + 1)]
-                n7 = idx_map[(ir + 1, it + 1, iz + 1)]
-                n8 = idx_map[(ir, it + 1, iz + 1)]
-                elems.append((eid, n1, n2, n3, n4, n5, n6, n7, n8))
-                if ir == 0:
-                    # Face S6 in CalculiX C3D8 is (n1, n4, n8, n5)
-                    inner_faces.append((eid, "P6"))
-                eid += 1
+        s_el = [[s_acc[e][k] / max(s_cnt[e], 1) for k in range(6)] for e in range(n_elems)]
+        peeq_el = [peeq_acc[e] / max(peeq_cnt[e], 1) for e in range(n_elems)]
+        return {
+            "u": u,
+            "nt": nt,
+            "s_el": s_el,
+            "peeq_el": peeq_el,
+            "cf_last": cf_vectors[-1] if cf_vectors else (0.0, 0.0, 0.0),
+        }
 
-    sym_y = [n[0] for n in nodes if n[6] == 0]
-    sym_x = [n[0] for n in nodes if n[6] == nt]
-    lines = ["*HEADING", "LAME_CYLINDER", "*NODE, NSET=NALL"]
-    for n in nodes:
-        lines.append(f"{n[0]}, {n[1]:.9e}, {n[2]:.9e}, {n[3]:.9e}")
-    lines.append("*ELEMENT, TYPE=C3D8, ELSET=EALL")
-    for e in elems:
-        lines.append(", ".join(str(v) for v in e))
-    lines.append("*NSET, NSET=SYMY")
-    for k in range(0, len(sym_y), 12):
-        lines.append(", ".join(str(v) for v in sym_y[k:k + 12]))
-    lines.append("*NSET, NSET=SYMX")
-    for k in range(0, len(sym_x), 12):
-        lines.append(", ".join(str(v) for v in sym_x[k:k + 12]))
-    lines.extend([
-        "*MATERIAL, NAME=MAT1", "*ELASTIC", f"{E:.6f}, {nu:.6f}",
-        "*SOLID SECTION, ELSET=EALL, MATERIAL=MAT1",
-        "*BOUNDARY", "SYMY, 2, 2, 0.0", "SYMX, 1, 1, 0.0", "NALL, 3, 3, 0.0",
-        "*STEP", "*STATIC", "*DLOAD",
-    ])
-    for eid_f, pface in inner_faces:
-        lines.append(f"{eid_f}, {pface}, {pi:.6f}")
-    lines.extend(["*NODE PRINT, NSET=NALL", "U", "*END STEP"])
 
-    dat = _run_ccx(td, "lame_cyl", "\n".join(lines) + "\n")
-    u_ccx, _ = _parse_dat_u_nt(dat, len(nodes))
+def _rel_l2_1d(a: list[float], b: list[float]) -> float:
+    err = sum((x - y) ** 2 for x, y in zip(a, b))
+    ref = sum(y ** 2 for y in b)
+    return math.sqrt(err / max(ref, 1e-30))
 
-    # Plane-strain Lame exact radial displacement: u_r(r) = ((1+nu)*pi*ri^2 / (E*(ro^2 - ri^2))) * ((1-2*nu)*r + ro^2/r)
+
+def _rel_l2_vec3(a: list, b: list) -> float:
+    err = sum((x[0] - y[0]) ** 2 + (x[1] - y[1]) ** 2 + (x[2] - y[2]) ** 2 for x, y in zip(a, b))
+    ref = sum(y[0] ** 2 + y[1] ** 2 + y[2] ** 2 for y in b)
+    return math.sqrt(err / max(ref, 1e-30))
+
+
+def verify_01_lame_elastic() -> bool:
+    inp = SUITE_DIR / "01_lame_elastic_316l.inp"
+    ax = json.loads((SUITE_DIR / "01_lame_elastic_316l_axonphyx.json").read_text(encoding="utf-8"))
+    nodes, _ = _parse_inp_nodes_elems(inp)
+    ccx = _run_ccx_deck(inp, ax["n_nodes"], ax["n_elems"])
+    p = ax["params"]
+    ri, ro, E, nu, pi = p["R_i_mm"], p["R_o_mm"], p["E_mpa"], p["nu"], p["p_i_mpa"]
     pref = (1.0 + nu) * pi * (ri ** 2) / (E * (ro ** 2 - ri ** 2))
-    err_sq = 0.0
-    ref_sq = 0.0
-    for n in nodes:
-        ux, uy, _ = u_ccx[n[0] - 1]
-        r = n[4]
-        ur_ccx = (ux * n[1] + uy * n[2]) / r
-        ur_ex = pref * ((1.0 - 2.0 * nu) * r + (ro ** 2) / r)
-        err_sq += (ur_ccx - ur_ex) ** 2
-        ref_sq += ur_ex ** 2
-    rel_l2 = math.sqrt(err_sq / ref_sq)
-    print(f"[1/3] Thick-Walled Lame Cylinder (C3D8, R_i=20, R_o=40, p_i=100 MPa): rel_L2(u_r) = {rel_l2:.3%} -> {'PASS' if rel_l2 < 0.02 else 'FAIL'}")
-    return rel_l2 < 0.02
 
+    ur_ax, ur_ccx, ur_ex = [], [], []
+    for i, (x, y, _z) in enumerate(nodes):
+        r = math.hypot(x, y)
+        ua = ax["u_nodal_mm"][i]
+        uc = ccx["u"][i]
+        ur_ax.append((ua[0] * x + ua[1] * y) / r)
+        ur_ccx.append((uc[0] * x + uc[1] * y) / r)
+        ur_ex.append(pref * ((1.0 - 2.0 * nu) * r + (ro ** 2) / r))
 
-def bench_robin_erfc(td: Path) -> bool:
-    """1D semi-infinite transient conduction with Robin convection (316L, h=6500 W/m2K, t=4.0 s)."""
-    L, w = 40.0, 2.0
-    nx = 40
-    rho, cp, k_th = 7.99e-9, 5.0e8, 14.6  # mm-t-s-mW-K
-    h_mm = 6.5  # 6500 W/m2K = 6.5 mW/(mm2.K)
-    t0_k, t_inf, t_end = 293.0, 355.0, 4.0
-    alpha = k_th / (rho * cp)
-
-    nodes = []
-    idx_map = {}
-    nid = 1
-    for ix in range(nx + 1):
-        x = L * ix / nx
-        for iy in (0, 1):
-            for iz in (0, 1):
-                nodes.append((nid, x, w * iy, w * iz))
-                idx_map[(ix, iy, iz)] = nid
-                nid += 1
-    elems = []
-    for ix in range(nx):
-        n1 = idx_map[(ix, 0, 0)]
-        n2 = idx_map[(ix + 1, 0, 0)]
-        n3 = idx_map[(ix + 1, 1, 0)]
-        n4 = idx_map[(ix, 1, 0)]
-        n5 = idx_map[(ix, 0, 1)]
-        n6 = idx_map[(ix + 1, 0, 1)]
-        n7 = idx_map[(ix + 1, 1, 1)]
-        n8 = idx_map[(ix, 1, 1)]
-        elems.append((ix + 1, n1, n2, n3, n4, n5, n6, n7, n8))
-
-    lines = ["*HEADING", "ROBIN_1D_ERFC", "*NODE, NSET=NALL"]
-    for n in nodes:
-        lines.append(f"{n[0]}, {n[1]:.9e}, {n[2]:.9e}, {n[3]:.9e}")
-    lines.append("*ELEMENT, TYPE=C3D8, ELSET=EALL")
-    for e in elems:
-        lines.append(", ".join(str(v) for v in e))
-    lines.extend([
-        "*MATERIAL, NAME=S316L",
-        "*DENSITY", f"{rho:.8e}",
-        "*CONDUCTIVITY", f"{k_th:.8e}",
-        "*SPECIFIC HEAT", f"{cp:.8e}",
-        "*SOLID SECTION, ELSET=EALL, MATERIAL=S316L",
-        "*INITIAL CONDITIONS, TYPE=TEMPERATURE", f"NALL, {t0_k:.6f}",
-        "*STEP, INC=200",
-        "*HEAT TRANSFER, DIRECT", f"0.08, {t_end:.6f}",
-        "*FILM", f"1, F6, {t_inf:.6f}, {h_mm:.8e}",
-        "*NODE PRINT, NSET=NALL", "NT", "*END STEP",
-    ])
-    dat = _run_ccx(td, "robin_erfc", "\n".join(lines) + "\n")
-    _, nt_ccx = _parse_dat_u_nt(dat, len(nodes))
-
-    # Exact semi-infinite Robin solution (Carslaw & Jaeger):
-    # theta(x,t) = erfc(x/(2*sqrt(alpha*t))) - exp(h*x/k + h^2*alpha*t/k^2)*erfc(x/(2*sqrt(alpha*t)) + h*sqrt(alpha*t)/k)
-    s_at = math.sqrt(alpha * t_end)
-    biot_t = h_mm * s_at / k_th
-    err_sq = 0.0
-    ref_sq = 0.0
-    t_surf_ex = t0_k + (t_inf - t0_k) * (1.0 - math.exp(biot_t ** 2) * math.erfc(biot_t))
-    t_surf_ccx = nt_ccx[0]
-    for n in nodes:
-        x = n[1]
-        eta = x / (2.0 * s_at)
-        term2 = math.exp(h_mm * x / k_th + biot_t ** 2) * math.erfc(eta + biot_t)
-        dT_ex = (t_inf - t0_k) * (math.erfc(eta) - term2)
-        dT_num = nt_ccx[n[0] - 1] - t0_k
-        err_sq += (dT_num - dT_ex) ** 2
-        ref_sq += dT_ex ** 2
-    rel_l2 = math.sqrt(err_sq / ref_sq)
+    e_ax_ex = _rel_l2_1d(ur_ax, ur_ex)
+    e_ccx_ex = _rel_l2_1d(ur_ccx, ur_ex)
+    e_ax_ccx = _rel_l2_vec3(ax["u_nodal_mm"], ccx["u"])
+    ok = (e_ax_ex < 0.02) and (e_ccx_ex < 0.02) and (e_ax_ccx < 0.01)
     print(
-        f"[2/3] 1D Semi-Infinite Robin Conduction (316L, t=4 s, erfc): "
-        f"T_surf exact={t_surf_ex:.2f} K vs ccx={t_surf_ccx:.2f} K | rel_L2(T-T0) = {rel_l2:.3%} -> {'PASS' if rel_l2 < 0.02 else 'FAIL'}"
+        f"[1/5] Lame Elastic Cylinder (C3D8, 316L): "
+        f"AXONPHYX vs Exact={e_ax_ex:.3%} | ccx vs Exact={e_ccx_ex:.3%} | AXONPHYX vs ccx={e_ax_ccx:.3%} -> {'PASS' if ok else 'FAIL'}"
     )
-    return rel_l2 < 0.02
+    return ok
 
 
-def bench_cantilever_beam(td: Path) -> bool:
-    """3D cantilever beam (L=100 mm, b=10 mm, h=10 mm, tip shear F=1000 N) vs Timoshenko theory."""
-    L, b, h = 100.0, 10.0, 10.0
-    E, nu, F = 113800.0, 0.342, 1000.0
-    nx, ny, nz = 20, 2, 2
+def verify_02_robin_erfc() -> bool:
+    inp = SUITE_DIR / "02_robin_1d_erfc_316l.inp"
+    ax = json.loads((SUITE_DIR / "02_robin_1d_erfc_316l_axonphyx.json").read_text(encoding="utf-8"))
+    nodes, _ = _parse_inp_nodes_elems(inp)
+    ccx = _run_ccx_deck(inp, ax["n_nodes"], ax["n_elems"])
+    p = ax["params"]
+    alpha = p["k_w_mk"] / (p["rho_t_mm3"] * p["cp_mm2_s2k"])
+    h_mm = p["h_w_m2k"] * 1e-3
+    s_at = math.sqrt(alpha * p["t_end_s"])
+    biot = h_mm * s_at / p["k_w_mk"]
+    t0, tinf = p["T0_k"], p["T_inf_k"]
 
-    nodes = []
-    idx_map = {}
-    nid = 1
-    for ix in range(nx + 1):
-        for iy in range(ny + 1):
-            for iz in range(nz + 1):
-                nodes.append((nid, L * ix / nx, b * iy / ny, h * iz / nz, ix))
-                idx_map[(ix, iy, iz)] = nid
-                nid += 1
-    elems = []
-    eid = 1
-    for ix in range(nx):
-        for iy in range(ny):
-            for iz in range(nz):
-                elems.append((
-                    eid,
-                    idx_map[(ix, iy, iz)], idx_map[(ix + 1, iy, iz)],
-                    idx_map[(ix + 1, iy + 1, iz)], idx_map[(ix, iy + 1, iz)],
-                    idx_map[(ix, iy, iz + 1)], idx_map[(ix + 1, iy, iz + 1)],
-                    idx_map[(ix + 1, iy + 1, iz + 1)], idx_map[(ix, iy + 1, iz + 1)],
-                ))
-                eid += 1
+    dt_ax, dt_ccx, dt_ex = [], [], []
+    for i, (x, _y, _z) in enumerate(nodes):
+        eta = x / (2.0 * s_at)
+        term2 = math.exp(h_mm * x / p["k_w_mk"] + biot ** 2) * math.erfc(eta + biot)
+        dt_ex.append((tinf - t0) * (math.erfc(eta) - term2))
+        dt_ax.append(ax["T_nodal_k"][i] - t0)
+        dt_ccx.append(ccx["nt"][i] - t0)
 
-    fixed = [n[0] for n in nodes if n[4] == 0]
-    tip = [n[0] for n in nodes if n[4] == nx]
-    lines = ["*HEADING", "CANTILEVER_BEAM", "*NODE, NSET=NALL"]
-    for n in nodes:
-        lines.append(f"{n[0]}, {n[1]:.9e}, {n[2]:.9e}, {n[3]:.9e}")
-    lines.append("*ELEMENT, TYPE=C3D8I, ELSET=EALL")
-    for e in elems:
-        lines.append(", ".join(str(v) for v in e))
-    lines.append("*NSET, NSET=FIXED")
-    for k in range(0, len(fixed), 12):
-        lines.append(", ".join(str(v) for v in fixed[k:k + 12]))
-    lines.extend([
-        "*MATERIAL, NAME=TI64", "*ELASTIC", f"{E:.6f}, {nu:.6f}",
-        "*SOLID SECTION, ELSET=EALL, MATERIAL=TI64",
-        "*BOUNDARY", "FIXED, 1, 3, 0.0",
-        "*STEP", "*STATIC", "*CLOAD",
-    ])
-    for tn in tip:
-        lines.append(f"{tn}, 3, {-F / len(tip):.9e}")
-    lines.extend(["*NODE PRINT, NSET=NALL", "U", "*END STEP"])
+    e_ax_ex = _rel_l2_1d(dt_ax, dt_ex)
+    e_ccx_ex = _rel_l2_1d(dt_ccx, dt_ex)
+    e_ax_ccx = _rel_l2_1d(dt_ax, dt_ccx)
+    ok = (e_ax_ex < 0.02) and (e_ccx_ex < 0.02) and (e_ax_ccx < 0.01)
+    print(
+        f"[2/5] 1D Semi-Infinite Robin erfc (C3D8, 316L): T_surf AX={ax['T_nodal_k'][0]:.2f} K, ccx={ccx['nt'][0]:.2f} K, Exact={t0 + dt_ex[0]:.2f} K | "
+        f"AX vs Exact={e_ax_ex:.3%} | AX vs ccx={e_ax_ccx:.3%} -> {'PASS' if ok else 'FAIL'}"
+    )
+    return ok
 
-    dat = _run_ccx(td, "cantilever", "\n".join(lines) + "\n")
-    u_ccx, _ = _parse_dat_u_nt(dat, len(nodes))
-    uz_tip_ccx = sum(abs(u_ccx[tn - 1][2]) for tn in tip) / len(tip)
 
+def verify_03_cantilever_c3d10() -> bool:
+    inp = SUITE_DIR / "03_cantilever_timoshenko_c3d10.inp"
+    ax = json.loads((SUITE_DIR / "03_cantilever_timoshenko_c3d10_axonphyx.json").read_text(encoding="utf-8"))
+    ccx = _run_ccx_deck(inp, ax["n_nodes"], ax["n_elems"])
+    p = ax["params"]
+    L, b, h, E, nu, F = p["L_mm"], p["b_mm"], p["h_mm"], p["E_mpa"], p["nu"], p["F_n"]
     I = b * (h ** 3) / 12.0
     G = E / (2.0 * (1.0 + nu))
-    kappa = 5.0 / 6.0
-    uz_timoshenko = (F * (L ** 3)) / (3.0 * E * I) + (F * L) / (kappa * G * b * h)
-    rel_err = abs(uz_tip_ccx - uz_timoshenko) / uz_timoshenko
+    uz_ex = (F * (L ** 3)) / (3.0 * E * I) + (F * L) / ((5.0 / 6.0) * G * b * h)
+    tip0 = [tid - 1 for tid in ax["tip_node_ids_1based"]]
+    uz_ax = sum(abs(ax["u_nodal_mm"][i][2]) for i in tip0) / len(tip0)
+    uz_ccx = sum(abs(ccx["u"][i][2]) for i in tip0) / len(tip0)
+    e_ax_ex = abs(uz_ax - uz_ex) / uz_ex
+    e_ccx_ex = abs(uz_ccx - uz_ex) / uz_ex
+    e_ax_ccx = _rel_l2_vec3(ax["u_nodal_mm"], ccx["u"])
+    ok = (e_ax_ex < 0.03) and (e_ccx_ex < 0.03) and (e_ax_ccx < 0.01)
     print(
-        f"[3/3] 3D Cantilever Beam (C3D8I, L=100, 10x10 mm, F=1 kN): "
-        f"Timoshenko={uz_timoshenko:.4f} mm vs ccx={uz_tip_ccx:.4f} mm | rel_err = {rel_err:.3%} -> {'PASS' if rel_err < 0.03 else 'FAIL'}"
+        f"[3/5] 3D Cantilever Beam (C3D10, Ti-6Al-4V): uz_tip AX={uz_ax:.4f}, ccx={uz_ccx:.4f}, Timoshenko={uz_ex:.4f} mm | "
+        f"AX vs Exact={e_ax_ex:.3%} | AX vs ccx L2={e_ax_ccx:.3%} -> {'PASS' if ok else 'FAIL'}"
     )
-    return rel_err < 0.03
+    return ok
+
+
+def verify_04_shrink_fit_2body_contact() -> bool:
+    inp = SUITE_DIR / "04_shrink_fit_2body_contact.inp"
+    ax = json.loads((SUITE_DIR / "04_shrink_fit_2body_contact_axonphyx.json").read_text(encoding="utf-8"))
+    nodes, elems = _parse_inp_nodes_elems(inp)
+    ccx = _run_ccx_deck(inp, ax["n_nodes"], ax["n_elems"])
+    p = ax["params"]
+    fx, fy, _ = ccx["cf_last"]
+    pc_ccx = 0.5 * (abs(fx) + abs(fy)) / (p["R_c_mm"] * p["height_mm"])
+    pc_ax = float(ax["axonphyx_p_contact_mean_mpa"])
+    pc_ana = float(ax["analytical_lame_p_contact_mpa"])
+
+    e1 = int(ax["n_elems_liner"])
+    r_in, r_c, r_out, p_in = p["R_in_mm"], p["R_c_mm"], p["R_out_mm"], p["p_in_mpa"]
+    srr_ccx, stt_ccx, srr_ex, stt_ex = [], [], [], []
+    for e, en in enumerate(elems):
+        xc = sum(nodes[n][0] for n in en) / len(en)
+        yc = sum(nodes[n][1] for n in en) / len(en)
+        r = max(math.hypot(xc, yc), 1e-12)
+        ct, st = xc / r, yc / r
+        s = ccx["s_el"][e]
+        srr_ccx.append(s[0] * ct * ct + s[1] * st * st + 2.0 * s[3] * st * ct)
+        stt_ccx.append(s[0] * st * st + s[1] * ct * ct - 2.0 * s[3] * st * ct)
+        if e < e1:
+            a = (p_in * r_in ** 2 - pc_ana * r_c ** 2) / (r_c ** 2 - r_in ** 2)
+            b = (p_in - pc_ana) * (r_in ** 2 * r_c ** 2) / (r_c ** 2 - r_in ** 2)
+        else:
+            a = (pc_ana * r_c ** 2) / (r_out ** 2 - r_c ** 2)
+            b = pc_ana * (r_c ** 2 * r_out ** 2) / (r_out ** 2 - r_c ** 2)
+        srr_ex.append(a - b / (r * r))
+        stt_ex.append(a + b / (r * r))
+
+    def _ring_avg(vals: list[float]) -> list[float]:
+        out = [sum(vals[ir * 80 : (ir + 1) * 80]) / 80.0 for ir in range(5)]
+        out.extend(sum(vals[e1 + ir * 147 : e1 + (ir + 1) * 147]) / 147.0 for ir in range(6))
+        return out
+
+    e_ax_ana = abs(pc_ax - pc_ana) / pc_ana
+    e_ax_ccx_pc = abs(pc_ax - pc_ccx) / max(pc_ccx, 1e-9)
+    e_srr_ex = _rel_l2_1d(_ring_avg(ax["elem_sigma_rr_mpa"]), _ring_avg(srr_ex))
+    e_stt_ex = _rel_l2_1d(_ring_avg(ax["elem_sigma_tt_mpa"]), _ring_avg(stt_ex))
+    e_srr_ccx = _rel_l2_1d(_ring_avg(ax["elem_sigma_rr_mpa"]), _ring_avg(srr_ccx))
+    e_stt_ccx = _rel_l2_1d(_ring_avg(ax["elem_sigma_tt_mpa"]), _ring_avg(stt_ccx))
+    e_ax_ccx_u = _rel_l2_vec3(ax["u_nodal_mm"], ccx["u"])
+    ok = (
+        (e_ax_ana < 0.03)
+        and (e_ax_ccx_pc < 0.03)
+        and (e_srr_ex < 0.03)
+        and (e_stt_ex < 0.04)
+        and (e_srr_ccx < 0.05)
+        and (e_stt_ccx < 0.05)
+        and (e_ax_ccx_u < 0.05)
+    )
+    print(
+        f"[4/5] 2-Body Non-Conforming Frictional Contact (mu=0.15): p_c AX={pc_ax:.2f} MPa, ccx *CONTACT PAIR={pc_ccx:.2f} MPa, Lame={pc_ana:.2f} MPa | "
+        f"AX vs Lame (p_c={e_ax_ana:.2%}, srr={e_srr_ex:.2%}, stt={e_stt_ex:.2%}) | "
+        f"AX vs ccx (p_c={e_ax_ccx_pc:.2%}, srr={e_srr_ccx:.2%}, stt={e_stt_ccx:.2%}, L2(u)={e_ax_ccx_u:.2%}) -> {'PASS' if ok else 'FAIL'}"
+    )
+    return ok
+
+
+def verify_05_elastoplastic_lame_316l() -> bool:
+    inp = SUITE_DIR / "05_elastoplastic_lame_316l.inp"
+    ax = json.loads((SUITE_DIR / "05_elastoplastic_lame_316l_axonphyx.json").read_text(encoding="utf-8"))
+    ccx = _run_ccx_deck(inp, ax["n_nodes"], ax["n_elems"])
+    svm_ccx = [
+        math.sqrt(
+            0.5 * ((s[0] - s[1]) ** 2 + (s[1] - s[2]) ** 2 + (s[2] - s[0]) ** 2)
+            + 3.0 * (s[3] ** 2 + s[4] ** 2 + s[5] ** 2)
+        )
+        for s in ccx["s_el"]
+    ]
+    e_u = _rel_l2_vec3(ax["u_nodal_mm"], ccx["u"])
+    e_svm = _rel_l2_1d(ax["elem_sigma_vm_mpa"], svm_ccx)
+    e_peeq = _rel_l2_1d(ax["elem_peeq"], ccx["peeq_el"])
+    peeq_ax_max = max(ax["elem_peeq"])
+    peeq_ccx_max = max(ccx["peeq_el"])
+    y_ax = sum(1 for v in ax["elem_peeq"] if v > 1e-5)
+    y_ccx = sum(1 for v in ccx["peeq_el"] if v > 1e-5)
+    ok = (e_u < 0.02) and (e_svm < 0.02) and (e_peeq < 0.02) and (peeq_ax_max > 0.005)
+    print(
+        f"[5/5] Elastoplastic 316L Lame (*PLASTIC Voce, p_i=240 MPa): "
+        f"L2(u)={e_u:.3%} | L2(sigma_vm)={e_svm:.3%} | L2(PEEQ)={e_peeq:.3%} "
+        f"(PEEQ_max AX={peeq_ax_max:.5f} vs ccx={peeq_ccx_max:.5f}, yielded={y_ax}/{ax['n_elems']} vs {y_ccx}/{ax['n_elems']}) -> {'PASS' if ok else 'FAIL'}"
+    )
+    return ok
 
 
 def main() -> int:
     if not shutil.which("ccx"):
         print("ERROR: CalculiX ('ccx') not found in PATH.", file=sys.stderr)
         return 1
-    with tempfile.TemporaryDirectory(prefix="axonphyx_analytical_") as td:
-        td_path = Path(td)
-        ok = bench_lame_cylinder(td_path)
-        ok = bench_robin_erfc(td_path) and ok
-        ok = bench_cantilever_beam(td_path) and ok
+    if not SUITE_DIR.is_dir():
+        print(f"ERROR: Verification suite directory not found: {SUITE_DIR}", file=sys.stderr)
+        return 1
+    ok = verify_01_lame_elastic()
+    ok = verify_02_robin_erfc() and ok
+    ok = verify_03_cantilever_c3d10() and ok
+    ok = verify_04_shrink_fit_2body_contact() and ok
+    ok = verify_05_elastoplastic_lame_316l() and ok
     if ok:
-        print("\nALL 3 ANALYTICAL VERIFICATION BENCHMARKS PASSED.")
+        print("\nALL 5 AXONPHYX VERIFICATION BENCHMARKS (ANALYTICAL, 2-BODY CONTACT, ELASTOPLASTICITY) PASSED.")
         return 0
     return 1
 
