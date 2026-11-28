@@ -1,44 +1,56 @@
-# AXONPHYX Public Benchmark V&V Audit Summary
+# AXONPHYX Public Benchmark Verification & Parity Audit
 
-All volumetric `C3D10` meshes, field outputs, weak PDE residuals (R<sub>PDE</sub>), conformal intervals (ŷ ± q<sub>95%</sub>), and CalculiX 2.21 cross-checks recorded below originate from live execution on an air-gapped workstation equipped with an 8 GB NVIDIA Quadro M4000 GPU. No synthetic overrides or forced certification flags were used.
+> **Scope:** Automated numerical verification against CalculiX 2.21 and closed-form analytical solutions. This is a numerical verification study only — **no experimental validation** is claimed, and these reports are **not** formal ASME V&V 40 certifications.
 
-## Benchmark Summary Table
+All volumetric `C3D10` meshes, field arrays, weak PDE residuals (R<sub>PDE</sub> = ||r<sub>weak</sub>||<sub>2</sub> / ||f<sub>ext</sub>||<sub>2</sub>), and CalculiX 2.21 cross-checks recorded below originate from live execution on an air-gapped workstation equipped with an 8 GB NVIDIA Quadro M4000 GPU.
 
-| Metric | Benchmark 01 — Hip Morse Taper (`Ti-6Al-4V`) | Benchmark 02 — Direct-to-Chip Manifold (`316L`) |
+## 1. Apple-to-Apple Parity Against CalculiX 2.21 (`scripts/crosscheck_ccx.py`)
+
+Both exported decks run directly in `/usr/bin/ccx 2.21` (`EXIT = 0`, `0` errors, `0` warnings) using identical boundary conditions, loads, mesh ordering, and material properties:
+
+| Metric | Benchmark 01 — Hip Stem (`Ti-6Al-4V`) | Benchmark 02 — Cooling Manifold (`316L`) |
 | :--- | :---: | :---: |
-| Element type | Quadratic `C3D10` | Quadratic `C3D10` |
-| Mesh size (nodes / elements) | 12,304 / 7,073 | 14,945 / 7,903 |
+| Element type / mesh size | `C3D10` (`12,304` nodes / `7,073` elems) | `C3D10` (`14,945` nodes / `7,903` elems) |
 | Target mesh size h<sub>max</sub> | 1.0 mm | 1.2 mm (0.4 mm ports) |
 | Minimum Jacobian det(J) | 5.405 × 10<sup>−5</sup> > 0 | 4.511 × 10<sup>−2</sup> > 0 |
-| Weak PDE residual R<sub>PDE,max</sub> | `0.0112` (limit ≤ 0.05) | `0.0147` (limit ≤ 0.05) |
-| Peak Von Mises stress σ<sub>vm,max</sub> | `148.6 MPa` (3.47 kN gait load) | `158.0 MPa` |
-| Contact pressure p<sub>c</sub> / micro-slip s<sub>slip</sub> | `181.3 MPa` / `49.7 µm` | `40.1 MPa` / `19.0 µm` |
-| Peak temperature T<sub>max</sub> | — (isothermal mechanical) | `354.3 K` (t = 4.0 s) |
-| Fracture / sealing criterion | K<sub>I</sub> / K<sub>Ic</sub> = 11.5 / 65.0, ΔK<sub>app</sub> / ΔK<sub>th</sub> = 10.33 / 2.85 MPa√m | p<sub>c,95%</sub><sup>−</sup> = 40.08 MPa ≥ 35.0 MPa (**SEALED**) |
-| Credibility & UQ verdict (ASME V&V 40) | `VERIFICATION_REQUIRED` (OOD geometry guard) | `VERIFICATION_REQUIRED` (OOD load/geometry guard) |
+| Weak PDE residual R<sub>PDE,max</sub> (`||r_weak||₂ / ||f_ext||₂`) | `0.0149` (screening limit ≤ 0.05) | `0.000497` (10× tighter than 0.005) |
+| Displacement \|u\|<sub>max</sub> (AXONPHYX vs. `ccx`) | `0.87950 mm` vs. `0.87949 mm` | `0.05169 mm` vs. `0.05089 mm` |
+| **Relative `L2` error on `u` (all nodes)** | **`0.011%`** (corr `1.000000`) | **`1.690%`** (corr `0.999972`) |
+| Interior σ<sub>vm</sub> p99 (excl. clamped BCs) | `122.08 MPa` vs. `122.08 MPa` | `95.55 MPa` vs. `95.52 MPa` |
+| **Relative `L2` error on interior `σ_vm`** | **`0.038%`** (corr `1.000000`) | **`0.669%`** (corr `0.999905`) |
+| Peak temperature T<sub>max</sub> at t = 4.0 s (AXONPHYX vs. `ccx`) | — (isothermal mechanical) | `353.189 K` vs. `354.410 K` (−1.221 K) |
+| **Relative `L2` error on `T − T₀` (all nodes)** | — | **`0.570%`** (corr `0.999979`) |
+| Execution time (AXONPHYX warm GPU vs. `ccx OMP=4`) | `20.12 s` *(3-step AMG)* vs. `14.08 s` | **`6.85 s`** vs. `63.83 s` (**9.3× faster**) |
+| OOD verdict & Conformal UQ status | `VERIFICATION_REQUIRED` (`INVALIDATED_OOD`) | `VERIFICATION_REQUIRED` (`INVALIDATED_OOD`) |
 
-## Out-of-Domain Safety Behavior & Closed-Loop Active Learning
+### Isolated Ablation on Manifold Robin Quadrature (`T3` vs. `T6` on `C3D10`)
 
-Both benchmark assemblies use complex multi-surface B-Rep CAD geometries outside the calibration envelope of standard cylindrical strata. Rather than extrapolating silently, the ASME V&V 40 conformal monitor flags both runs as `VERIFICATION_REQUIRED` with explicit geometric and load diagnostics while still satisfying weak equilibrium (R<sub>PDE,max</sub> < 0.02). Out-of-domain cases can trigger an automated CalculiX / `code_aster` reference solve followed by continuous low-rank (LoRA) adapter updates. Samples used for LoRA fine-tuning are strictly excluded from the held-out conformal calibration split (`n = 50`) to preserve exchangeability.
+To verify that thermal discrepancies were resolved at the root cause rather than masked, we isolated surface selection and boundary element order on the `14,945`-node `C3D10` manifold against CalculiX 2.21 (`t = 4.0 s`, 5 implicit steps, `h = 6,500 W/m²·K`, `T_fluid = 355 K`, `T_0 = 293 K`):
 
-## Measured Execution Times (Quadro M4000 8 GB, `C3D10`)
+| Configuration | `ccx` T<sub>max</sub> | AXONPHYX T<sub>max</sub> | `L2` Error on `T − T₀` | Nodal Corr. |
+| :--- | :---: | :---: | :---: | :---: |
+| 1 surface (`ROBIN_WALL`), old corner-only `T3` Robin | `335.867 K` | `347.816 K` (+11.95 K) | `23.865%` | `0.972643` |
+| 1 surface (`ROBIN_WALL`), exact 6-pt Dunavant **`T6`** Robin | `335.867 K` | `335.676 K` (−0.19 K) | **`0.191%`** | `0.999998` |
+| 2 surfaces (`ROBIN_WALL + COOLING_SLEEVE`), old `T3` Robin | `354.407 K` | `355.062 K` (+0.66 K) | `26.861%` | `0.972887` |
+| 2 surfaces (`ROBIN_WALL + COOLING_SLEEVE`), exact **`T6`** Robin | `354.407 K` | `353.189 K` (−1.22 K) | **`0.570%`** | `0.999978` |
 
-- **Benchmark 01 (Hip Morse Taper, `12,304` nodes / `7,073` `C3D10`):**
-  - STEP import + `C3D10` meshing + B-Rep & Gauss operators: `2.39 s` cold (`0.03 s` cached)
-  - Full 3-step coupled damage solve: `13.38 s` cold (incl. JIT compile), `7.06 – 9.23 s` warm (`8.78 s` in official screenshot capture) → `~9.5 – 11.7 s` end-to-end (cold mesh + warm solve)
-  - Independent CalculiX 2.21 execution (`ccx medical_hip_stem_taper`, `OMP_NUM_THREADS=4`): `2.55 s` (`EXIT = 0`, `0` errors, `0` warnings)
-- **Benchmark 02 (Direct-to-Chip Manifold, `14,945` nodes / `7,903` `C3D10`):**
-  - Full 5-step transient thermal + mechanical solve: `31.92 s` cold (`27.19 s` in official screenshot capture)
-  - Independent CalculiX 2.21 execution (`ccx datacenter_liquid_manifold`, `OMP_NUM_THREADS=4`, 5-step `*COUPLED TEMPERATURE-DISPLACEMENT`): `47.77 s` (`EXIT = 0`, `0` errors, `0` warnings)
+## 2. Closed-Form Analytical Verification (`scripts/verify_analytical_benchmarks.py`)
 
-## Independent Reference Solver Cross-Check
+| Analytical Benchmark | Reference Solution | CalculiX 2.21 Verification | Status |
+| :--- | :--- | :---: | :---: |
+| **Thick-walled Lamé cylinder** (`C3D8`, R<sub>i</sub> = 20 mm, R<sub>o</sub> = 40 mm, p<sub>i</sub> = 100 MPa) | Exact plane-strain radial u<sub>r</sub>(r) | `rel_L2(u_r) = 0.168%` | **PASS** |
+| **1D semi-infinite Robin conduction** (`316L`, h = 6,500 W/m²·K, t = 4.0 s) | Carslaw & Jaeger exact `erfc` (T<sub>surf</sub> = `336.94 K`) | T<sub>surf</sub> = `336.86 K`, `rel_L2(T − T₀) = 0.430%` | **PASS** |
+| **3D cantilever beam in bending** (`C3D8I`, L = 100 mm, 10×10 mm, F = 1 kN) | Timoshenko tip deflection `3.5432 mm` | `3.4808 mm`, `rel_err = 1.762%` | **PASS** |
 
-- **Short-transient thermal reference validation (`316L`, CalculiX 2.21):** On a dedicated short-transient thermal validation case (distinct from the full t = 4.0 s, T<sub>fluid</sub> = 355 K demonstrator run that reaches 354.3 K), peak wall temperature matched CalculiX 2.21 with `0.0%` relative discrepancy (`297.9985 K` vs. `297.9985 K`, weak equilibrium residual R<sub>PDE,max</sub> = 0.0145).
-- **Exported FEA decks:** Both benchmarks include CalculiX 2.21-verified `.inp` (`C3D10` standard node order, `*SURFACE`, `*DSLOAD`, `*FILM`, `*COUPLED TEMPERATURE-DISPLACEMENT`) and LS-DYNA `.k` decks verified against `demos/SHA256SUMS.txt` via `python3 scripts/verify_benchmarks.py`.
+## 3. Out-of-Domain Discipline & Modeling Scope
 
-## Workstation Hardware Footprint
+- **No conformal guarantee on OOD cases:** Both CAD assemblies sit far outside the cylindrical calibration envelope (`d_spec = 165–177 > 3.0`). Exchangeability is violated and the direct 3D AMG solver path is executed rather than a neural surrogate pass. Consequently, all 95% conformal intervals and sealing confidence claims are explicitly **invalidated** (`INVALIDATED_OOD_NO_GUARANTEE`, `conformal_guarantee_valid = False`).
+- **Monolithic meshes vs. contact:** Both public STEP files are single-body monolithic meshes. Therefore, the CalculiX `.inp` cross-checks validate the 3D volumetric mechanical and transient thermal fields (with `*PLASTIC` Voce on Benchmark 01). Contact pressures (`187.3 MPa` hip, `55.6 MPa` manifold) are **analytical interference-fit estimates**, not nonlinear 2-body contact solves.
+- **Closed-loop active learning:** Out-of-domain cases can dispatch an independent CalculiX / `code_aster` solve followed by continuous low-rank (LoRA) adapter fine-tuning; samples used for LoRA adaptation are strictly excluded from the held-out conformal calibration split (`n = 50`).
+
+## 4. Workstation Hardware Footprint
 
 - **GPU:** NVIDIA Quadro M4000 (8,192 MiB VRAM)
-- **Peak cumulative VRAM during live C3D10 solves:** `< 1.4 GiB` (`1,370 MiB` after Benchmark 01, `1,343 MiB` after Benchmark 02)
+- **Peak cumulative VRAM during live C3D10 solves:** `1.90 GiB` (well below 2.5 GiB guard; automatic thermal pause at ≥ 78 °C until ≤ 70 °C)
 - **WebGL1 3D viewport footprint:** `12.5–12.8 MiB` VRAM with automatic `WEBGL_lose_context` release during GPU compute
-- **Browser audit (`1920x1080` Chromium):** `0` application console errors, `0` uncaught page errors, strict CSP (`style-src 'self'`, `script-src 'self'`, `img-src 'self' data:`)
+- **Browser audit (`1920×1080` Chromium):** `0` uncaught page errors, strict CSP (`style-src 'self'`, `script-src 'self'`, `img-src 'self' data:`)

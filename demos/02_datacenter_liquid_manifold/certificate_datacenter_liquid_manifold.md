@@ -1,31 +1,34 @@
-# ASME V&V 40 Credibility & UQ Audit Report — AXONPHYX 5.0.0 (V5.0-C3D10)
+# Numerical Verification & OOD Audit Report — AXONPHYX (V5.0-C3D10)
 
-- **Timestamp (UTC):** `2026-11-27T16:02:58.371498+00:00`
-- **Request ID:** `STUDIO_MWZ66OVQ`
+> **Scope note:** Automated numerical equilibrium and out-of-domain (OOD) screening report. Numerical verification only — no experimental validation and not a formal ASME V&V 40 certification.
+
+- **Timestamp (UTC):** `2026-11-28T10:22:24.823662+00:00`
+- **Request ID:** `STUDIO_MX09H0TD`
 - **Verdict:** **VERIFICATION_REQUIRED**
 - **Active stratum:** `316L__standard_elastic_thermal` (`316L`)
-- **Normalized weak PDE residual:** `R_PDE_max = 0.014672` (internal residual limit `0.05`)
+- **Normalized weak PDE residual (`||r_weak||_2 / ||f_ext||_2`):** `R_PDE_max = 0.000497` (internal screening limit `0.05`; high-precision convergence target `<= 0.005`)
 - **Disjoint calibration/test split SHA-256:** `dec503237f9f6750a0142ef851de406c19451655eb39a344312e2cea7d56863e`
-- **Certificate JSON SHA-256:** `038e1d596985f24db6e78f4c4e466b64b054f74bc39e172c6296d0fa96e95a89`
+- **Report JSON SHA-256:** `e6bd73f256aa3be85bf4d4e62ddb73059bff4fa58ba28b12adae1e565f72c1e7`
 - **Upstream CAD source (`.step`):** `datacenter_liquid_manifold.step` (SHA-256: `20531e4ffb712abff7eeaf4289f58453952050dbf20317ddb5f7bc08b4c46074`)
 - **Volumetric mesh:** `C3D10` — `14945` nodes, `7903` elements, h<sub>max</sub> = 1.2 mm
 
-## Verification-Required Diagnostics
+## Out-of-Domain / Verification-Required Diagnostics
 - `V50_OOD_LOAD_FEATURE: load=0.052 outside [0.080, 0.222]`
 - `V50_OOD_SPECTRAL_GEOMETRY: d_spec=165.566 > 3.0`
 
-## 95% Conformal Prediction Intervals (ŷ ± q_95%)
-| QoI | Prediction ŷ | ± q_95% | Clamped 95% Interval | Norm. ½-Width | Held-Out Test Coverage |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| `sigma_vm_max_mpa` | 139.05230678758653 | ±4.785465887129945 | [134.34916210571004, 143.92009387996993] | 3.44% | 98.0% Held-out (n=50) |
-| `u_max_mm` | 0.03154337213305293 | ±0.002181161734671165 | [0.029437531977072426, 0.033799855446414756] | 4.36% | 98.0% Held-out (n=50) |
-| `T_wall_max_k` | 354.3120543409671 | ±0.034253744642626316 | [354.2778005963245, 354.34630808560973] | 0.01% | 98.0% Held-out (n=50) |
-| `p_contact_ls_mpa` | 40.329061641837654 | ±0.24789342703839523 | [40.081930079422804, 40.577716933499595] | 0.61% | — |
+## Quantities of Interest & Conformal UQ Status
+> **OOD Conformal Invalidation:** Because this geometry/loading is flagged out-of-domain (`VERIFICATION_REQUIRED`), exchangeability is violated and the direct 3D AMG physics solver path was executed. Surrogate 95% conformal intervals are explicitly **invalidated** (`N/A — OOD`).
 
-## 95% Conformal Sealing Guarantee (Mortar Contact)
-- Mean contact pressure: `40.111 MPa`
-- 95% conformal lower bound p<sub>c,95%</sub><sup>−</sup>: `40.082 MPa` (required ≥ 35.0 MPa)
-- Sealed at 95% confidence: `True`
+| QoI | Computed Value | 95% Conformal Interval | Status |
+| :--- | :---: | :---: | :---: |
+| `sigma_vm_max_mpa` | 133.596 | N/A (OOD — invalidated) | INVALIDATED_OOD (no 95% guarantee) |
+| `u_max_mm` | 0.0516853 | N/A (OOD — invalidated) | INVALIDATED_OOD (no 95% guarantee) |
+| `T_wall_max_k` | 353.189 | N/A (OOD — invalidated) | INVALIDATED_OOD (no 95% guarantee) |
+
+## Analytical Shrink-Fit Sealing Estimate (Non-Contact Monolithic Mesh)
+- Model: `ANALYTICAL_LAME_INTERFERENCE_ESTIMATE` (not a nonlinear 2-body contact solve)
+- Nominal analytical contact pressure estimate: `55.584 MPa` (user target: `35.0 MPa`)
+- Conformal 95% guarantee valid: `False` • Status: `ANALYTICAL_ESTIMATE_UNVERIFIED_OOD`
 
 ## Applied Boundary Conditions (B-Rep)
 - `FLANGE_CLAMPED` → `fixed`

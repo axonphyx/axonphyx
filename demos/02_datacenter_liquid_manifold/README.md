@@ -3,31 +3,34 @@
 ## Geometry & Mesh Provenance
 - **Upstream CAD source:** Multi-port flanged liquid manifold ([Parsahm86/Multi-port-Flanged-Manifold-solidworks](https://github.com/Parsahm86/Multi-port-Flanged-Manifold-solidworks)).
 - **Source STEP SHA-256:** `20531e4ffb712abff7eeaf4289f58453952050dbf20317ddb5f7bc08b4c46074`
-- **Volumetric mesh:** 14,945 quadratic tetrahedral `C3D10` nodes, 7,903 elements (h<sub>max</sub> = 1.2 mm global, 0.4 mm local port refinement, min det(J) = 4.511 × 10<sup>−2</sup> > 0).
+- **Volumetric mesh:** 14,945 quadratic tetrahedral `C3D10` nodes, 7,903 elements (h<sub>max</sub> = 1.2 mm global, 0.4 mm local port refinement, min det(J) = 4.511 × 10<sup>−2</sup> > 0), monolithic single-body mesh.
 
-## Material & Boundary Conditions
-- **Alloy:** `316L` austenitic stainless steel (E = 193.0 GPa, ν = 0.30, σ<sub>y0</sub> = 290 MPa, λ = 14.6 W/m·K, Chaboche cyclic kinematic hardening).
+## Material & Boundary Conditions (Identical in AXONPHYX and `.inp`)
+- **Alloy:** `316L` austenitic stainless steel (E = 193.0 GPa, ν = 0.30, ρ = 7.99 × 10<sup>−9</sup> t/mm³, k = 14.6 mW/(mm·K), c<sub>p</sub> = 5.0 × 10<sup>8</sup> mm²/(s²·K), α = 1.6 × 10<sup>−5</sup> /K).
 - **Extracted B-Rep boundary groups:**
-  - `FLANGE_CLAMPED` (852 tris): Fixed bolted flange faces and M10 bolt holes (u = 0).
-  - `INNER_PRESSURE` (462 tris): Main internal bore and dome under 15 MPa coolant pressure.
-  - `ROBIN_WALL` (458 tris) & `COOLING_SLEEVE` (317 tris): Forced liquid convection (h = 6,500 W/m²·K, T<sub>fluid</sub> = 355 K, T<sub>0</sub> = 293 K, t = 4.0 s).
-  - `SHRINK_CONTACT` (424 tris): Cylindrical shrink-fit sleeve (δ<sub>fit</sub> = 0.030 mm, μ = 0.15).
-  - `FREE_SURFACE` (1,915 tris): Traction-free ribs and outer walls (σ · n = 0).
+  - `FLANGE_CLAMPED` (852 faces): Fixed bolted flange faces and M10 bolt holes (u = 0).
+  - `INNER_PRESSURE` (462 faces): Main internal bore and dome under 15 MPa coolant pressure (`*DSLOAD`).
+  - `ROBIN_WALL` (458 faces) & `COOLING_SLEEVE` (335 faces): Forced liquid convection on both wetted Robin surfaces (h = 6,500 W/m²·K, T<sub>fluid</sub> = 355 K, T<sub>0</sub> = 293 K, t = 4.0 s, 5 implicit steps of 0.8 s; exact `T6` quadrature in AXONPHYX and `*FILM` in CalculiX).
+  - `SHRINK_CONTACT` (424 faces): Cylindrical sleeve region used for post-processed analytical Lamé shrink-fit estimate.
+  - `FREE_SURFACE` (1,927 faces): Traction-free ribs and outer walls.
 
-## Verified Outputs
-- **Normalized weak PDE residual:** R<sub>PDE,max</sub> = 0.0147 (internal residual limit ≤ 0.05)
-- **Peak wall temperature (t = 4.0 s):** T<sub>max</sub> = 354.3 K (separate short-transient thermal validation against CalculiX 2.21 achieved 0.0% discrepancy at 297.9985 K; see [../AUDIT_BENCHMARKS.md](../AUDIT_BENCHMARKS.md))
-- **Peak Von Mises stress:** σ<sub>vm,max</sub> = 158.0 MPa
-- **Contact pressure & thermal micro-slip:** p<sub>c</sub> = 40.1 MPa, axial Mortar micro-slip s<sub>slip</sub> = 19.0 µm
-- **95% conformal sealing guarantee:** p<sub>c,95%</sub><sup>−</sup> = 40.33 ± 0.25 MPa (lower bound 40.08 MPa ≥ 35.0 MPa requirement — **SEALED**)
-- **Credibility & UQ audit verdict (ASME V&V 40):** `VERIFICATION_REQUIRED` (explicit out-of-domain load/spectral geometry guard triggered).
+## Verified Volumetric Outputs (vs. CalculiX 2.21, Coupled Thermoelastic `C3D10`)
+- **Normalized weak PDE residual (`||r_weak||₂ / ||f_ext||₂`):** R<sub>PDE,max</sub> = `0.000497` (`6.85 s` GPU vs. `63.83 s` CalculiX `OMP=4` — **9.3× faster**)
+- **Peak wall temperature (t = 4.0 s):** T<sub>max</sub> = `353.189 K` (AXONPHYX) vs. `354.410 K` (CalculiX 2.21, diff −1.221 K) — **`rel_L2(T − T₀) = 0.570%`**, `corr = 0.999979`
+- **Displacement \|u\|<sub>max</sub>:** `0.05169 mm` (AXONPHYX) vs. `0.05089 mm` (CalculiX 2.21) — **`rel_L2(u) = 1.690%`**, `corr = 0.999972`
+- **Interior Von Mises stress (excl. clamped BCs):** p99 = `95.55 MPa` (AXONPHYX) vs. `95.52 MPa` (CalculiX 2.21) — **`rel_L2(σ_vm) = 0.669%`**, `corr = 0.999905` (global peak `133.6 MPa`)
 
-## Included Files
-- `datacenter_liquid_manifold.inp` — CalculiX / Abaqus `C3D10` deck with B-Rep node sets and thermal/mechanical cards.
+## Post-Processed Analytical Shrink-Fit Estimate (Not Validated by Monolithic `ccx` Deck)
+- **Analytical Lamé shrink-fit estimate (`SHRINK_CONTACT`, δ<sub>fit</sub> = 0.030 mm):** `55.6 MPa` nominal (user reference threshold `35.0 MPa`) — **analytical estimate only**, not a nonlinear 2-body contact solve.
+- **OOD & Conformal UQ verdict:** `VERIFICATION_REQUIRED` (`d_spec = 165.566 > 3.0`) — exchangeability violated, all 95% surrogate conformal bounds and conformal sealing guarantees are explicitly **invalidated** (`conformal_guarantee_valid = False`, `ANALYTICAL_ESTIMATE_UNVERIFIED_OOD`).
+
+## Included Files & Independent Cross-Check
+- `datacenter_liquid_manifold.inp` — CalculiX 2.21 / Abaqus `C3D10` deck (`*COUPLED TEMPERATURE-DISPLACEMENT`, `*DSLOAD`, `*FILM`, `*EXPANSION`).
 - `datacenter_liquid_manifold.k` — LS-DYNA keyword deck (`*MAT_224`, `*MAT_THERMAL_ISOTROPIC`, `*ELEMENT_SOLID`).
-- `certificate_datacenter_liquid_manifold.md` — Timestamped ASME V&V 40 Credibility & UQ audit report.
+- `certificate_datacenter_liquid_manifold.md` — Timestamped numerical verification & OOD audit report.
 
-## Independent Cross-Check
 ```bash
 ccx datacenter_liquid_manifold
+# Or automated parity gate from repo root:
+python3 scripts/crosscheck_ccx.py
 ```
