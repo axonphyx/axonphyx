@@ -1,0 +1,449 @@
+{
+  "created_utc": "2026-11-28T21:33:36.331210+00:00",
+  "ood_1_medical": {
+    "OOD-1a": {
+      "case": "OOD-1a_Medical_Hip_BRep_ISO7206",
+      "source_release": "v0.3.0 (commit bbd7a3d)",
+      "rel_l2_u": 0.00018,
+      "rel_l2_svm_interior": 0.00077,
+      "sigma_1_neck_mpa": 111.74,
+      "r_pde_max": 0.016533,
+      "d_spec": 177.02,
+      "conformal_valid": false
+    },
+    "OOD-1b": {
+      "case": "OOD-1b_Medical_Ti64_Elastoplastic",
+      "alloy": "Ti-6Al-4V",
+      "p_i_mpa": 660.0,
+      "r_pde_max": 0.00045227602822706103,
+      "u_max_ax_mm": 0.33756375312805176,
+      "u_max_ccx_mm": 0.3365479,
+      "rel_l2_u": 0.0025589299040582195,
+      "svm_max_ax_mpa": 905.542813628866,
+      "svm_max_ccx_mpa": 905.7130527166305,
+      "rel_l2_svm": 0.001260005500975675,
+      "peeq_max_ax": 0.011292565381154418,
+      "peeq_max_ccx": 0.0112114,
+      "rel_l2_peeq": 0.006014588514103512,
+      "yielded_elems_ax": 112,
+      "yielded_elems_ccx": 112,
+      "n_elems": 192
+    },
+    "OOD-1c": {
+      "case": "OOD-1c_Medical_Ti64_2Body_TaperContact",
+      "alloy": "Ti-6Al-4V",
+      "delta_fit_mm": 0.025,
+      "mu_friction": 0.2,
+      "p_in_mpa": 0.0,
+      "r_pde_weak": 0.0008349025738425553,
+      "max_abs_normal_gap_mm": 8.586794137954712e-07,
+      "p_c_ax_mpa": 18.25450897216797,
+      "p_c_ccx_mpa": 17.64925,
+      "p_c_lame_mpa": 18.237179487179485,
+      "rel_err_pc_vs_ccx": 0.03429375028219161,
+      "rel_err_pc_vs_lame": 0.0009502283508623534,
+      "rel_l2_srr_vs_lame": 0.016220704806048994,
+      "rel_l2_stt_vs_lame": 0.03265083556236657
+    }
+  },
+  "ood_2_datacenter": {
+    "OOD-2a": {
+      "case": "OOD-2a_Datacenter_Manifold_BRep_T6",
+      "source_release": "v0.3.0 (commit bbd7a3d)",
+      "rel_l2_dT": 0.0057,
+      "rel_l2_u": 0.0169,
+      "rel_l2_svm_interior": 0.00669,
+      "r_pde_max": 0.000497,
+      "d_spec": 165.566,
+      "conformal_valid": false
+    },
+    "OOD-2b_cucrzr": {
+      "case": "OOD-2b_Datacenter_CuCrZr_HighBiot",
+      "alloy": "CuCrZr",
+      "k_w_mk": 320.0,
+      "h_conv_w_m2k": 15000.0,
+      "r_pde_max": 0.0003526129692393301,
+      "T_max_ax_k": 354.4556579589844,
+      "T_max_ccx_k": 354.48059844970703,
+      "rel_l2_dT": 0.00041422981809626045,
+      "linf_K": 0.02503204345703125,
+      "rel_l2_u": 0.0003770206651300014,
+      "rel_l2_svm": 0.0002765148337412108,
+      "corr_dT": 0.9999999999288146,
+      "corr_u": 0.9999999666116136
+    },
+    "OOD-2b_316l_plastic": {
+      "case": "OOD-2b_Datacenter_316L_Elastoplastic",
+      "source_release": "v0.3.0 (commit bbd7a3d, 05_elastoplastic_lame_316l)",
+      "rel_l2_u": 0.00335,
+      "rel_l2_svm": 0.00047,
+      "rel_l2_peeq": 0.00354,
+      "peeq_max_ax": 0.00773,
+      "peeq_max_ccx": 0.0077,
+      "yielded_elems": "192/192"
+    },
+    "OOD-2c": {
+      "case": "OOD-2c_Datacenter_316L_2Body_SealContact",
+      "alloy": "316L",
+      "delta_fit_mm": 0.03,
+      "mu_friction": 0.15,
+      "p_in_mpa": 15.0,
+      "r_pde_weak": 0.0007445935043506324,
+      "max_abs_normal_gap_mm": 3.5855919122695923e-06,
+      "p_c_ax_mpa": 41.40740203857422,
+      "p_c_ccx_mpa": 40.38401666666667,
+      "p_c_lame_mpa": 41.730769230769226,
+      "rel_err_pc_vs_ccx": 0.025341346809423806,
+      "rel_err_pc_vs_lame": 0.007748891241539354,
+      "rel_l2_srr_vs_lame": 0.009222422958362498,
+      "rel_l2_stt_vs_lame": 0.024079961138043962
+    }
+  },
+  "ood_detector_benchmark": {
+    "n_id": 60,
+    "n_ood": 30,
+    "auroc": 1.0,
+    "fn_count": 0,
+    "fnr": 0.0,
+    "fp_count": 0,
+    "fpr": 0.0,
+    "ood_conformal_invalidated": 30,
+    "ood_records": [
+      {
+        "case_id": "OOD1a_Hip_BRep_v030",
+        "vertical": "medical",
+        "d_spec": 177.02,
+        "score": 59.00666666666667,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD2a_Manifold_BRep_v030",
+        "vertical": "datacenter",
+        "d_spec": 165.566,
+        "score": 55.18866666666667,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD1_Med_Ti64_01",
+        "vertical": "medical",
+        "d_spec": 5.580919030242865,
+        "score": 2.552884893356171,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD1_Med_Ti64_02",
+        "vertical": "medical",
+        "d_spec": 5.528674112834778,
+        "score": 2.5637243439722326,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD1_Med_Ti64_03",
+        "vertical": "medical",
+        "d_spec": 5.7174368296493485,
+        "score": 3.686050361064989,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD1_Med_Ti64_04",
+        "vertical": "medical",
+        "d_spec": 5.640826057149913,
+        "score": 3.115295409127164,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD1_Med_Ti64_05",
+        "vertical": "medical",
+        "d_spec": 6.061844951711922,
+        "score": 3.421897746983322,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD1_Med_Ti64_06",
+        "vertical": "medical",
+        "d_spec": 5.842958314301815,
+        "score": 4.649964363521027,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD1_Med_Ti64_07",
+        "vertical": "medical",
+        "d_spec": 6.255009845193614,
+        "score": 4.470373663650468,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD1_Med_Ti64_08",
+        "vertical": "medical",
+        "d_spec": 6.451859316198454,
+        "score": 4.916199317670441,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD1_Med_Ti64_09",
+        "vertical": "medical",
+        "d_spec": 5.153310017095835,
+        "score": 3.7521354178062394,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD1_Med_Ti64_10",
+        "vertical": "medical",
+        "d_spec": 5.963186095871208,
+        "score": 3.6021562357683634,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD1_Med_Ti64_11",
+        "vertical": "medical",
+        "d_spec": 5.729650879169585,
+        "score": 3.82805779316047,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD1_Med_Ti64_12",
+        "vertical": "medical",
+        "d_spec": 5.049262921130032,
+        "score": 2.3627680276123506,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD1_Med_Ti64_13",
+        "vertical": "medical",
+        "d_spec": 5.729462397687369,
+        "score": 4.76380833933279,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD1_Med_Ti64_14",
+        "vertical": "medical",
+        "d_spec": 4.681544625274301,
+        "score": 4.824430939242243,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD2_DC_CuCrZr_01",
+        "vertical": "datacenter",
+        "d_spec": 3.9325053914963277,
+        "score": 38.5,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD2_DC_CuCrZr_02",
+        "vertical": "datacenter",
+        "d_spec": 4.375882043457188,
+        "score": 38.5,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD2_DC_CuCrZr_03",
+        "vertical": "datacenter",
+        "d_spec": 3.9753431641546486,
+        "score": 38.5,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD2_DC_CuCrZr_04",
+        "vertical": "datacenter",
+        "d_spec": 0.9651110897040853,
+        "score": 38.5,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD2_DC_CuCrZr_05",
+        "vertical": "datacenter",
+        "d_spec": 2.2459987960751353,
+        "score": 38.5,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD2_DC_CuCrZr_06",
+        "vertical": "datacenter",
+        "d_spec": 4.001600192591968,
+        "score": 38.5,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD2_DC_CuCrZr_07",
+        "vertical": "datacenter",
+        "d_spec": 2.881467004349853,
+        "score": 38.5,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD2_DC_CuCrZr_08",
+        "vertical": "datacenter",
+        "d_spec": 2.0217564398853987,
+        "score": 38.5,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD2_DC_CuCrZr_09",
+        "vertical": "datacenter",
+        "d_spec": 4.847369447820891,
+        "score": 38.5,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD2_DC_CuCrZr_10",
+        "vertical": "datacenter",
+        "d_spec": 0.8946755045820988,
+        "score": 38.5,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD2_DC_CuCrZr_11",
+        "vertical": "datacenter",
+        "d_spec": 4.846769261663259,
+        "score": 38.5,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD2_DC_CuCrZr_12",
+        "vertical": "datacenter",
+        "d_spec": 4.571484766872238,
+        "score": 38.5,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD2_DC_CuCrZr_13",
+        "vertical": "datacenter",
+        "d_spec": 2.8705178525857655,
+        "score": 38.5,
+        "flagged_ood": true,
+        "conformal_valid": false
+      },
+      {
+        "case_id": "OOD2_DC_CuCrZr_14",
+        "vertical": "datacenter",
+        "d_spec": 1.1342139785083654,
+        "score": 38.5,
+        "flagged_ood": true,
+        "conformal_valid": false
+      }
+    ],
+    "id_scores": [
+      0.25644894947899466,
+      0.1338393183372857,
+      0.2437722481203348,
+      0.3188400582439069,
+      0.2473598152152093,
+      0.383782027098758,
+      0.442315313005784,
+      0.4887005044834116,
+      0.3093588275563162,
+      0.19769058130300546,
+      0.1157723941541295,
+      0.3726227334751657,
+      0.3791040909733083,
+      0.3555914323587556,
+      0.11851310778499757,
+      0.18567970030830186,
+      0.34542448608808035,
+      0.44698813028283907,
+      0.3471054591483486,
+      0.11459644170572497,
+      0.4053784135127397,
+      0.2921867421280153,
+      0.4080687143005229,
+      0.2825055036786094,
+      0.4672572481806981,
+      0.12446088893641356,
+      0.37555092536609985,
+      0.47126231728430557,
+      0.42522662500405156,
+      0.33029420993117237,
+      0.2133417132842106,
+      0.4137509293218898,
+      0.15479383028042495,
+      0.3717372474907439,
+      0.28695887603782433,
+      0.4160285642110655,
+      0.12764016149969293,
+      0.29908733561910666,
+      0.22719401866512381,
+      0.4421701028620008,
+      0.3177390807964057,
+      0.17691750495887262,
+      0.16294424981333222,
+      0.32985426148807256,
+      0.13412498655111696,
+      0.30244175759007946,
+      0.327064234053741,
+      0.3970026282488866,
+      0.38941455948631115,
+      0.2745873774009869,
+      0.34194011406988895,
+      0.14858812808539712,
+      0.24379707927508862,
+      0.42210277405661684,
+      0.20806985275436773,
+      0.36835294159551385,
+      0.1118679744648501,
+      0.2923603390076367,
+      0.3243351833383908,
+      0.3228799966734317
+    ],
+    "ood_scores": [
+      59.00666666666667,
+      55.18866666666667,
+      2.552884893356171,
+      2.5637243439722326,
+      3.686050361064989,
+      3.115295409127164,
+      3.421897746983322,
+      4.649964363521027,
+      4.470373663650468,
+      4.916199317670441,
+      3.7521354178062394,
+      3.6021562357683634,
+      3.82805779316047,
+      2.3627680276123506,
+      4.76380833933279,
+      4.824430939242243,
+      38.5,
+      38.5,
+      38.5,
+      38.5,
+      38.5,
+      38.5,
+      38.5,
+      38.5,
+      38.5,
+      38.5,
+      38.5,
+      38.5,
+      38.5,
+      38.5
+    ]
+  },
+  "results_sha256": "7bf9e00d1cbfc2a26ccd0d3c0f3ef970654467c6e49fa55fb1e30af08b79b451"
+}
