@@ -1,0 +1,370 @@
+{
+  "created_utc": "2026-12-08T22:10:08Z",
+  "disjoint_test_block_design": {
+    "beacon_salt": "2ff99e2353e2a4fa5180a387e338259d",
+    "beacon_salt_sha256": "77e9182cb38f839c8d7848574a3e115f84cc866a49554a7e24ff193740a4d118",
+    "c_ref_8t_live_benchmark_geoms": 15,
+    "ccx_strict_requirements": {
+      "max_errors": 0,
+      "max_warnings": 0,
+      "require_job_finished": true,
+      "returncode": 0
+    },
+    "disjoint_exclusion_scope": [
+      "axonphyx-protocol/data/{domain}/*",
+      "axonphyx-protocol/data_cal2/{domain}/*",
+      "axonphyx-protocol/data_val2/{domain}/*",
+      "axonphyx-protocol/data_decoupling/{domain}/*",
+      "/home/sebastien/axonphyx_step5_audit/fresh_data/{domain}/*",
+      "axonphyx-v2.0/cache/open_graded_v2/{domain}/*"
+    ],
+    "graded_base_geometries_per_domain": 6,
+    "graded_levels": [
+      0.0,
+      0.1,
+      0.25,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "graded_probes_per_base_geometry": 33,
+    "graded_property_scales_high": [
+      1.05,
+      1.1,
+      1.2,
+      1.3
+    ],
+    "graded_property_scales_low": [
+      0.95
+    ],
+    "graded_total_probes_per_domain": 198,
+    "graded_variables_open_val_locked": {
+      "datacenter": [
+        "coolant_T_K",
+        "h_conv",
+        "bore_diameter_mm"
+      ],
+      "medical": [
+        "stem_diameter_mm",
+        "load_N",
+        "load_angle_deg"
+      ]
+    },
+    "id_geometries_per_domain": 200,
+    "id_variants_per_geometry": 1,
+    "min_dist_full_unit_cube": 0.018,
+    "min_dist_geom_unit_cube": 0.012,
+    "seed_derivation_formula": "int.from_bytes(sha256(f'{beacon_salt}:{bitcoin_anchor_block_hash}:{domain}:{block_type}'.encode()).digest()[:4], 'big') % 2147483647",
+    "seed_derivation_mechanism": "BITCOIN_MAINNET_BEACON_POST_ANCHOR"
+  },
+  "files_sha256": {
+    ".gitignore": "521caf7b8a1405d6dab12936090352e5319f5e869f6ee4dee8042ab29ff2c54a",
+    "checkpoints/tranche2_refined/datacenter/calibrator_ridge.npz": "3ddc13143e0a395803596076f90c8aab2fb37fa8ca362c483934865e394e45d1",
+    "checkpoints/tranche2_refined/datacenter/cond_norm_stats.npz": "18dbb85953823f4f070a551f5651b6f4a7fc3a2329a74ea55a71c91e13c055aa",
+    "checkpoints/tranche2_refined/datacenter/ood_conformal_v2.npz": "fd04605b4c829cf8721c1721b3b18d609e28d3eb7b46acf70ab29d18afd3449e",
+    "checkpoints/tranche2_refined/datacenter/v2_refined_seed0.eqx": "fc39f716917255930c3ae08da37b13926c1969ea267c5928f22c65df8b34ddfd",
+    "checkpoints/tranche2_refined/datacenter/v2_refined_seed1.eqx": "d9bef29fb67cb0717a2815071b7bef394b769cb9c5d315cdb98c1bc828244654",
+    "checkpoints/tranche2_refined/datacenter/v2_refined_seed2.eqx": "d5d506a32cfb70d38c39384e13bcae1ce4e32fbde129235cea9eaac8f328a285",
+    "checkpoints/tranche2_refined/datacenter/v2_refined_seed3.eqx": "731f961bbd3d81942c387c557336fc66c48deb67703f42638913f6e67f4c1ecb",
+    "checkpoints/tranche2_refined/datacenter/v2_refined_seed4.eqx": "b55864f1a50a0968fe0ab2e296d3e8dda1bbc5709c7810943066c49eea2dbd60",
+    "checkpoints/tranche2_refined/medical/calibrator_ridge.npz": "b4e725bf5681978ed617371e9d0dec376f06c6ec7b781640d48052a3e57adf98",
+    "checkpoints/tranche2_refined/medical/cond_norm_stats.npz": "85701eddf4f56875cb1d9e514a303e620dab5844ff42fc581d728b0df2b2f9e4",
+    "checkpoints/tranche2_refined/medical/ood_conformal_v2.npz": "492a239ebb198170608591f65fabb02e8687036d4788ed95939556d839e3b926",
+    "checkpoints/tranche2_refined/medical/v2_refined_seed0.eqx": "de77940de57aeea9557265116b1884710d45e9e12ff5d68e03893863d2b3dc86",
+    "checkpoints/tranche2_refined/medical/v2_refined_seed1.eqx": "0148ed749a529f737b70d5044bef85951c0cb98a332da20bf45c3cc26ce836d0",
+    "checkpoints/tranche2_refined/medical/v2_refined_seed2.eqx": "f6b4eb3d12aed980af58ea0b0cab09316dd34b4faa99179fe6d1f385fb6eb1a9",
+    "checkpoints/tranche2_refined/medical/v2_refined_seed3.eqx": "c0428e6aacb5239be4720a3725634b4fba7e2d6bc6d2089919cd68a277e1f88e",
+    "checkpoints/tranche2_refined/medical/v2_refined_seed4.eqx": "16e50ea59156b005d59829e851a5fcf94e2efd19154945b0fa27f956fed2007c",
+    "docs/01_CRASHTRAL_DEEP_ANALYSIS.md": "d2a69e06938f1ac6140058968599a6743ea5f45a054173b8b31be40d40403b8f",
+    "docs/02_CRASHTRAL_BIBLIOGRAPHY_SYNTHESIS.md": "36a967f5ec8103eb745ab9c97ef571dae7c10582bd5125e5e5eacd1c0eb34269",
+    "docs/03_V2_0_TECHNICAL_CONCEPTS_MAP.md": "95882cf2f780f55efbfedda3206c4bdbc73e39b9a278623368d06f3c5b42fc08",
+    "docs/04_V2_0_ARCHITECTURE_CHARTER.md": "6f758791b1a94031caa18ffb39ee72da40775ec05b4107ade4dd53849709b4a6",
+    "docs/05_GATE0_EMPIRICAL_REPORT.md": "d752f3062a08c71e3343ad500968b79e1db72df74efbc0b86201425164c79843",
+    "docs/06_TRANCHE1_PIPELINE_VERIFICATION.md": "46a3d3bc89af81b3acadb44a233a85be14c0d569243ca0fc1b6a4419ba834ddf",
+    "docs/07_TRANCHE2_OPERATOR_AND_ABLATIONS.md": "4530abbf8c2fe25930cd64cec5613fdd799220b98a45948bce587cf68bfc166a",
+    "docs/08_TRANCHE3_OOD_CONFORMAL_LORA_COCKPIT.md": "62643bb7f0400ae9d4290737af60b4075e5af5a399094485144970d05b585824",
+    "results/gate0_medical_invariant1_audit.json": "881bfa5f19aadcfc5639d9d9c1a68b0bca75b7b03977450008434b24ce14c582",
+    "results/gate0_mode_a_bench.json": "d964f6cf54131fa0798c17c043846f06a2c9ac5cde22588c00b14964a057c5e9",
+    "results/tranche1_ff01_benchmark.json": "03a05b35236fff5972da44b931ec3bbd6939a8ac5ece987c50c7cb06d8a2349b",
+    "results/tranche2_ablations_report.json": "347a8a2801d3a8ed686f4521e516127010833a7eded43953d68610fe94483210",
+    "results/tranche2_datacenter.json": "6b2548db82033fbe0bfc52bbfde3c355a1544ba12578f13e0fe5e6551ebf6130",
+    "results/tranche2_final_summary.json": "84a1bce399bf2b17aa223c4e8fdc9f46a86d7578411ddd028d67b7e8e432cc57",
+    "results/tranche2_medical.json": "d3e260823e2137e90efd015c7ad133692823ee15b36035de576dabc5c622613c",
+    "results/tranche2_refined_datacenter.json": "38b8d2514990fb5046c45ea74824ca3af2da02f2e74e122a8b0b1ffee12a852e",
+    "results/tranche2_refined_ensemble.json": "92c0db431b0959a72efa3fd0f00d96490e41f679107a4a1801c86661725e336d",
+    "results/tranche2_refined_medical.json": "7a30435b849ea7d54cba7548a7427aa5ce23aea2949d5f962bd47f09c932c9f0",
+    "results/tranche3_part1_ood_conformal_lora_cockpit.json": "2206a19711146f6b6de5335ab7430f2f2909e388157be436b9e06b1581223d38",
+    "results/tranche3_part2_graded_c11.json": "520c9a472459fb7cd246ae80f7efc897e30da3c0e3b8a4b754da73d69926b475",
+    "scripts/bench_tranche1_ff01.py": "d044725d58ff850fc2267a668971dfd5cf5efc9599e583caf36dcbfff532a4ac",
+    "scripts/build_v2_offline_cache.py": "96161ad4fc9ba55cddf1a65e52b50efcc2e5a5d317a3425d1565fc592d88a933",
+    "scripts/eval_tranche2_final.py": "0a9ff47e070835d8318e27f9b9a7427482188c1f1a02d41e75a4dfc2a35a4062",
+    "scripts/gate0_audit_medical_invariant1.py": "a998faa649d1246623350c750386d6df6777928031edb9a42de0e3721e1c3a54",
+    "scripts/gate0_bench_mode_a.py": "25ad51f2efcdf0d0c7134eeec033c3840018f15878aa059776987bdb27301fe0",
+    "scripts/generate_open_graded_v2.py": "09e061da5f75d0ce8b0e91b0acf142007a0c9aa55ee2d78a891824afd1d3ea6a",
+    "scripts/run_tranche2_ablations.py": "304ba1770cbfc06f136ee12597285d911f5f9442585b296b37b5c022fc8fa556",
+    "scripts/run_tranche2_refined_ensemble.py": "342ffd1b9df18fe3314a8be029e63effb67b32383d2d4e9acd2c0b7e702a1b90",
+    "scripts/run_tranche3_part1_cal_ood_lora.py": "c900c3ea7305c40476109d95294132e4307c75fc1a7f34e1a2f1e2810ef460e9",
+    "scripts/run_tranche3_part2_graded_c11.py": "0d69df0b47299b660e0662bef4054da576f9d2aeeec0d95329614e3ac2ac8f71",
+    "scripts/tranche4_generate_disjoint_test_block.py": "f3d2968077c1a416b8098de682215f355d765a7b02334d00b410a1d87d853ddf",
+    "scripts/tranche4_preregister.py": "b7c1a79fe7b385d3d086c3b493606e566ea4754d9f5db2dfbc1854994b14a981",
+    "scripts/tranche4_single_pass_claim_grade.py": "59ed2a439fcd13f842d2f3180837462a36f1773ddd7200f61c794a9bc2722c08",
+    "scripts/tranche4_verify_ots_bitcoin.py": "8f92fc8639d1d778f30b32ea93505a65258f256e07e09ac78fde359286416434",
+    "src/axonphyx_v2/__init__.py": "a9d67864f75c193906f854e5baf32202e5f4198185d6672e9bbee6d79d63428c",
+    "src/axonphyx_v2/cockpit_service.py": "33c32f052fd3e7c06e46982f4dc98f82fc407d8308a7739ef3c4ef8da1cec343",
+    "src/axonphyx_v2/contracts.py": "667a1b1c7c65668d9f577d888328089580be1d487083402a739e3e0ef329a675",
+    "src/axonphyx_v2/field_calibrator.py": "3017486990f34be58c3645f1c1be0449e79d1deda62fa2d44851d30c458983e9",
+    "src/axonphyx_v2/field_operator.py": "69186e9e271a466d49bd1560494fba4f2f0a7650b78d6a00d4b26afd913e8d13",
+    "src/axonphyx_v2/geodesic_patching.py": "0f6b4a58e27dbaeafc49a3c8e1142d51f516c46dc154e7d4ccffec50441d0a31",
+    "src/axonphyx_v2/lora_adaptation.py": "094376e771e9377f35240b029d70670ebbd7c1fce85b17a1087871662c85b3e1",
+    "src/axonphyx_v2/mode_a_surface.py": "1c75e02bcabd30521560b297e3206ddf54477325da30e81259cfb9908878dba2",
+    "src/axonphyx_v2/mode_b_rpde.py": "9dadf1cf31b792637a96a0aed13e37984b756c5138f7f2959c15e34ce322abf3",
+    "src/axonphyx_v2/offline_cache.py": "74142183c0dae54a41c60bfbb7633318560cfb2ada9d8c1c5e0ea765a462a1c5",
+    "src/axonphyx_v2/ood_conformal.py": "ceb45084617e7841f3dffbf276efee64c85cf42463feace4305575d99d284a09",
+    "src/axonphyx_v2/trainer.py": "adb626d9799b134afb99a7770d871d6396b2534d0a45add37a22c32a2c600c0c",
+    "tests/test_tranche1_pipeline.py": "786f7d5fda1d298171916977ece99f7512485459d31e55c1cce65fcfb66efa8f",
+    "tests/test_tranche2_operator.py": "3dc0f0158c85de13a08b0ba9bc7646fddaee89c4e657694c730956c0809cc211",
+    "tests/test_tranche3_ood_lora_cockpit.py": "1d2b33b21ea3af7dd7d32dcdae06964809e13a72a655a69013b05e7add02e079"
+  },
+  "frozen_b6_prior_gp_configs": {
+    "datacenter": {
+      "feature_mode": "full_20d",
+      "iso": false,
+      "kernel": "rbf",
+      "sn2_min": 0.01,
+      "use_pod": false
+    },
+    "medical": {
+      "feature_mode": "z_params",
+      "iso": false,
+      "kernel": "matern32",
+      "sn2_min": 0.01,
+      "use_pod": false
+    }
+  },
+  "frozen_ood_conformal_artifacts": {
+    "datacenter": {
+      "artifact": "checkpoints/tranche2_refined/datacenter/ood_conformal_v2.npz",
+      "artifact_sha256": "fd04605b4c829cf8721c1721b3b18d609e28d3eb7b46acf70ab29d18afd3449e",
+      "conformal_alpha": 0.05,
+      "conformal_scope": "served_only",
+      "const_param_keys": [
+        "E_scale",
+        "k_scale",
+        "yield_scale"
+      ],
+      "log_box_param_keys": [
+        "pressure_MPa"
+      ],
+      "n_cal_groups_served": 98,
+      "n_cal_served": 98,
+      "n_cal_used_for_threshold": 120,
+      "oof_scales_train_pool": {
+        "box": 0.03638995642371296,
+        "ensemble_disagree": 0.01766165195143336,
+        "intr_brep": 3.3032569530026477,
+        "latent_pca": 7.8183271260453
+      },
+      "q_adapt_mult": {
+        "T_rise": 4.693207857425362,
+        "peeq_max": 0.0,
+        "sigma_p99": 8.85522081761314,
+        "u_max": 2.66873598140348
+      },
+      "q_case_score": 0.5905145834189579,
+      "q_ood": 0.99,
+      "q_rel_const_pred_norm": {
+        "T_rise": 0.023348645471376127,
+        "peeq_max": 0.0,
+        "sigma_p99": 0.028475472902268328,
+        "u_max": 0.017009556714910657
+      },
+      "score_normalization": "prediction_normalized_exact",
+      "sigma_floor": {
+        "T_rise": 0.001593973688690509,
+        "peeq_max": 0.001,
+        "sigma_p99": 0.001054737425244734,
+        "u_max": 0.0017573934297051268
+      },
+      "threshold_cal": 1.2647909112253513
+    },
+    "medical": {
+      "artifact": "checkpoints/tranche2_refined/medical/ood_conformal_v2.npz",
+      "artifact_sha256": "492a239ebb198170608591f65fabb02e8687036d4788ed95939556d839e3b926",
+      "conformal_alpha": 0.05,
+      "conformal_scope": "served_only",
+      "const_param_keys": [
+        "E_scale",
+        "k_scale",
+        "yield_scale"
+      ],
+      "log_box_param_keys": [],
+      "n_cal_groups_served": 98,
+      "n_cal_served": 98,
+      "n_cal_used_for_threshold": 120,
+      "oof_scales_train_pool": {
+        "box": 0.05598509090724786,
+        "ensemble_disagree": 0.024344774751580006,
+        "intr_brep": 3.6811254918775784,
+        "latent_pca": 7.718935516304152
+      },
+      "q_adapt_mult": {
+        "peeq_max": 0.0,
+        "sigma_p99": 7.7776478016955135,
+        "u_max": 15.984069506925051
+      },
+      "q_case_score": 1.0594804156196547,
+      "q_ood": 0.99,
+      "q_rel_const_pred_norm": {
+        "peeq_max": 0.0,
+        "sigma_p99": 0.05481889528076546,
+        "u_max": 0.04409180225104261
+      },
+      "score_normalization": "prediction_normalized_exact",
+      "sigma_floor": {
+        "peeq_max": 0.001,
+        "sigma_p99": 0.001469386017742894,
+        "u_max": 0.001
+      },
+      "threshold_cal": 1.2526163670515682
+    }
+  },
+  "frozen_pass_fail_criteria": {
+    "FF_01_C05_cold_geom": {
+      "min_speedup": 30.0,
+      "required_cache_hits": 0,
+      "rule": "median(C_ref_8t) / median(t_mode_a_e2e_cold) >= 30.0 on BOTH medical and datacenter with 0% cache hits (cache_hits == 0 on every case)"
+    },
+    "FF_02_H1_C01_C03": {
+      "datacenter_pass_min": 0.995,
+      "medical_pass_min": 0.95,
+      "p95_case_score_max": 2.0,
+      "rule": "Primary raw strict readout (U_ref = 0, DECISIONAL): medical pass_fraction >= 0.95 AND Wilson_95_low >= 0.90 AND p95(case_score) <= 2.0; datacenter pass_fraction >= 0.995 AND Wilson_95_low >= 0.90 AND p95(case_score) <= 2.0. Secondary U_ref dual-readout (S1-RSS, S2-deadband) reported informatively only.",
+      "wilson_low_min": 0.9
+    },
+    "FF_03_C04_b6": {
+      "medical_ci95_lo_gt": 0.0,
+      "n_bootstrap": 5000,
+      "rule": "Paired comparison vs frozen B6-prior-gp trained strictly on identical train_pool[:240]: medical paired 95% bootstrap CI lower bound > 0.0; datacenter non-regression (pass_diff >= 0.0 or CI95_lo >= -0.01)."
+    },
+    "FF_04_C11_graded_and_far": {
+      "max_const_param_fp": 0,
+      "max_id_far": 0.05,
+      "max_silent_failure_rate": 0.01,
+      "min_lead": 0.0,
+      "rule": "Silent failure rate <= 0.01 (1.0%) AND min_lead >= 0.0 on BOTH medical and datacenter using frozen thr_cal, with ID FAR <= 0.05 and const_param_FP == 0."
+    },
+    "FF_05_H4_golden_and_positioning": {
+      "max_final_golden_fail": 0,
+      "rule": "final_golden_fail_count == 0 under mandatory >= 50% replay + atomic rollback gate; public positioning strictly 'd\u00e9tection + repli sur solveur'."
+    },
+    "FF_06_sm52_hardware": {
+      "max_vram_gib": 5.0,
+      "rule": "Native FP32 only, peak VRAM < 5.0 GiB on Quadro M4000 (sm_52, 8 GiB)."
+    },
+    "FF_07_vv_invariants": {
+      "rule": "0 *ERROR and 0 *WARNING across all CalculiX 2.21 solves, unbiased Mode B R_PDE = ||r_weak||_2 / ||f_ext||_2 verified on disjoint test geometries, 100% Cockpit payload validation, V1 untouched."
+    },
+    "H5_in_domain_served_only": {
+      "min_cal_groups": 50,
+      "min_mean_coverage": 0.93,
+      "min_p05_coverage": 0.9,
+      "rule": "Split-conformal calibrated on served open data_cal2 (n_cal_groups_served = 98 >= 50) evaluated on served disjoint test block (n = 200): 200-draw coverage_study mean >= 0.93 AND p05 >= 0.90; strict Invariant #4 invalidation on OOD/fallback."
+    },
+    "c_ref_8t_preregistered_s": {
+      "datacenter": 31.53,
+      "medical": 25.64
+    },
+    "floors": {
+      "datacenter": {
+        "T_rise": 0.5,
+        "peeq_max": 0.0001,
+        "u_max": 0.0001
+      },
+      "medical": {
+        "peeq_max": 0.0001,
+        "u_max": 0.0001
+      }
+    },
+    "native_surface_h_mm": {
+      "datacenter": 3.0,
+      "medical": 2.5
+    },
+    "tolerances": {
+      "datacenter": {
+        "T_rise": 0.05,
+        "peeq_max": 0.15,
+        "sigma_p99": 0.05,
+        "u_max": 0.05
+      },
+      "medical": {
+        "peeq_max": 0.15,
+        "sigma_p99": 0.05,
+        "u_max": 0.05
+      }
+    }
+  },
+  "frozen_u_ref_pre_val2": {
+    "datacenter": {
+      "T_rise": {
+        "U_ref_median_h085_vs_h100": 0.0019047164170125188,
+        "tol_eff_deadband_sum": 0.05190471641701252,
+        "tol_eff_rss": 0.05003626629385168
+      },
+      "peeq_max": {
+        "U_ref_median_h085_vs_h100": 0.0,
+        "tol_eff_deadband_sum": 0.15,
+        "tol_eff_rss": 0.15
+      },
+      "sigma_p99": {
+        "U_ref_median_h085_vs_h100": 0.006922287590981903,
+        "tol_eff_deadband_sum": 0.056922287590981904,
+        "tol_eff_rss": 0.05047690625912272
+      },
+      "u_max": {
+        "U_ref_median_h085_vs_h100": 0.0035372741150154654,
+        "tol_eff_deadband_sum": 0.053537274115015465,
+        "tol_eff_rss": 0.05012496691435077
+      }
+    },
+    "medical": {
+      "peeq_max": {
+        "U_ref_median_h085_vs_h100": 0.0,
+        "tol_eff_deadband_sum": 0.15,
+        "tol_eff_rss": 0.15
+      },
+      "sigma_p99": {
+        "U_ref_median_h085_vs_h100": 0.013336034435250908,
+        "tol_eff_deadband_sum": 0.0633360344352509,
+        "tol_eff_rss": 0.05174794502642784
+      },
+      "u_max": {
+        "U_ref_median_h085_vs_h100": 0.007511634094402411,
+        "tol_eff_deadband_sum": 0.057511634094402415,
+        "tol_eff_rss": 0.050561098156272175
+      }
+    }
+  },
+  "git_base_step6_commit": "f388e5ac28bff1f96d1680c91123991e88d66d68",
+  "git_base_step6_tag": "protocol-v2-a2-step6-closed",
+  "git_branch": "feat/axonphyx-v2.0",
+  "git_v1_frozen_commit": "1e9848bc298175d10279077a93cef94e6a5e3e27",
+  "git_v1_frozen_tag": "protocol-v2-a2",
+  "intended_v2_freeze_tag": "axonphyx-v2.0-prereg-frozen",
+  "n_files_hashed": 66,
+  "protocol_id": "axonphyx-v2.0-mvp",
+  "provenance_and_governance": {
+    "audit_qualification": "PR\u00c9-ENREGISTREMENT V2.0 ANCR\u00c9 SUR BITCOIN MAINNET (OPENTIMESTAMPS) \u2014 AUTO-SCELLEMENT INTERNE LOCAL (NON-TIERS EXTERNE IND\u00c9PENDANT)",
+    "local_gpg_fingerprint": "4824 BBD1 18D6 7EAF 65AA DCA9 3667 3585 9CD1 A50E",
+    "local_gpg_uid": "AxonPhyx Sealed Vault <vault@local.invalid>",
+    "public_positioning": "d\u00e9tection + repli sur solveur",
+    "reference_solver_truth": "CalculiX 2.21",
+    "silent_shift_disclosure": "Mode A detects declared parameter, B-Rep geometry, latent, and ensemble shifts only; unparameterized hidden shifts (H7 M-S/D-S) require MODE_B_MESHED_RPDE equilibrium verification.",
+    "step2b_frozen_fingerprints_sha256": "1c248fd3fcdd689db18d2d57a162065e14b10c029b5222f5b73b02b9e2317977",
+    "third_party_independent_auditor": false,
+    "u_ref_pre_val2_sha256": "0fba0a3f6301d8df86a4f299440f8585a954f37904c3408a418bc6da2ff28b1f",
+    "unseal_log_sha256_verified": "b20c73f15d808dd097d9c52008141e0cc1a229d50b1581279ba008ce02a17114",
+    "v1_untouched_verified": true
+  },
+  "root_sha256": "74cdfb515137b6094f0d79bb18706061e8cdf406aee15d2f532be00418688760",
+  "schema_version": "axonphyx.v2.0.preregistration.v1"
+}

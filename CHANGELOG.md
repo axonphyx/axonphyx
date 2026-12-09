@@ -3,6 +3,18 @@
 All notable changes to the AXONPHYX public verification showcase are documented in this file.
 From `v0.2.0` (`ab5426f`) onward, commit history is strictly linear (no force-pushes) and every milestone is tagged.
 
+## [v2.0.0] — 2026-12-09
+
+### Added
+- **AXONPHYX V2.0 Hybrid Architecture (3D Neural Operator First → FEA Fallback):**
+  - **Mode A Surface-Only Entry Point:** Extracts `dim = 2` B-Rep skin + `64` geodesic patches + `4,096` interior QMC query points with zero upstream `C3D10` volume meshing (`< 0.44 GiB` medical / `< 0.46 GiB` datacenter native-FP32 VRAM on an `8 GiB` Quadro M4000).
+  - **Mode B `R_PDE` & Automatic FEA Fallback:** On-demand `C3D10` weak-residual verification (`R_PDE = ||r_weak||₂ / ||f_ext||₂ ≤ 0.05`) and automatic invalidation/routing to `CalculiX 2.21` (with `Code_Aster` / `Abaqus` supported via Week-1 parity in pilot workflows).
+- **Bitcoin Mainnet Preregistered Single-Pass Evaluation (`demos/05_v2_0_preregistered/`):**
+  - Froze `66` files via SHA-256 (`PREREGISTRATION_V2.json`, anchored on Bitcoin mainnet block `#979344`, `2026-12-08T22:22:21Z`, verified on `blockstream.info` & `mempool.space`) prior to generating disjoint test cases seeded from the block hash (`796` model cases + `30` live 8-thread `CalculiX 2.21` solves = `826` solves, `0 *ERROR`, `0 *WARNING`).
+  - **Verdict (`15/16` PASS, `1/16` FAIL):** `14/14` core gates `PASS` (`60.98×/74.96×` medical `420.5 ms` cold; `31.14×/37.66×` datacenter `1,012.6 ms` cold; `95.00%` medical & `100.00%` datacenter in-domain pass; `+6.50 pts` vs. equal-budget GP; `0.51%` & `0.00%` graded OOD silent failures; `Mode B` `5/5`). Datacenter `H5` split-conformal coverage reported unmodified as **`FAIL`** (`200-draw p05 = 89.64%` vs. `90.00%` floor).
+  - Pre-data generator I/O isolation (`AMENDMENT_T4_01`) logged at `0/200` solved cases with `66/66` frozen digests intact; audit posture disclosed as local self-sealing (`third_party_independent_auditor = false`).
+- **Updated V2.0 Showcase Assets (`assets/axonphyx-banner.png`, `assets/v2_0/fig_v2_00..04_en.png`):** Replaced top banner with V2.0 hybrid framing and added 3D geometry/field & benchmark figures generated from frozen checkpoints.
+
 ## [v0.3.0] — 2026-11-28
 
 ### Added

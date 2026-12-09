@@ -1,0 +1,62 @@
+{
+  "stage": "TRANCHE4_OPENTIMESTAMPS_BITCOIN_CONFIRMATION",
+  "verified_utc": "2026-12-09T00:15:46Z",
+  "freeze_tag": "axonphyx-v2.0-prereg-frozen",
+  "preregistration_root_sha256": "74cdfb515137b6094f0d79bb18706061e8cdf406aee15d2f532be00418688760",
+  "preregistration_file_sha256": "cfc0ae0e23d3314ee6b99f21080f809f884bb240d728c6d71350d2573b512a28",
+  "original_ots_file": "PREREGISTRATION_V2.json.ots",
+  "original_ots_sha256": "6c512470a86c96f347a045a04bdeb8a3012531cb9c6e46cb5886ca87cd37d254",
+  "upgraded_ots_file": "PREREGISTRATION_V2_upgraded.json.ots",
+  "upgraded_ots_sha256": "9c1c7dab408f11790cc0de045c0b16531c469c49b6aee59d4bf33b58dc3114a7",
+  "canonical_anchor_block_height": 979344,
+  "canonical_anchor_block_hash": "0000000000000000000139aa4bd6d96e5bb58686894fd7264f5cc7acef368e2b",
+  "canonical_anchor_block_utc": "2026-12-08T22:22:21Z",
+  "bitcoin_attestations_verified": [
+    {
+      "height": 979344,
+      "merkle_root_from_ots": "b5deebcfcafacadb35fc0d8e263016af7ef73c97f5bac1fa4cfed953fee5484d",
+      "block_hash": "0000000000000000000139aa4bd6d96e5bb58686894fd7264f5cc7acef368e2b",
+      "explorers": {
+        "blockstream.info": {
+          "block_hash": "0000000000000000000139aa4bd6d96e5bb58686894fd7264f5cc7acef368e2b",
+          "merkle_root": "b5deebcfcafacadb35fc0d8e263016af7ef73c97f5bac1fa4cfed953fee5484d",
+          "merkle_root_match": true,
+          "block_timestamp_unix": 1796768541,
+          "block_timestamp_utc": "2026-12-08T22:22:21Z"
+        },
+        "mempool.space": {
+          "block_hash": "0000000000000000000139aa4bd6d96e5bb58686894fd7264f5cc7acef368e2b",
+          "merkle_root": "b5deebcfcafacadb35fc0d8e263016af7ef73c97f5bac1fa4cfed953fee5484d",
+          "merkle_root_match": true,
+          "block_timestamp_unix": 1796768541,
+          "block_timestamp_utc": "2026-12-08T22:22:21Z"
+        }
+      },
+      "all_explorers_match": true
+    }
+  ],
+  "pending_calendars_remaining": [
+    "https://alice.btc.calendar.opentimestamps.org",
+    "https://bob.btc.calendar.opentimestamps.org",
+    "https://finney.calendar.eternitywall.com"
+  ],
+  "ots_verify_cli": {
+    "command": "/home/sebastien/anaconda3/envs/modelb_jax/bin/ots verify PREREGISTRATION_V2_upgraded.json.ots -f PREREGISTRATION_V2.json",
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Could not connect to Bitcoin node: Cookie file unusable ([Errno 2] No such file or directory: '/home/sebastien/.bitcoin/.cookie') and rpcpassword not specified in the configuration file: '/home/sebastien/.bitcoin/bitcoin.conf'",
+    "note": "OTS DAG Merkle inclusion cryptographically verified directly from file SHA-256 against TWO independent Bitcoin mainnet explorers (blockstream.info and mempool.space); local bitcoind RPC cookie absent if rc != 0."
+  },
+  "beacon_salt": "2ff99e2353e2a4fa5180a387e338259d",
+  "derived_disjoint_test_seeds": {
+    "medical": {
+      "id_200": 1265065379,
+      "graded_198": 684404096
+    },
+    "datacenter": {
+      "id_200": 913171489,
+      "graded_198": 827204278
+    }
+  },
+  "status": "CONFIRMED_ON_BITCOIN_MAINNET"
+}

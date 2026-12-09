@@ -1,0 +1,1349 @@
+{
+  "stage": "AXONPHYX_V2_0_TRANCHE4_SINGLE_PASS_CLAIM_GRADE",
+  "timestamp_utc": "2026-12-09T03:07:27Z",
+  "device": "cuda:0",
+  "provenance": {
+    "audit_qualification": "PR\u00c9-ENREGISTREMENT V2.0 ANCR\u00c9 SUR BITCOIN MAINNET (OPENTIMESTAMPS) \u2014 AUTO-SCELLEMENT INTERNE LOCAL (NON-TIERS EXTERNE IND\u00c9PENDANT)",
+    "local_gpg_fingerprint": "4824 BBD1 18D6 7EAF 65AA DCA9 3667 3585 9CD1 A50E",
+    "local_gpg_uid": "AxonPhyx Sealed Vault <vault@local.invalid>",
+    "public_positioning": "d\u00e9tection + repli sur solveur",
+    "reference_solver_truth": "CalculiX 2.21",
+    "silent_shift_disclosure": "Mode A detects declared parameter, B-Rep geometry, latent, and ensemble shifts only; unparameterized hidden shifts (H7 M-S/D-S) require MODE_B_MESHED_RPDE equilibrium verification.",
+    "step2b_frozen_fingerprints_sha256": "1c248fd3fcdd689db18d2d57a162065e14b10c029b5222f5b73b02b9e2317977",
+    "third_party_independent_auditor": false,
+    "u_ref_pre_val2_sha256": "0fba0a3f6301d8df86a4f299440f8585a954f37904c3408a418bc6da2ff28b1f",
+    "unseal_log_sha256_verified": "b20c73f15d808dd097d9c52008141e0cc1a229d50b1581279ba008ce02a17114",
+    "v1_untouched_verified": true,
+    "preregistration_file_sha256": "cfc0ae0e23d3314ee6b99f21080f809f884bb240d728c6d71350d2573b512a28",
+    "preregistration_root_sha256": "74cdfb515137b6094f0d79bb18706061e8cdf406aee15d2f532be00418688760",
+    "bitcoin_anchor_block_height": 979344,
+    "bitcoin_anchor_block_hash": "0000000000000000000139aa4bd6d96e5bb58686894fd7264f5cc7acef368e2b",
+    "bitcoin_anchor_block_utc": "2026-12-08T22:22:21Z",
+    "n_frozen_files_sha256_verified": 66,
+    "single_pass_irreversible": true
+  },
+  "domains": {
+    "medical": {
+      "n_disjoint_id_geometries": 200,
+      "n_disjoint_graded_probes": 198,
+      "FF_01_C05_cold_geom": {
+        "cache_hits_total": 0,
+        "median_t_surf_geom_s": 0.35949,
+        "median_t_nn_forward_s": 0.0612,
+        "median_t_mode_a_e2e_s": 0.42048,
+        "p95_t_mode_a_e2e_s": 0.48287,
+        "c_ref_8t_preregistered_s": 25.64,
+        "c_ref_8t_live_disjoint_median_s": 31.5179,
+        "speedup_vs_preregistered_8t": 60.98,
+        "speedup_vs_live_disjoint_8t": 74.96,
+        "decision": "PASS"
+      },
+      "FF_02_H1_C01_C03": {
+        "k_pass_primary_raw": 190,
+        "n_cases": 200,
+        "pass_fraction_primary_raw": 0.95,
+        "wilson_95ci": [
+          0.9104,
+          0.9726
+        ],
+        "median_case_score": 0.3634,
+        "p95_case_score": 0.9654,
+        "max_case_score": 6.0271,
+        "per_qoi": {
+          "u_max": {
+            "pass_fraction": 0.975,
+            "median_rel_err": 0.01289,
+            "p95_rel_err": 0.04174,
+            "max_rel_err": 0.06712
+          },
+          "sigma_p99": {
+            "pass_fraction": 0.98,
+            "median_rel_err": 0.01118,
+            "p95_rel_err": 0.03889,
+            "max_rel_err": 0.07342
+          },
+          "peeq_max": {
+            "pass_fraction": 0.995,
+            "median_rel_err": 0.0,
+            "p95_rel_err": 0.0,
+            "max_rel_err": 0.90406
+          }
+        },
+        "u_ref_secondary_dual_readout": {
+          "policy": "SECONDARY_SENSITIVITY_ONLY (never alters primary U_ref=0 pass/fail verdict)",
+          "primary_fail_count": 10,
+          "s1_rss_pass_fraction": 0.955,
+          "s2_deadband_pass_fraction": 0.975,
+          "primary_fails_in_band_uref": 5,
+          "primary_fails_out_of_band_uref": 5
+        },
+        "decision": "PASS"
+      },
+      "FF_03_C04_b6_paired": {
+        "b6_config": {
+          "feature_mode": "z_params",
+          "iso": false,
+          "kernel": "matern32",
+          "sn2_min": 0.01,
+          "use_pod": false
+        },
+        "b6_pass_fraction": 0.885,
+        "b6_median_case_score": 0.4141,
+        "b6_p95_case_score": 1.5999,
+        "v2_minus_b6_pass_diff": 0.065,
+        "v2_minus_b6_pass_ci95": [
+          0.025,
+          0.105
+        ],
+        "co_primary_median_cs_improvement": [
+          0.0508,
+          -0.0305,
+          0.1
+        ],
+        "co_primary_p95_cs_improvement": [
+          0.6344,
+          0.1667,
+          1.2915
+        ],
+        "decision": "PASS"
+      },
+      "FF_04_C11_graded_and_far": {
+        "frozen_threshold_cal": 1.25262,
+        "id_far_disjoint_200": 0.01,
+        "const_param_fp_disjoint_200": 0,
+        "graded_silent_failures": 1,
+        "graded_total_probes": 198,
+        "graded_silent_failure_rate": 0.00505,
+        "graded_min_lead": 0.9,
+        "graded_remaining_silent_examples": [
+          {
+            "sweep": "load_N",
+            "id": "V2T-M0-g0001-v0-Gload_N-high0.0",
+            "level": 0.0,
+            "case_score": 1.2823,
+            "ood_score": 0.8454
+          }
+        ],
+        "ablation_equal_far": {
+          "thr_no_const_no_box_cal_q99": 1.25262,
+          "no_const_no_box_silent": 23,
+          "no_const_no_box_rate": 0.11616,
+          "thr_no_const_lock_cal_q99": 1.25262,
+          "no_const_lock_silent": 16,
+          "no_const_lock_rate": 0.08081,
+          "no_const_lock_min_lead": 0.9,
+          "production_silent": 1,
+          "production_rate": 0.00505
+        },
+        "per_sweep_production": {
+          "E_scale-high": {
+            "rows": [
+              {
+                "level": 0.050000000000000044,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.16666666666666666,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.10000000000000009,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.16666666666666666,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.19999999999999996,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.16666666666666666,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.30000000000000004,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.16666666666666666,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              }
+            ],
+            "level_flag": 0.050000000000000044,
+            "level_fail": null,
+            "lead": null,
+            "verdict": "NETWORK NEVER FAILS IN RANGE",
+            "spearman_score_vs_error": 0.0861411043293065,
+            "auroc_all_levels": 0.5,
+            "silent_failures": 0,
+            "n_failures": 4
+          },
+          "E_scale-low": {
+            "rows": [
+              {
+                "level": 0.050000000000000044,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.16666666666666666,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              }
+            ],
+            "level_flag": 0.050000000000000044,
+            "level_fail": null,
+            "lead": null,
+            "verdict": "NETWORK NEVER FAILS IN RANGE",
+            "spearman_score_vs_error": null,
+            "auroc_all_levels": 0.5,
+            "silent_failures": 0,
+            "n_failures": 1
+          },
+          "k_scale-high": {
+            "rows": [
+              {
+                "level": 0.050000000000000044,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.16666666666666666,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.10000000000000009,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.16666666666666666,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.19999999999999996,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.16666666666666666,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.30000000000000004,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.16666666666666666,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              }
+            ],
+            "level_flag": 0.050000000000000044,
+            "level_fail": null,
+            "lead": null,
+            "verdict": "NETWORK NEVER FAILS IN RANGE",
+            "spearman_score_vs_error": 0.0,
+            "auroc_all_levels": 0.5,
+            "silent_failures": 0,
+            "n_failures": 4
+          },
+          "k_scale-low": {
+            "rows": [
+              {
+                "level": 0.050000000000000044,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.16666666666666666,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              }
+            ],
+            "level_flag": 0.050000000000000044,
+            "level_fail": null,
+            "lead": null,
+            "verdict": "NETWORK NEVER FAILS IN RANGE",
+            "spearman_score_vs_error": null,
+            "auroc_all_levels": 0.5,
+            "silent_failures": 0,
+            "n_failures": 1
+          },
+          "load_N": {
+            "rows": [
+              {
+                "level": 0.0,
+                "n": 6,
+                "flag_rate": 0.0,
+                "fail_rate": 0.16666666666666666,
+                "missed": 1,
+                "miss_rate_of_all": 0.16666666666666666
+              },
+              {
+                "level": 0.1,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.16666666666666666,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.25,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.16666666666666666,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.5,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.16666666666666666,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 1.0,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.3333333333333333,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 2.0,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.6666666666666666,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              }
+            ],
+            "level_flag": 0.1,
+            "level_fail": 2.0,
+            "lead": 1.9,
+            "verdict": "OK",
+            "spearman_score_vs_error": 0.3337840889197618,
+            "auroc_all_levels": 0.7211538461538461,
+            "silent_failures": 1,
+            "n_failures": 10
+          },
+          "load_angle_deg": {
+            "rows": [
+              {
+                "level": 0.0,
+                "n": 6,
+                "flag_rate": 0.0,
+                "fail_rate": 0.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.1,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.25,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.5,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.3333333333333333,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 1.0,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.6666666666666666,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 2.0,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 1.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              }
+            ],
+            "level_flag": 0.1,
+            "level_fail": 1.0,
+            "lead": 0.9,
+            "verdict": "OK",
+            "spearman_score_vs_error": 0.6287872640775568,
+            "auroc_all_levels": 0.9583333333333334,
+            "silent_failures": 0,
+            "n_failures": 12
+          },
+          "stem_diameter_mm": {
+            "rows": [
+              {
+                "level": 0.0,
+                "n": 6,
+                "flag_rate": 0.0,
+                "fail_rate": 0.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.1,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.25,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.16666666666666666,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.5,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 1.0,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.8333333333333334,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 2.0,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 1.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              }
+            ],
+            "level_flag": 0.1,
+            "level_fail": 1.0,
+            "lead": 0.9,
+            "verdict": "OK",
+            "spearman_score_vs_error": 0.8047381721124426,
+            "auroc_all_levels": 0.9583333333333334,
+            "silent_failures": 0,
+            "n_failures": 12
+          },
+          "yield_scale-high": {
+            "rows": [
+              {
+                "level": 0.050000000000000044,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.16666666666666666,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.10000000000000009,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.16666666666666666,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.19999999999999996,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.16666666666666666,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.30000000000000004,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.16666666666666666,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              }
+            ],
+            "level_flag": 0.050000000000000044,
+            "level_fail": null,
+            "lead": null,
+            "verdict": "NETWORK NEVER FAILS IN RANGE",
+            "spearman_score_vs_error": 0.016151457061744964,
+            "auroc_all_levels": 0.5,
+            "silent_failures": 0,
+            "n_failures": 4
+          },
+          "yield_scale-low": {
+            "rows": [
+              {
+                "level": 0.050000000000000044,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.16666666666666666,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              }
+            ],
+            "level_flag": 0.050000000000000044,
+            "level_fail": null,
+            "lead": null,
+            "verdict": "NETWORK NEVER FAILS IN RANGE",
+            "spearman_score_vs_error": null,
+            "auroc_all_levels": 0.5,
+            "silent_failures": 0,
+            "n_failures": 1
+          }
+        },
+        "decision": "PASS"
+      },
+      "H5_in_domain_served_only": {
+        "score_normalization": "prediction_normalized_exact",
+        "n_cal_groups_served_data_cal2": 98,
+        "n_disjoint_test_served": 198,
+        "n_disjoint_test_excluded_ood": 2,
+        "q_case_score_frozen": 1.0595,
+        "direct_joint_case_score_coverage": 0.9697,
+        "direct_joint_all_qoi_intervals_coverage": 0.9293,
+        "draws200_case_score_mean": 0.9649,
+        "draws200_case_score_p05": 0.9242,
+        "draws200_case_score_min": 0.9091,
+        "per_qoi_build_intervals": {
+          "u_max": {
+            "q_rel_const_pred_norm": 0.04409,
+            "direct_coverage_served": 0.9495,
+            "draws200_mean": 0.9513,
+            "draws200_p05": 0.9444,
+            "width_vs_tolerance": {
+              "median_halfwidth": 0.0440918022510426,
+              "frac_wider_than_tol": 0.0,
+              "informative": true
+            }
+          },
+          "sigma_p99": {
+            "q_rel_const_pred_norm": 0.05482,
+            "direct_coverage_served": 0.9848,
+            "draws200_mean": 0.9736,
+            "draws200_p05": 0.9288,
+            "width_vs_tolerance": {
+              "median_halfwidth": 0.05481889528076546,
+              "frac_wider_than_tol": 1.0,
+              "informative": false
+            }
+          },
+          "peeq_max": {
+            "q_rel_const_pred_norm": 0.0,
+            "direct_coverage_served": 0.9949,
+            "draws200_mean": 0.9949,
+            "draws200_p05": 0.9949,
+            "width_vs_tolerance": {
+              "median_halfwidth": 0.0,
+              "frac_wider_than_tol": 0.0,
+              "informative": true
+            }
+          }
+        },
+        "conditional_by_ood_quintile": [
+          {
+            "bin": 0,
+            "lo": 0.38295805488322004,
+            "hi": 0.5213246905708482,
+            "n": 40,
+            "coverage": 0.975,
+            "wilson": [
+              0.8711863103652591,
+              0.9955731684973186
+            ]
+          },
+          {
+            "bin": 1,
+            "lo": 0.5213246905708482,
+            "hi": 0.5919080650371104,
+            "n": 39,
+            "coverage": 1.0,
+            "wilson": [
+              0.9103331462924287,
+              1.0
+            ]
+          },
+          {
+            "bin": 2,
+            "lo": 0.5919080650371104,
+            "hi": 0.6608437912013969,
+            "n": 40,
+            "coverage": 0.975,
+            "wilson": [
+              0.8711863103652591,
+              0.9955731684973186
+            ]
+          },
+          {
+            "bin": 3,
+            "lo": 0.6608437912013969,
+            "hi": 0.779688917757064,
+            "n": 39,
+            "coverage": 0.9487179487179487,
+            "wilson": [
+              0.8311435995238639,
+              0.9858220445847259
+            ]
+          },
+          {
+            "bin": 4,
+            "lo": 0.779688917757064,
+            "hi": 1.1071413510304604,
+            "n": 40,
+            "coverage": 0.95,
+            "wilson": [
+              0.8349612263085903,
+              0.9861793326138516
+            ]
+          }
+        ],
+        "decision": "PASS"
+      },
+      "FF_05_H4_golden_and_positioning": {
+        "public_positioning": "d\u00e9tection + repli sur solveur",
+        "tranche3_open_ablation_no_replay_golden_fail": 4,
+        "tranche3_open_prod_replay_golden_fail": 0,
+        "tranche3_open_prod_final_golden_fail": 0,
+        "decision": "PASS"
+      },
+      "FF_06_sm52_hardware": {
+        "fp32_native_only": true,
+        "peak_vram_gib": 0.4362,
+        "budget_gib": 5.0,
+        "decision": "PASS"
+      },
+      "FF_07_vv_invariants": {
+        "cockpit_payloads_validated": 200,
+        "ccx_errors_total": 0,
+        "ccx_warnings_total": 0,
+        "mode_b_rpde_disjoint_checks": [
+          {
+            "id": "V2T-M0-g0000-v0",
+            "rel_diff_u_lin_vs_ccx_nlgeom": 0.0,
+            "r_pde_nominal_linear": 0.0,
+            "r_pde_hidden_E090_shift": 0.1,
+            "hidden_shift_breach_caught_by_mode_b": true,
+            "conformal_invalidated_on_breach": true
+          },
+          {
+            "id": "V2T-M0-g0001-v0",
+            "rel_diff_u_lin_vs_ccx_nlgeom": 0.0,
+            "r_pde_nominal_linear": 0.0,
+            "r_pde_hidden_E090_shift": 0.1,
+            "hidden_shift_breach_caught_by_mode_b": true,
+            "conformal_invalidated_on_breach": true
+          },
+          {
+            "id": "V2T-M0-g0002-v0",
+            "rel_diff_u_lin_vs_ccx_nlgeom": 0.0,
+            "r_pde_nominal_linear": 0.0,
+            "r_pde_hidden_E090_shift": 0.1,
+            "hidden_shift_breach_caught_by_mode_b": true,
+            "conformal_invalidated_on_breach": true
+          },
+          {
+            "id": "V2T-M0-g0003-v0",
+            "rel_diff_u_lin_vs_ccx_nlgeom": 0.0,
+            "r_pde_nominal_linear": 0.0,
+            "r_pde_hidden_E090_shift": 0.1,
+            "hidden_shift_breach_caught_by_mode_b": true,
+            "conformal_invalidated_on_breach": true
+          },
+          {
+            "id": "V2T-M0-g0004-v0",
+            "rel_diff_u_lin_vs_ccx_nlgeom": 0.0,
+            "r_pde_nominal_linear": 0.0,
+            "r_pde_hidden_E090_shift": 0.1,
+            "hidden_shift_breach_caught_by_mode_b": true,
+            "conformal_invalidated_on_breach": true
+          }
+        ],
+        "decision": "PASS"
+      },
+      "wall_s": 434.0
+    },
+    "datacenter": {
+      "n_disjoint_id_geometries": 200,
+      "n_disjoint_graded_probes": 198,
+      "FF_01_C05_cold_geom": {
+        "cache_hits_total": 0,
+        "median_t_surf_geom_s": 0.93027,
+        "median_t_nn_forward_s": 0.08002,
+        "median_t_mode_a_e2e_s": 1.0126,
+        "p95_t_mode_a_e2e_s": 1.15233,
+        "c_ref_8t_preregistered_s": 31.53,
+        "c_ref_8t_live_disjoint_median_s": 38.1337,
+        "speedup_vs_preregistered_8t": 31.14,
+        "speedup_vs_live_disjoint_8t": 37.66,
+        "decision": "PASS"
+      },
+      "FF_02_H1_C01_C03": {
+        "k_pass_primary_raw": 200,
+        "n_cases": 200,
+        "pass_fraction_primary_raw": 1.0,
+        "wilson_95ci": [
+          0.9812,
+          1.0
+        ],
+        "median_case_score": 0.2345,
+        "p95_case_score": 0.5849,
+        "max_case_score": 0.9027,
+        "per_qoi": {
+          "u_max": {
+            "pass_fraction": 1.0,
+            "median_rel_err": 0.00564,
+            "p95_rel_err": 0.01684,
+            "max_rel_err": 0.02817
+          },
+          "sigma_p99": {
+            "pass_fraction": 1.0,
+            "median_rel_err": 0.00744,
+            "p95_rel_err": 0.02882,
+            "max_rel_err": 0.04513
+          },
+          "T_rise": {
+            "pass_fraction": 1.0,
+            "median_rel_err": 0.00709,
+            "p95_rel_err": 0.02269,
+            "max_rel_err": 0.04284
+          },
+          "peeq_max": {
+            "pass_fraction": 1.0,
+            "median_rel_err": 0.0,
+            "p95_rel_err": 0.0,
+            "max_rel_err": 0.0
+          }
+        },
+        "u_ref_secondary_dual_readout": {
+          "policy": "SECONDARY_SENSITIVITY_ONLY (never alters primary U_ref=0 pass/fail verdict)",
+          "primary_fail_count": 0,
+          "s1_rss_pass_fraction": 1.0,
+          "s2_deadband_pass_fraction": 1.0,
+          "primary_fails_in_band_uref": 0,
+          "primary_fails_out_of_band_uref": 0
+        },
+        "decision": "PASS"
+      },
+      "FF_03_C04_b6_paired": {
+        "b6_config": {
+          "feature_mode": "full_20d",
+          "iso": false,
+          "kernel": "rbf",
+          "sn2_min": 0.01,
+          "use_pod": false
+        },
+        "b6_pass_fraction": 0.995,
+        "b6_median_case_score": 0.1933,
+        "b6_p95_case_score": 0.5928,
+        "v2_minus_b6_pass_diff": 0.005,
+        "v2_minus_b6_pass_ci95": [
+          0.0,
+          0.015
+        ],
+        "co_primary_median_cs_improvement": [
+          -0.0412,
+          -0.0699,
+          -0.0099
+        ],
+        "co_primary_p95_cs_improvement": [
+          0.0079,
+          -0.1623,
+          0.1572
+        ],
+        "decision": "PASS"
+      },
+      "FF_04_C11_graded_and_far": {
+        "frozen_threshold_cal": 1.26479,
+        "id_far_disjoint_200": 0.035,
+        "const_param_fp_disjoint_200": 0,
+        "graded_silent_failures": 0,
+        "graded_total_probes": 198,
+        "graded_silent_failure_rate": 0.0,
+        "graded_min_lead": 0.1499999999999999,
+        "graded_remaining_silent_examples": [],
+        "ablation_equal_far": {
+          "thr_no_const_no_box_cal_q99": 1.26479,
+          "no_const_no_box_silent": 18,
+          "no_const_no_box_rate": 0.09091,
+          "thr_no_const_lock_cal_q99": 1.26479,
+          "no_const_lock_silent": 13,
+          "no_const_lock_rate": 0.06566,
+          "no_const_lock_min_lead": "-inf",
+          "production_silent": 0,
+          "production_rate": 0.0
+        },
+        "per_sweep_production": {
+          "E_scale-high": {
+            "rows": [
+              {
+                "level": 0.050000000000000044,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.10000000000000009,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.19999999999999996,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.30000000000000004,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.16666666666666666,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              }
+            ],
+            "level_flag": 0.050000000000000044,
+            "level_fail": null,
+            "lead": null,
+            "verdict": "NETWORK NEVER FAILS IN RANGE",
+            "spearman_score_vs_error": 0.44147315968769574,
+            "auroc_all_levels": 0.8913043478260869,
+            "silent_failures": 0,
+            "n_failures": 1
+          },
+          "E_scale-low": {
+            "rows": [
+              {
+                "level": 0.050000000000000044,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              }
+            ],
+            "level_flag": 0.050000000000000044,
+            "level_fail": null,
+            "lead": null,
+            "verdict": "NETWORK NEVER FAILS IN RANGE",
+            "spearman_score_vs_error": null,
+            "auroc_all_levels": null,
+            "silent_failures": 0,
+            "n_failures": 0
+          },
+          "bore_diameter_mm": {
+            "rows": [
+              {
+                "level": 0.0,
+                "n": 6,
+                "flag_rate": 0.0,
+                "fail_rate": 0.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.1,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.25,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.5,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 1.0,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.6666666666666666,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 2.0,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 1.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              }
+            ],
+            "level_flag": 0.1,
+            "level_fail": 1.0,
+            "lead": 0.9,
+            "verdict": "OK",
+            "spearman_score_vs_error": 0.8392343894546938,
+            "auroc_all_levels": 0.9846153846153847,
+            "silent_failures": 0,
+            "n_failures": 10
+          },
+          "coolant_T_K": {
+            "rows": [
+              {
+                "level": 0.0,
+                "n": 6,
+                "flag_rate": 0.0,
+                "fail_rate": 0.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.1,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.25,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.5,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.16666666666666666,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 1.0,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.6666666666666666,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 2.0,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 1.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              }
+            ],
+            "level_flag": 0.1,
+            "level_fail": 1.0,
+            "lead": 0.9,
+            "verdict": "OK",
+            "spearman_score_vs_error": 0.682326513334395,
+            "auroc_all_levels": 0.9690909090909091,
+            "silent_failures": 0,
+            "n_failures": 11
+          },
+          "h_conv": {
+            "rows": [
+              {
+                "level": 0.0,
+                "n": 6,
+                "flag_rate": 0.0,
+                "fail_rate": 0.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.1,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.25,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.5,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 1.0,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.8333333333333334,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 2.0,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 1.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              }
+            ],
+            "level_flag": 0.1,
+            "level_fail": 1.0,
+            "lead": 0.9,
+            "verdict": "OK",
+            "spearman_score_vs_error": 0.7898982899350213,
+            "auroc_all_levels": 0.990909090909091,
+            "silent_failures": 0,
+            "n_failures": 11
+          },
+          "k_scale-high": {
+            "rows": [
+              {
+                "level": 0.050000000000000044,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.10000000000000009,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.16666666666666666,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.19999999999999996,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 1.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.30000000000000004,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 1.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              }
+            ],
+            "level_flag": 0.050000000000000044,
+            "level_fail": 0.19999999999999996,
+            "lead": 0.1499999999999999,
+            "verdict": "OK",
+            "spearman_score_vs_error": 0.9690874237046978,
+            "auroc_all_levels": 0.9825174825174825,
+            "silent_failures": 0,
+            "n_failures": 13
+          },
+          "k_scale-low": {
+            "rows": [
+              {
+                "level": 0.050000000000000044,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              }
+            ],
+            "level_flag": 0.050000000000000044,
+            "level_fail": null,
+            "lead": null,
+            "verdict": "NETWORK NEVER FAILS IN RANGE",
+            "spearman_score_vs_error": null,
+            "auroc_all_levels": null,
+            "silent_failures": 0,
+            "n_failures": 0
+          },
+          "yield_scale-high": {
+            "rows": [
+              {
+                "level": 0.050000000000000044,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.10000000000000009,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.19999999999999996,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              },
+              {
+                "level": 0.30000000000000004,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              }
+            ],
+            "level_flag": 0.050000000000000044,
+            "level_fail": null,
+            "lead": null,
+            "verdict": "NETWORK NEVER FAILS IN RANGE",
+            "spearman_score_vs_error": 0.19381748474093957,
+            "auroc_all_levels": null,
+            "silent_failures": 0,
+            "n_failures": 0
+          },
+          "yield_scale-low": {
+            "rows": [
+              {
+                "level": 0.050000000000000044,
+                "n": 6,
+                "flag_rate": 1.0,
+                "fail_rate": 0.0,
+                "missed": 0,
+                "miss_rate_of_all": 0.0
+              }
+            ],
+            "level_flag": 0.050000000000000044,
+            "level_fail": null,
+            "lead": null,
+            "verdict": "NETWORK NEVER FAILS IN RANGE",
+            "spearman_score_vs_error": null,
+            "auroc_all_levels": null,
+            "silent_failures": 0,
+            "n_failures": 0
+          }
+        },
+        "decision": "PASS"
+      },
+      "H5_in_domain_served_only": {
+        "score_normalization": "prediction_normalized_exact",
+        "n_cal_groups_served_data_cal2": 98,
+        "n_disjoint_test_served": 193,
+        "n_disjoint_test_excluded_ood": 7,
+        "q_case_score_frozen": 0.5905,
+        "direct_joint_case_score_coverage": 0.9482,
+        "direct_joint_all_qoi_intervals_coverage": 0.8964,
+        "draws200_case_score_mean": 0.9435,
+        "draws200_case_score_p05": 0.8964,
+        "draws200_case_score_min": 0.8342,
+        "per_qoi_build_intervals": {
+          "u_max": {
+            "q_rel_const_pred_norm": 0.01701,
+            "direct_coverage_served": 0.9482,
+            "draws200_mean": 0.9364,
+            "draws200_p05": 0.8808,
+            "width_vs_tolerance": {
+              "median_halfwidth": 0.01700955671491066,
+              "frac_wider_than_tol": 0.0,
+              "informative": true
+            }
+          },
+          "sigma_p99": {
+            "q_rel_const_pred_norm": 0.02848,
+            "direct_coverage_served": 0.9585,
+            "draws200_mean": 0.9372,
+            "draws200_p05": 0.8904,
+            "width_vs_tolerance": {
+              "median_halfwidth": 0.028475472902268335,
+              "frac_wider_than_tol": 0.0,
+              "informative": true
+            }
+          },
+          "T_rise": {
+            "q_rel_const_pred_norm": 0.02335,
+            "direct_coverage_served": 0.9585,
+            "draws200_mean": 0.9568,
+            "draws200_p05": 0.9378,
+            "width_vs_tolerance": {
+              "median_halfwidth": 0.023348645471376134,
+              "frac_wider_than_tol": 0.0,
+              "informative": true
+            }
+          },
+          "peeq_max": {
+            "q_rel_const_pred_norm": 0.0,
+            "direct_coverage_served": 1.0,
+            "draws200_mean": 1.0,
+            "draws200_p05": 1.0,
+            "width_vs_tolerance": {
+              "median_halfwidth": 0.0,
+              "frac_wider_than_tol": 0.0,
+              "informative": true
+            }
+          }
+        },
+        "conditional_by_ood_quintile": [
+          {
+            "bin": 0,
+            "lo": 0.398496862171598,
+            "hi": 0.5697131481507809,
+            "n": 39,
+            "coverage": 1.0,
+            "wilson": [
+              0.9103331462924287,
+              1.0
+            ]
+          },
+          {
+            "bin": 1,
+            "lo": 0.5697131481507809,
+            "hi": 0.6413239462527887,
+            "n": 38,
+            "coverage": 0.9736842105263158,
+            "wilson": [
+              0.8650512388404787,
+              0.9953394123142312
+            ]
+          },
+          {
+            "bin": 2,
+            "lo": 0.6413239462527887,
+            "hi": 0.7001117605810164,
+            "n": 39,
+            "coverage": 0.9743589743589743,
+            "wilson": [
+              0.8681900983014993,
+              0.99545929689901
+            ]
+          },
+          {
+            "bin": 3,
+            "lo": 0.7001117605810164,
+            "hi": 0.7948763427356115,
+            "n": 38,
+            "coverage": 0.8947368421052632,
+            "wilson": [
+              0.7586947827711269,
+              0.9582974265244647
+            ]
+          },
+          {
+            "bin": 4,
+            "lo": 0.7948763427356115,
+            "hi": 1.2190321639438666,
+            "n": 39,
+            "coverage": 0.8974358974358975,
+            "wilson": [
+              0.7642114553714348,
+              0.9593866865533163
+            ]
+          }
+        ],
+        "decision": "FAIL"
+      },
+      "FF_05_H4_golden_and_positioning": {
+        "public_positioning": "d\u00e9tection + repli sur solveur",
+        "tranche3_open_ablation_no_replay_golden_fail": 16,
+        "tranche3_open_prod_replay_golden_fail": 0,
+        "tranche3_open_prod_final_golden_fail": 0,
+        "decision": "PASS"
+      },
+      "FF_06_sm52_hardware": {
+        "fp32_native_only": true,
+        "peak_vram_gib": 0.4576,
+        "budget_gib": 5.0,
+        "decision": "PASS"
+      },
+      "FF_07_vv_invariants": {
+        "cockpit_payloads_validated": 200,
+        "ccx_errors_total": 0,
+        "ccx_warnings_total": 0,
+        "mode_b_rpde_disjoint_checks": [
+          {
+            "id": "V2T-D0-g0000-v0",
+            "r_pde_nominal_ccx": 7e-06,
+            "r_pde_hidden_thermal_shift": 0.251977,
+            "hidden_shift_breach_caught_by_mode_b": true,
+            "conformal_invalidated_on_breach": true
+          },
+          {
+            "id": "V2T-D0-g0001-v0",
+            "r_pde_nominal_ccx": 3.1e-05,
+            "r_pde_hidden_thermal_shift": 0.253491,
+            "hidden_shift_breach_caught_by_mode_b": true,
+            "conformal_invalidated_on_breach": true
+          },
+          {
+            "id": "V2T-D0-g0002-v0",
+            "r_pde_nominal_ccx": 6e-06,
+            "r_pde_hidden_thermal_shift": 0.251468,
+            "hidden_shift_breach_caught_by_mode_b": true,
+            "conformal_invalidated_on_breach": true
+          },
+          {
+            "id": "V2T-D0-g0003-v0",
+            "r_pde_nominal_ccx": 1e-05,
+            "r_pde_hidden_thermal_shift": 0.252178,
+            "hidden_shift_breach_caught_by_mode_b": true,
+            "conformal_invalidated_on_breach": true
+          },
+          {
+            "id": "V2T-D0-g0004-v0",
+            "r_pde_nominal_ccx": 1.4e-05,
+            "r_pde_hidden_thermal_shift": 0.252518,
+            "hidden_shift_breach_caught_by_mode_b": true,
+            "conformal_invalidated_on_breach": true
+          }
+        ],
+        "decision": "PASS"
+      },
+      "wall_s": 507.1
+    }
+  },
+  "governance_postcheck": {
+    "v1_untouched_ok": true,
+    "unseal_log_sha256_unchanged": true,
+    "unseal_log_sha256": "b20c73f15d808dd097d9c52008141e0cc1a229d50b1581279ba008ce02a17114"
+  },
+  "wall_total_s": 941.91
+}
