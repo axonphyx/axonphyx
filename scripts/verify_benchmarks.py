@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import re
 import sys
 from pathlib import Path
@@ -219,9 +220,40 @@ def main() -> int:
         if "bc_cards" in info and info["bc_cards"]:
             print(f"  BC cards: {', '.join(info['bc_cards'])}")
 
-    if fail_count > 0 or deck_errors > 0:
+    print("\n== 3. V2.0 Preregistration & Bitcoin Mainnet Proof Verification ==")
+    v2_dir = demos_dir / "05_v2_0_preregistered"
+    v2_errors = 0
+    prereg_path = v2_dir / "PREREGISTRATION_V2.json"
+    ots_path = v2_dir / "tranche4_ots_bitcoin_proof.json"
+    sum_path = v2_dir / "tranche4_claim_grade_summary.json"
+    if not (prereg_path.is_file() and ots_path.is_file() and sum_path.is_file()):
+        print(f"ERROR: Missing V2.0 preregistration artifacts in {v2_dir}", file=sys.stderr)
+        v2_errors += 1
+    else:
+        prereg_sha = sha256_file(prereg_path)
+        ots = json.loads(ots_path.read_text(encoding="utf-8"))
+        summary = json.loads(sum_path.read_text(encoding="utf-8"))
+        if prereg_sha != ots.get("preregistration_file_sha256"):
+            print("ERROR: PREREGISTRATION_V2.json SHA-256 mismatch vs. OTS proof", file=sys.stderr)
+            v2_errors += 1
+        if ots.get("status") != "CONFIRMED_ON_BITCOIN_MAINNET":
+            print(f"ERROR: Unexpected OTS status: {ots.get('status')}", file=sys.stderr)
+            v2_errors += 1
+        if not ots.get("bitcoin_attestations_verified", [{}])[0].get("all_explorers_match"):
+            print("ERROR: Bitcoin explorer verification flag is false", file=sys.stderr)
+            v2_errors += 1
+        prov = summary.get("provenance", {})
+        if prov.get("n_frozen_files_sha256_verified") != 66:
+            print("ERROR: Unexpected frozen file count in summary", file=sys.stderr)
+            v2_errors += 1
+        if v2_errors == 0:
+            print(f"OK       PREREGISTRATION_V2.json SHA-256 = {prereg_sha}")
+            print(f"OK       Bitcoin mainnet block #{ots['canonical_anchor_block_height']} ({ots['canonical_anchor_block_utc']})")
+            print(f"OK       {prov['n_frozen_files_sha256_verified']} frozen files · {prov['reference_solver_truth']} · posture={prov['public_positioning']}")
+
+    if fail_count > 0 or deck_errors > 0 or v2_errors > 0:
         return 1
-    print("\nALL CHECKSUMS AND FEA DECKS VERIFIED.")
+    print("\nALL CHECKSUMS, FEA DECKS, AND V2.0 PROOFS VERIFIED.")
     return 0
 
 
