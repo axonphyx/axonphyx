@@ -1,0 +1,43 @@
+{
+  "milestone": "V2.3-DEBT2C_BOLTED_CLEVIS_SINGLE_PASS",
+  "family": "bolted_clevis_v1_service",
+  "beacon_type": "LOCAL_SELF_SEALED_NO_EXTERNAL_BEACON",
+  "completed_utc": "2026-12-27T02:47:51Z",
+  "prereg_root_sha256": "0b82ddf9f6b63bda33541a68efc452b3d28e539cc1071751ac68d3a2354bd8be",
+  "eval_runner_note": "Executed via v2_3_bolted_single_pass_exec.py to supply spread_vecs=sigma_gp to score_bolted_clevis_ood without modifying any frozen preregistered file or checkpoint.",
+  "n_test_attempted": 200,
+  "n_test": 200,
+  "n_oracle_nonconvergence": 0,
+  "failed_case_ids": [],
+  "mixed_tol_spec": {
+    "u_max_mm": "max(10%, 10 um)",
+    "sigma_p99_bracket_mpa": "strictly 10%"
+  },
+  "f_served_mixed": 0.375,
+  "n_served_mixed": 75,
+  "f_served_pure_rel_10pct_comparator": 0.07,
+  "S_campagne_mixed_vs_oracle_x": 1.497,
+  "simultaneous_cov_in_domain": 0.9849,
+  "n_in_domain_valid": 199,
+  "wilson_95": [
+    0.9566,
+    0.9949
+  ],
+  "boot200_p05": 0.9698,
+  "stratum_low_cov": 1.0,
+  "stratum_high_cov": 0.9735,
+  "ood_id_far": 0.005,
+  "inv4_invalidation_100pct": true,
+  "ood_300": {
+    "n_probes": 300,
+    "flagged": 300,
+    "silent_failures": 0,
+    "cp95_ub": 0.01222
+  },
+  "verdicts": {
+    "f_served_ge_35pct": true,
+    "cov_ge_92pct_and_p05_ge_90pct": true,
+    "ood_zero_silent": true,
+    "inv4_ok": true
+  }
+}

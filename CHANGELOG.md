@@ -3,6 +3,7 @@
 All notable changes to the AXONPHYX public verification showcase are documented in this file.
 From `v0.2.0` (`ab5426f`) onward, commit history is strictly linear (no force-pushes) and every milestone is tagged.
 
+<<<<<<< HEAD
 ## [v2.0.0] — 2026-12-09
 
 ### Added
@@ -14,6 +15,21 @@ From `v0.2.0` (`ab5426f`) onward, commit history is strictly linear (no force-pu
   - **Verdict (`15/16` PASS, `1/16` FAIL):** `14/14` core gates `PASS` (`60.98×/74.96×` medical `420.5 ms` cold; `31.14×/37.66×` datacenter `1,012.6 ms` cold; `95.00%` medical & `100.00%` datacenter in-domain pass; `+6.50 pts` vs. equal-budget GP; `0.51%` & `0.00%` graded OOD silent failures; `Mode B` `5/5`). Datacenter `H5` split-conformal coverage reported unmodified as **`FAIL`** (`200-draw p05 = 89.64%` vs. `90.00%` floor).
   - Pre-data generator I/O isolation (`AMENDMENT_T4_01`) logged at `0/200` solved cases with `66/66` frozen digests intact; audit posture disclosed as local self-sealing (`third_party_independent_auditor = false`).
 - **Updated V2.0 Showcase Assets (`assets/axonphyx-banner.png`, `assets/v2_0/fig_v2_00..04_en.png`):** Replaced top banner with V2.0 hybrid framing and added 3D geometry/field & benchmark figures generated from frozen checkpoints.
+=======
+## [v2.3.0] - 2026-12-27
+
+Verified maturity scope: **`TRL 4 (hardened + Type A physical validation)`** on `linux_x86_64_airgapped` (`wsl2_scope = out_of_scope_unverified`, `third_party_independent_auditor = false`, `asme_vv40_formal_certification = false`).
+
+### Added
+- **V2.3 Public Evidence Bundle (`demos/05_v2_3_trl4_hardened/`, `RELEASE_NOTES_V2_3.md`, `scripts/verify_v2_3_public_evidence.py`):**
+  - Published verbatim blind single-pass preregistrations, results, lock files, and pre-freeze calibration records for `hip_v2` and `bolted_clevis_v1_service`, plus the consolidated 51-file SHA-256 manifest (`v2_3_release_sha256.txt`) and confirmed **Bitcoin mainnet block `981831`** OpenTimestamps proof (`v2_3_release_sha256.txt.ots`).
+  - **`hip_v2` (Ti-6Al-4V `*PLASTIC + NLGEOM`, JAX/Equinox `M = 5`):** Clean retrain and stratified conformal calibration (`alpha = [0.04, 0.04, 0.025]`) on `test_200`: `H1 = 98.5%` (`197/200`), global coverage `98.0%` (`boot_p05 = 96.5%`), **`Q2 = 100.0%` (`58/58`, `boot_p05 = 100.0%`)**, and `300/300` OOD rejections with conformal invalidation. Raw unadjusted plastic initiation verdict (`tau = 1e-4`) reported transparently: `6/7 = 85.7%` recall (`0.52%` FPR, Clopper-Pearson 95% CI `[42.1%, 99.6%]`; `92.3%` at `0.0%` FPR on `cal_420`).
+  - **`bolted_clevis_v1_service` (3-body S355 + 10.9 contact, linear FEA + 24D ARD GP + VDI 2230):** Mixed metrological tolerance `max(10%, 10 um)` on `u_max_mm` and strict `10%` on `sigma_p99_bracket_mpa` passes `4/4` blind gates on `test_200`: `f_served = 37.5%` (`75/200`, `1.497x` net campaign speedup vs. `0.0%` in V2.2), simultaneous coverage `98.49%` (`boot_p05 = 96.98%`), and `300/300` OOD rejections. Discloses raw GP under-dispersion (`q_low = 24.93`, `q_high = 22.32`) and single-pass execution wrapper wiring (`spread_vecs=sigma_gp`).
+  - **SFC2 Ti-6Al-4V Type A Multi-Replicate Physical Validation (`Boyce et al. 2016`, Zenodo MIT `10.5281/zenodo.21251671`):** Disjoint `5` RD calibration bars + `5` blind TD physical replicates over pre-necking `[0.30, 1.00] mm`. Layer 1 dual-solver parity (`CalculiX 2.21` vs. `Code_Aster 18.1 GDEF_LOG`): `0.405%` L2 on `F(u)` (`0.010%` L2 on nodal `U`), Roache `GCI_fine = 0.070%`, `1.34%` mean error vs. blind TD mean (`10/10` within `U_val_95`). Layer 2 FEA-only surrogate (`280` runs, zero experimental leakage, `SFCARDGPModel` selected on `val_32`): `1.34%` mean error vs. blind TD mean (`10/10` within `U_val_surr_95`), `2/5` complete individual coupons covered (`74.0%` pointwise, reflecting real RD/TD anisotropy under isotropic J2 plasticity), `50/50` OOD/post-peak probes invalidated, plus explicit `u_input` vs. `s_D` and Roache GCI sensitivity disclosures.
+- **Standalone V2.3 Public Evidence Verifier (`scripts/verify_v2_3_public_evidence.py`):** Python 3 stdlib verifier checking all `14/14` published V2.3 files against the Bitcoin-anchored manifest and inspecting the `v2_3_release_sha256.txt.ots` proof for block `981831`.
+
+---
+>>>>>>> b79c64d (feat(v2.3): publish TRL 4 (hardened + Type A physical validation) evidence bundle and Bitcoin block 981831 OTS proof)
 
 ## [v0.3.0] — 2026-11-28
 

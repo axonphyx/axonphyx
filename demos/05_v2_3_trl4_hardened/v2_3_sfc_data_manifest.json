@@ -1,0 +1,287 @@
+{
+  "schema_version": "v2.3-sfc-phase0-manifest-1.0",
+  "generated_utc": "2026-12-27T03:40:03.872550+00:00",
+  "data_dir_rel": "data/external_open/sfc/sfc2_zenodo_21251671",
+  "phase0_gate_status": "PASS",
+  "challenge_id": "sfc2_ti64",
+  "title": "Second Sandia Fracture Challenge (SFC2) \u2014 Ti-6Al-4V Sheet Multi-Replicate Dataset",
+  "citation": "Boyce, B. L. et al. (2016) The second Sandia Fracture Challenge: predictions of ductile failure under quasi-static and moderate-rate dynamic loading. Int. J. Fract. 198:5-100; archived in Farsi, Bouziani & Ham (Zenodo 10.5281/zenodo.21251671, MIT).",
+  "doi": "10.1007/s10704-016-0089-7",
+  "archive_doi": "10.5281/zenodo.21251671",
+  "archive_license": "MIT",
+  "material": "Ti-6Al-4V (3.15 mm rolled sheet, ASTM E8 subsize)",
+  "geometry_mode": "SFC2_ASTM_E8_SUBSIZE_3D",
+  "geometry_nominal_mm": {
+    "thickness_mm": 3.15,
+    "gage_width_mm": 6.35,
+    "gage_length_mm": 25.4
+  },
+  "displacement_measurand": "GAUGE_EXTENSOMETER_MM",
+  "u_D_type": "TYPE_A_MULTI_REPLICATE_EXPERIMENTAL",
+  "n_replicates": 5,
+  "replicate_columns": [
+    "TD2_force_kN",
+    "TD3_force_kN",
+    "TD4_force_kN",
+    "TD6_force_kN",
+    "TD7_force_kN"
+  ],
+  "calibration_columns": [
+    "RD2_force_kN",
+    "RD5_force_kN",
+    "RD6_force_kN",
+    "RD7_force_kN",
+    "RD8_force_kN"
+  ],
+  "n_calibration_replicates": 5,
+  "u_type_a_min_mm": 0.3,
+  "u_pre_crack_max_mm": 1.0,
+  "min_replicate_u_peak_mm": 1.3136623,
+  "replicate_u_peak_mm": {
+    "TD2_force_kN": 1.3136623,
+    "TD3_force_kN": 1.9107815,
+    "TD4_force_kN": 1.9740059,
+    "TD6_force_kN": 1.9388812,
+    "TD7_force_kN": 1.8967316
+  },
+  "replicate_F_peak_n": {
+    "TD2_force_kN": 21084.454,
+    "TD3_force_kN": 20966.597,
+    "TD4_force_kN": 21097.884000000002,
+    "TD6_force_kN": 21126.921,
+    "TD7_force_kN": 21237.085
+  },
+  "elastic_toe_disclosure": {
+    "shared_linear_toe_end_mm": 0.23885,
+    "nominal_elastic_slope_n_per_mm": 90562.49786159252,
+    "note": "In the archived SFC2 tensile.csv, rows with u <= 0.239 mm share a common aligned elastic ramp (s_D == 0). Type A multi-replicate evaluation is therefore restricted to u in [0.30, 1.00] mm where all replicates are distinct (s_D > 0)."
+  },
+  "u_grid_mm": [
+    0.3,
+    0.37777777777777777,
+    0.45555555555555555,
+    0.5333333333333333,
+    0.6111111111111112,
+    0.6888888888888889,
+    0.7666666666666666,
+    0.8444444444444446,
+    0.9222222222222223,
+    1.0
+  ],
+  "force_matrix_n": [
+    [
+      20860.71616768708,
+      20671.724773423917,
+      20593.7127783864,
+      20503.093435399354,
+      20434.456058780183,
+      20443.307608567713,
+      20499.112380543294,
+      20539.421399094528,
+      20586.18097454241,
+      20640.14856913187
+    ],
+    [
+      20612.46144481155,
+      20504.692042772906,
+      20479.918490902797,
+      20488.286285646976,
+      20510.834278461614,
+      20558.636957709976,
+      20591.285681523754,
+      20617.58490991749,
+      20652.11148775006,
+      20698.22014337692
+    ],
+    [
+      20738.893643737374,
+      20617.763238776282,
+      20583.367197504853,
+      20587.36570558568,
+      20606.50391013513,
+      20638.36985288173,
+      20667.09821070483,
+      20713.07933065794,
+      20763.652082795918,
+      20805.435888139185
+    ],
+    [
+      20955.885126646102,
+      21161.387098379946,
+      20961.452866830146,
+      20709.614407729332,
+      20653.663460639305,
+      20681.681805018856,
+      20714.23013548984,
+      20768.062188972068,
+      20816.96304520883,
+      20847.663911473057
+    ],
+    [
+      20444.659288884017,
+      20500.45987116914,
+      20556.257365663907,
+      20612.059524848886,
+      20667.854442443793,
+      20723.657861394586,
+      20779.45251922368,
+      20866.569211624093,
+      20922.728907686862,
+      20945.835229130902
+    ]
+  ],
+  "type_a_stats": {
+    "n_replicates": 5,
+    "D_bar_n": [
+      20722.52313435322,
+      20691.20540490444,
+      20634.941739857622,
+      20580.083871842045,
+      20574.662430092005,
+      20609.130817114572,
+      20650.23578549708,
+      20700.943408053223,
+      20748.32729959682,
+      20787.460748250385
+    ],
+    "s_D_n": [
+      201.95607171493572,
+      272.9538260134597,
+      187.87809556899325,
+      89.73286932614019,
+      99.58872092514892,
+      110.99772211665325,
+      108.84619971908268,
+      127.59517699299421,
+      133.1451732491552,
+      121.13501391529861
+    ],
+    "u_D_mean_n": [
+      90.31750096468376,
+      122.06866193694927,
+      84.02163863509418,
+      40.12975912587104,
+      44.537429956177746,
+      49.6396904000937,
+      48.67750033287747,
+      57.06229787149045,
+      59.544331652219505,
+      54.17322511399813
+    ],
+    "F_peak_bar_n": 21102.588200000006,
+    "s_F_peak_n": 96.85822054786985,
+    "u_D_F_peak_n": 43.31631306494078
+  },
+  "pooled_type_a_stats": {
+    "n_replicates": 10,
+    "D_bar_n": [
+      20517.321955009942,
+      20541.36134899456,
+      20582.35134165601,
+      20600.554646547225,
+      20651.171549006576,
+      20730.37348954049,
+      20788.798291576808,
+      20844.06082757886,
+      20891.815761374386,
+      20925.801748652095
+    ],
+    "s_D_n": [
+      272.1965887617065,
+      243.75563271410556,
+      140.91761575620816,
+      77.86714299292943,
+      120.76237903490781,
+      155.98517681591906,
+      174.00134458371667,
+      180.16876173603958,
+      182.12969583503195,
+      174.12389536292198
+    ],
+    "u_D_mean_n": [
+      86.07611918151838,
+      77.08229918720245,
+      44.562062823004865,
+      24.623752674767747,
+      38.18841734108752,
+      49.326843996239546,
+      55.024056481634744,
+      56.97436502980774,
+      57.59446683923834,
+      55.06281044076646
+    ],
+    "F_peak_bar_n": 21168.564899999998,
+    "s_F_peak_n": 114.20007652600027,
+    "u_D_F_peak_n": 36.113235078769,
+    "replicate_columns": [
+      "RD2_force_kN",
+      "RD5_force_kN",
+      "RD6_force_kN",
+      "RD7_force_kN",
+      "RD8_force_kN",
+      "TD2_force_kN",
+      "TD3_force_kN",
+      "TD4_force_kN",
+      "TD6_force_kN",
+      "TD7_force_kN"
+    ]
+  },
+  "secondary_shear_summary": {
+    "status": "SECONDARY_CROSS_GEOMETRY_DIAGNOSTIC_ONLY",
+    "n_replicates": 4,
+    "replicate_columns": [
+      "VA1_force_kN",
+      "VA2_force_kN",
+      "VP2_force_kN",
+      "VP6_force_kN"
+    ],
+    "min_u_peak_mm": 1.9037565,
+    "F_peak_n_by_specimen": {
+      "VA1_force_kN": 30194.1,
+      "VA2_force_kN": 29626.8,
+      "VP2_force_kN": 27792.5,
+      "VP6_force_kN": 27724.3
+    },
+    "note": "n=4 < 5: archived as a blind cross-geometry transfer diagnostic (notched shear coupon, t=3.100 mm); NOT counted toward the n>=5 primary Type A TRL-4 hardened gate."
+  },
+  "source_files_sha256": {
+    "LICENSE": "93f981b448b1346563de2e2139c2bd647dbf34a791b9ed55c2b1a9c0a163db5b",
+    "shear.csv": "49d524d6d4cf6af5d92119839d1c72925f7b10513d469e6784e087a385d0e52f",
+    "shear_coupon_2d.msh": "ad690fe21362ae35c2cbd30410a36658d08d11a34a659feca331997481352020",
+    "tensile.csv": "582dc064f2f136d8b4a2e2f3bcc1e821d30c69dd5bd3d304e842dc5197b1a49a",
+    "tensile_coupon_2d.msh": "495596cb772cb1cf5e70a45eadcd64dae3f71b5b2e2b8621acba3582a3bc9141",
+    "zenodo_metadata.json": "91fcb67f9c07eef78ec736560b281ca50eb90f5ad0ad299f65d3c860a1a8cfcc"
+  },
+  "tensile_calibration_summary": [
+    {
+      "specimen_id": "RD2_force_kN",
+      "n_points": 143,
+      "max_eps_eng": 0.039273240944881896,
+      "max_sigma_eng_mpa": 1050.42429696288
+    },
+    {
+      "specimen_id": "RD5_force_kN",
+      "n_points": 143,
+      "max_eps_eng": 0.039273240944881896,
+      "max_sigma_eng_mpa": 1055.6341957255345
+    },
+    {
+      "specimen_id": "RD6_force_kN",
+      "n_points": 143,
+      "max_eps_eng": 0.039273240944881896,
+      "max_sigma_eng_mpa": 1052.8976877890263
+    },
+    {
+      "specimen_id": "RD7_force_kN",
+      "n_points": 143,
+      "max_eps_eng": 0.039273240944881896,
+      "max_sigma_eng_mpa": 1057.656892888389
+    },
+    {
+      "specimen_id": "RD8_force_kN",
+      "n_points": 143,
+      "max_eps_eng": 0.039273240944881896,
+      "max_sigma_eng_mpa": 1048.3976002999627
+    }
+  ]
+}

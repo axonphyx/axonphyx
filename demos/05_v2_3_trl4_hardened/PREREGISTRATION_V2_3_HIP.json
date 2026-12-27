@@ -1,0 +1,27 @@
+{
+  "schema_version": "axonphyx.v2.3.debts.preregistration.v1",
+  "family": "hip_v2",
+  "frozen_utc": "2026-12-26T22:39:37Z",
+  "root_sha256": "55baf21df3979b1aefe2b7c05c2d9540bab0ff3d5f59a153edd7404dcc42afd3",
+  "frozen_files": {
+    "src/axonphyx/safety/hip_v2_v23_calibrator.py": "209edb67e2274ea8d6907348d6d6db64accc5e957854f53f3ebbe18a1296a29b",
+    "scripts/v2_3_hip_v2_train_and_calibrate.py": "e94941d5f7e04a0021658001c273fa9932caefe1396a3c242982cab90aefd766",
+    "scripts/v2_3_single_pass_runner.py": "2ad1dfa622c749c07e86c5d852cab2686281b7f5a25647d90b05223176b78309",
+    "checkpoints/v2_3/hip_v2/cond_norm_stats.npz": "ea06297d334c27e05ce6b8ae766c74ecea0095cc94fd3e612fdcc7785d295764",
+    "checkpoints/v2_3/hip_v2/joint_mondrian_v23.npz": "00e9e6241779248ee4507274e48fb074f4cb477e14c37523ca6ca6b3f8389fb8",
+    "checkpoints/v2_3/hip_v2/ood_detector_hip_v2_v23.npz": "29074a73a8f31062b778ae856a29ce159d2a410d44d7d176c1c5e6a0dc47d906",
+    "checkpoints/v2_3/hip_v2/peeq_tau_v23.json": "e5273bc72a7a4bc439358f09f45b790ec81f7c787c130989852acc2996183af6",
+    "checkpoints/v2_3/hip_v2/train_logs.json": "2cf2ff80c689f31875eaa46b8969cc88163daa8690c422b61c16a410b5343be5",
+    "checkpoints/v2_3/hip_v2/v2_3_hip_seed0.eqx": "3336387adbfd2345dc861f22faef0eee54f8588cb86245a54d451b33fc593cf2",
+    "checkpoints/v2_3/hip_v2/v2_3_hip_seed1.eqx": "2d9a4ee3ca35a6b9806095710d0513a10e94073801ddb15afd491835fba44695",
+    "checkpoints/v2_3/hip_v2/v2_3_hip_seed2.eqx": "d944ee6503550457191cdcb7a5e9cae36f5b16d6fd1c5a03c89a28a562bb872f",
+    "checkpoints/v2_3/hip_v2/v2_3_hip_seed3.eqx": "9a7daf02e20ec4a18398da41a3d897554451e1adf3539529edcf63618b665b30",
+    "checkpoints/v2_3/hip_v2/v2_3_hip_seed4.eqx": "28a33341dcd116d8d43f4aee37b233fe543995542bcc5ef4f05d59fc59c36503"
+  },
+  "test_protocol": {
+    "n_id": 200,
+    "n_ood": 300,
+    "sampling_law": "STRICTLY_IID_UNIFORM_DISJOINT",
+    "post_freeze_retuning_allowed": false
+  }
+}

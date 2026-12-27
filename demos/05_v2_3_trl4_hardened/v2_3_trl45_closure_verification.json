@@ -1,0 +1,127 @@
+{
+  "schema_version": "axonphyx.v2.3.trl4_hardened_closure.v1",
+  "generated_utc": "2026-12-27T04:30:00Z",
+  "current_level": "TRL 4 (hardened + Type A physical validation)",
+  "target_os_scope": "linux_x86_64_airgapped",
+  "wsl2_scope": "out_of_scope_unverified",
+  "governance_honesty": {
+    "wsl2_live_verified": false,
+    "third_party_independent_auditor": false,
+    "industrial_pilot": false,
+    "asme_vv40_formal_certification": false,
+    "zero_gpl_imports_in_src_axonphyx": true,
+    "zero_cad_redistribution": true,
+    "telemetry_enabled": false,
+    "external_cdn_requests": false,
+    "historical_ots_sha256_intact": "368/368"
+  },
+  "lot_a_debts_closed": {
+    "debt_2a_registry_and_os_scope": {
+      "status": "CLOSED",
+      "commit": "945cede",
+      "gate": "tests/unit/test_registry_json_consistency.py"
+    },
+    "debt_2b_hip_v2_clean_retrain_and_stratum_alpha": {
+      "status": "CLOSED_WITH_RAW_PEEQ_CAVEAT",
+      "preregistration": "docs/PREREGISTRATION_V2_3_HIP.json",
+      "results_file": "results/v2_3_hip_single_pass_results.json",
+      "lock_file": "results/v2_3_hip_single_pass_lock.json",
+      "beacon_type": "LOCAL_SELF_SEALED_NO_EXTERNAL_BEACON",
+      "vram_peak_gib": 0.4169,
+      "blind_test_200": {
+        "n_cases": 200,
+        "h1_pass_rate": 0.985,
+        "h1_neck_30_38": 0.9741,
+        "h1_stem_38_45": 1.0,
+        "conformal_global_cov": 0.98,
+        "conformal_global_boot_p05": 0.965,
+        "conformal_q2_cov": 1.0,
+        "conformal_q2_boot_p05": 1.0,
+        "peeq_tau": 0.0001,
+        "peeq_recall_raw": 0.8571,
+        "peeq_tp_over_n_pos": "6/7",
+        "peeq_elastic_fpr": 0.0052,
+        "peeq_gate_ge_90pct": false,
+        "ood_300_flagged": 300,
+        "inv4_ok": true
+      }
+    },
+    "debt_2c_bolted_clevis_mixed_tolerance": {
+      "status": "CLOSED_4_OF_4_PASS",
+      "preregistration": "docs/PREREGISTRATION_V2_3_BOLTED.json",
+      "results_file": "results/v2_3_bolted_single_pass_results.json",
+      "lock_file": "results/v2_3_bolted_single_pass_lock.json",
+      "beacon_type": "LOCAL_SELF_SEALED_NO_EXTERNAL_BEACON",
+      "tolerance_spec": {
+        "u_max_mm": "max(10%, 10 um)",
+        "sigma_p99_bracket_mpa": "strictly 10% relative"
+      },
+      "fresh_cal_v23_converged": "239/240",
+      "blind_test_200": {
+        "n_cases": 200,
+        "f_served_mixed": 0.375,
+        "n_served_mixed": 75,
+        "f_served_pure_rel_10pct_comparator": 0.07,
+        "S_campagne_mixed_vs_oracle_x": 1.497,
+        "simultaneous_cov_in_domain": 0.9849,
+        "boot200_p05": 0.9698,
+        "stratum_low_cov": 1.0,
+        "stratum_high_cov": 0.9735,
+        "ood_300_flagged": 300,
+        "inv4_ok": true
+      }
+    }
+  },
+  "lot_b_sfc2_type_a_physical_validation": {
+    "challenge_id": "sfc2_ti64",
+    "citation": "Boyce et al. (2016) Int. J. Fract. 198:5-100 (DOI 10.1007/s10704-016-0089-7); Zenodo archive 10.5281/zenodo.21251671 (MIT)",
+    "u_D_type": "TYPE_A_MULTI_REPLICATE_EXPERIMENTAL",
+    "n_replicates_blind_td": 5,
+    "n_calibration_disjoint_rd": 5,
+    "pre_necking_window_mm": [0.3, 1.0],
+    "layer1_fea_oracle": {
+      "results_file": "results/v2_3_sfc_fea_parity_gci.json",
+      "med_msh_nodal_identity_mm": 7.11e-15,
+      "roache_max_gci_fine_pct": 0.07,
+      "dual_solver_curve_l2_pct": 0.405,
+      "dual_solver_curve_corr": 0.999995,
+      "dual_solver_nodal_u_l2_pct": 0.01,
+      "dual_solver_nodal_u_corr": 1.0,
+      "code_aster_vm_peak_mb": 1613.73,
+      "blind_td_mean_rel_err_pct": 1.34,
+      "blind_td_within_U_val_95": "10/10",
+      "blind_td_max_abs_E_over_U_val_95": 0.86
+    },
+    "layer2_learned_surrogate_direct_physical_validation": {
+      "results_file": "results/v2_3_sfc_experimental_vv40_report.json",
+      "report_md": "results/v2_3_sfc_experimental_vv40_report.md",
+      "doe_fea_only_cases": "280/280 (0 errors, 0 experimental leakage)",
+      "cal_sampling_law": "IID_UNIFORM_RNG",
+      "val_32_neural_rmse_n": 13.41,
+      "val_32_ard_gp_rmse_n": 0.55,
+      "selected_model": "SFCARDGPModel",
+      "vram_peak_gib": 1.257,
+      "surrogate_vs_fea_mean_rel_pct": 0.001,
+      "blind_td_mean_rel_err_pct": 1.34,
+      "blind_td_within_U_val_surr_95_triangle": "10/10",
+      "blind_td_max_abs_E_over_U_val_surr_95": 0.86,
+      "individual_coupons_simultaneous_covered": "2/5",
+      "individual_coupons_pointwise_cov_pct": 74.0,
+      "ood_and_post_peak_invalidation": "50/50 (100%, 0 escapes)"
+    }
+  },
+  "lot_c_verification_gates": {
+    "check_fast_constraints_with_tests": "PASS (0 GPL across 59 files, 0 tracked .stp)",
+    "verify_full_bundle_strict": "PASS (368/368 OTS SHA-256, 26/26 V2.3 checkpoints, 57/57 unit tests, PDF 1.4 in 12.26 ms)",
+    "scientific_vv_invariants_gate": "PASS (8/8)",
+    "docker_airgapped_build_network_none": "PASS (axonphyx:v2.3)",
+    "docker_live_network_none_http_and_pdf_smoke": {
+      "status": "PASS",
+      "http_root": 200,
+      "http_health": 200,
+      "checkpoints_ready_all_4_families": true,
+      "http_predict_inv4_ok": true,
+      "http_report_pdf_bytes": 5227
+    }
+  }
+}

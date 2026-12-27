@@ -1,0 +1,80 @@
+{
+  "milestone": "V2.3-DEBT2C_BOLTED_CLEVIS_MIXED_TOL_PREFREEZE",
+  "cal_origin": "FRESH_DISJOINT_CAL_V23_240",
+  "n_cal_attempted": 240,
+  "n_cal": 239,
+  "n_cal_oracle_nonconvergence": 1,
+  "failed_cal_case_ids": [
+    "V23BC-CA-0142"
+  ],
+  "n_val": 64,
+  "mixed_tol_spec": {
+    "u_max_mm": "max(10%, 10 um)",
+    "sigma_p99_bracket_mpa": "strictly 10% relative"
+  },
+  "calibrator_mixed": {
+    "schema_version": "axonphyx.v2.3.mixed_tol_2stratum_conformal.v1",
+    "u_tie_split_mm": 0.04,
+    "alpha": 0.04,
+    "q_low": 24.929259514912864,
+    "q_high": 22.31900379658373,
+    "n_low": 108,
+    "n_high": 131,
+    "qoi_keys": [
+      "u_max_mm",
+      "sigma_p99_bracket_mpa"
+    ],
+    "tol_spec": {
+      "u_max_mm": [
+        0.1,
+        0.01
+      ],
+      "sigma_p99_bracket_mpa": [
+        0.1,
+        0.0
+      ]
+    },
+    "eps_qoi": {
+      "u_max_mm": 0.002,
+      "sigma_p99_bracket_mpa": 0.002
+    }
+  },
+  "mixed_tol_cal_cv5": {
+    "n": 239,
+    "f_served_cv5": 0.3389,
+    "n_served_cv5": 81,
+    "simultaneous_cov_cv5": 0.9707,
+    "boot200_p05_cv5": 0.954
+  },
+  "mixed_tol_val64_eval": {
+    "n": 64,
+    "f_served": 0.4375,
+    "n_served": 28,
+    "simultaneous_cov": 1.0,
+    "boot200_p05": 1.0,
+    "inv4_ok": true,
+    "S_low_cov": 1.0,
+    "S_high_cov": 1.0,
+    "S_low_f_served": 0.3226,
+    "S_high_f_served": 0.5455
+  },
+  "pure_rel_10pct_comparator_cal_cv5": {
+    "n": 239,
+    "f_served_cv5": 0.1213,
+    "n_served_cv5": 29,
+    "simultaneous_cov_cv5": 0.9623,
+    "boot200_p05_cv5": 0.9414
+  },
+  "pure_rel_10pct_comparator_val64": {
+    "n": 64,
+    "f_served": 0.0625,
+    "n_served": 4,
+    "simultaneous_cov": 1.0,
+    "boot200_p05": 1.0,
+    "inv4_ok": true,
+    "S_low_cov": 1.0,
+    "S_high_cov": 1.0,
+    "S_low_f_served": 0.0323,
+    "S_high_f_served": 0.0909
+  }
+}

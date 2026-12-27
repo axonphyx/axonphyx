@@ -1,0 +1,177 @@
+{
+  "milestone": "V2.3-DEBT2B_HIP_V2_SINGLE_PASS",
+  "family": "hip_v2",
+  "beacon_type": "LOCAL_SELF_SEALED_NO_EXTERNAL_BEACON",
+  "completed_utc": "2026-12-26T23:31:00Z",
+  "tau_peeq": 0.0001,
+  "accuracy_and_plastic": {
+    "global_u_sigma": {
+      "n": 200,
+      "h1_pass_count": 197,
+      "h1_pass_rate": 0.985,
+      "h1_wilson_95": [
+        0.9568,
+        0.9949
+      ],
+      "u_max_pass_rate": 0.99,
+      "sigma_p99_pass_rate": 0.995,
+      "median_rel_u": 0.01106,
+      "median_rel_sigma_p99": 0.01078,
+      "p95_case_score": 0.8176,
+      "worst_case_score": 1.4627
+    },
+    "regime_neck_fillet_30_38": {
+      "n": 116,
+      "h1_pass_count": 113,
+      "h1_pass_rate": 0.9741,
+      "h1_wilson_95": [
+        0.9267,
+        0.9912
+      ],
+      "u_max_pass_rate": 0.9828,
+      "sigma_p99_pass_rate": 0.9914,
+      "median_rel_u": 0.01162,
+      "median_rel_sigma_p99": 0.01232,
+      "p95_case_score": 0.8562,
+      "worst_case_score": 1.4627
+    },
+    "regime_stem_38_45": {
+      "n": 84,
+      "h1_pass_count": 84,
+      "h1_pass_rate": 1.0,
+      "h1_wilson_95": [
+        0.9563,
+        1.0
+      ],
+      "u_max_pass_rate": 1.0,
+      "sigma_p99_pass_rate": 1.0,
+      "median_rel_u": 0.01013,
+      "median_rel_sigma_p99": 0.00819,
+      "p95_case_score": 0.6239,
+      "worst_case_score": 0.7108
+    },
+    "plastic_initiation": {
+      "at_clamp_2e5": {
+        "threshold": 2e-05,
+        "TP": 6,
+        "FN": 1,
+        "n_pos_gt_1e4": 7,
+        "recall": 0.8571,
+        "recall_cp95": [
+          0.4213,
+          0.9964
+        ],
+        "elastic_FP": 2,
+        "n_elastic": 191,
+        "elastic_fpr": 0.0105,
+        "elastic_fpr_cp95": [
+          0.0013,
+          0.0373
+        ]
+      },
+      "at_selected_tau": {
+        "threshold": 0.0001,
+        "TP": 6,
+        "FN": 1,
+        "n_pos_gt_1e4": 7,
+        "recall": 0.8571,
+        "recall_cp95": [
+          0.4213,
+          0.9964
+        ],
+        "elastic_FP": 1,
+        "n_elastic": 191,
+        "elastic_fpr": 0.0052,
+        "elastic_fpr_cp95": [
+          0.0001,
+          0.0288
+        ]
+      },
+      "at_1e4": {
+        "threshold": 0.0001,
+        "TP": 6,
+        "FN": 1,
+        "n_pos_gt_1e4": 7,
+        "recall": 0.8571,
+        "recall_cp95": [
+          0.4213,
+          0.9964
+        ],
+        "elastic_FP": 1,
+        "n_elastic": 191,
+        "elastic_fpr": 0.0052,
+        "elastic_fpr_cp95": [
+          0.0001,
+          0.0288
+        ]
+      },
+      "informative_frank_gt_1e3": {
+        "n": 6,
+        "mae": 0.000725,
+        "median_rel_err": 0.191
+      }
+    }
+  },
+  "conformal_served_only": {
+    "inv4_ood_ok": true,
+    "inv4_bracket_ok": true,
+    "global": {
+      "n_served": 200,
+      "simultaneous_cov": 0.98,
+      "wilson_95": [
+        0.9497,
+        0.9922
+      ],
+      "boot200_p05": 0.965,
+      "med_rel_hw_u": 0.0553,
+      "med_rel_hw_sigma": 0.0431
+    },
+    "Q0": {
+      "n_served": 64,
+      "simultaneous_cov": 0.9688,
+      "wilson_95": [
+        0.893,
+        0.9914
+      ],
+      "boot200_p05": 0.9375,
+      "med_rel_hw_u": 0.0398,
+      "med_rel_hw_sigma": 0.031
+    },
+    "Q1": {
+      "n_served": 78,
+      "simultaneous_cov": 0.9744,
+      "wilson_95": [
+        0.9112,
+        0.9929
+      ],
+      "boot200_p05": 0.9487,
+      "med_rel_hw_u": 0.0553,
+      "med_rel_hw_sigma": 0.0431
+    },
+    "Q2": {
+      "n_served": 58,
+      "simultaneous_cov": 1.0,
+      "wilson_95": [
+        0.9379,
+        1.0
+      ],
+      "boot200_p05": 1.0,
+      "med_rel_hw_u": 0.076,
+      "med_rel_hw_sigma": 0.0591
+    }
+  },
+  "ood_300": {
+    "n_probes": 300,
+    "flagged": 300,
+    "silent_failures": 0,
+    "cp95_ub": 0.01222
+  },
+  "verdicts": {
+    "h1_ge_92": true,
+    "h5_global_cov_ge_92_and_p05_ge_90": true,
+    "h5_q2_p05_ge_88": true,
+    "peeq_recall_ge_90_and_fpr_le_3": false,
+    "ood_zero_silent": true,
+    "inv4_ok": true
+  }
+}
