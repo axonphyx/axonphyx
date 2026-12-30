@@ -1,0 +1,73 @@
+{
+  "schema_version": "axonphyx.v2.4.preregistration.sealed.v1",
+  "status": "SEALED_IMMUTABLE_PRE_BLIND_TEST",
+  "frozen_utc": "2026-12-28T15:44:13Z",
+  "beacon_type": "LOCAL_SELF_SEALED_NO_EXTERNAL_BEACON",
+  "root_sha256": "666316ac91a675333a10586f46539ebc65f17dbd22e4d1f71fdac567163efd22",
+  "target_trl_level": "TRL 4 (hardened + Type A physical validation)",
+  "target_os_scope": "linux_x86_64_airgapped",
+  "asme_vv40_formal_certification": false,
+  "post_freeze_retuning_allowed": false,
+  "v23_frozen_integrity_verified": {
+    "docs/PREREGISTRATION_V2_3_BOLTED.json": 7,
+    "docs/PREREGISTRATION_V2_3_HIP.json": 13
+  },
+  "frozen_files": {
+    "src/axonphyx/safety/bolted_v24_conformal.py": "fbab0726c68ab0ffcfaa189743757f241a6ed34a6181cfbf729b5ab5edfe4927",
+    "src/axonphyx/safety/hip_v2_v24_calibrator.py": "043ad2712fa4dd37cfac2f03ff1c7f35f1ab3aed34e2239f8d93889b40608c59",
+    "src/axonphyx/validation/sfc_v24_anisotropy.py": "970c91e041619e2862b4947091bdaa29f1982bf4686ef2ab92a5dbfd44c856cd",
+    "scripts/v2_4_phase2_bolted.py": "cf30c98a154acad898c19a9da9a0b4189367f9fe7c239fe99b75288513c8168f",
+    "scripts/v2_4_phase2_hip.py": "8cafa98f58c199064578b4f4982f6a29df488f1c931966852bd5ad8ec26bc17b",
+    "scripts/v2_4_phase2_sfc_hill48.py": "7f428201c52c93f352ac026376fcc34b28a91e332c4d530f0e45d9634889f7d5",
+    "docs/PREREGISTRATION_V2_4_PLAN.md": "d3c91e2018aebdca7f019d333652ec9a37f154baf2985dd284f030b0bfc83917",
+    "checkpoints/v2_4/bolted_clevis_service/gp_ard_primary.npz": "31218a0e3f54ba5988cdfe93ea593e3530dda4938b57e0cbb49f934f48836136",
+    "checkpoints/v2_4/bolted_clevis_service/gp_ard_informative.npz": "48a58155ba84403b9fd1a65f6069ebdb4db99c8097fbe15a7e7d9828f49abf46",
+    "checkpoints/v2_4/bolted_clevis_service/ood_detector_service.npz": "6ccf3b54408c1c7346720f566248b64aae8d09443dc8224dccfcf94de0768b6d",
+    "checkpoints/v2_4/bolted_clevis_service/conformal_weighted_v24.json": "40e1807ef3cf42676143adee7ac8be67ddaae489cd4211c46b1fdb0a00dc0fb5",
+    "checkpoints/v2_4/bolted_clevis_service/gp_variance_recal_v24.json": "6f76a224e35b154705cc68da271ecd89e68b43a635da2b051fcf6346c8a7f72f",
+    "checkpoints/v2_4/bolted_clevis_service/scaling_cfg_val64_v24.json": "12d242a98f1d18ec7b7abc6375206627b95af6e1a523a6d77cf02417b723df9c",
+    "checkpoints/v2_4/hip_v2/local_scale_mondrian_v24.json": "e6bd7381e574395589851c57db7468bdaaada07a063e66915a17cebf97b6b730",
+    "checkpoints/v2_4/hip_v2/peeq_onset_v24.json": "65209a0745c68700f5b73609b92a4c6cff01fb4f78867b9aa6bcc61da9a0c20d",
+    "checkpoints/v2_3/hip_v2/cond_norm_stats.npz": "ea06297d334c27e05ce6b8ae766c74ecea0095cc94fd3e612fdcc7785d295764",
+    "checkpoints/v2_3/hip_v2/joint_mondrian_v23.npz": "00e9e6241779248ee4507274e48fb074f4cb477e14c37523ca6ca6b3f8389fb8",
+    "checkpoints/v2_3/hip_v2/ood_detector_hip_v2_v23.npz": "29074a73a8f31062b778ae856a29ce159d2a410d44d7d176c1c5e6a0dc47d906",
+    "checkpoints/v2_3/hip_v2/v2_3_hip_seed0.eqx": "3336387adbfd2345dc861f22faef0eee54f8588cb86245a54d451b33fc593cf2",
+    "checkpoints/v2_3/hip_v2/v2_3_hip_seed1.eqx": "2d9a4ee3ca35a6b9806095710d0513a10e94073801ddb15afd491835fba44695",
+    "checkpoints/v2_3/hip_v2/v2_3_hip_seed2.eqx": "d944ee6503550457191cdcb7a5e9cae36f5b16d6fd1c5a03c89a28a562bb872f",
+    "checkpoints/v2_3/hip_v2/v2_3_hip_seed3.eqx": "9a7daf02e20ec4a18398da41a3d897554451e1adf3539529edcf63618b665b30",
+    "checkpoints/v2_3/hip_v2/v2_3_hip_seed4.eqx": "28a33341dcd116d8d43f4aee37b233fe543995542bcc5ef4f05d59fc59c36503"
+  },
+  "preregistered_gates": {
+    "workstream_a_bolted": {
+      "n_id": 200,
+      "n_ood": 300,
+      "f_served_ge": 0.65,
+      "sim_cov_ge": 0.94,
+      "boot200_p05_ge": 0.91,
+      "strata_cov_ge": 0.92,
+      "ood_zero_silent": true,
+      "inv4_ok": true
+    },
+    "workstream_b_hip": {
+      "n_id_uniform": 200,
+      "n_plastic_dedicated_pos_min": 45,
+      "n_ood": 300,
+      "q2_med_rel_hw_u_lt": 0.07,
+      "q2_cov_ge": 0.95,
+      "q2_boot200_p05_ge": 0.9,
+      "global_cov_ge": 0.95,
+      "plastic45_recall_ge": 0.93,
+      "uniform_elastic_fpr_le": 0.03,
+      "ood_zero_silent": true,
+      "inv4_ok": true
+    },
+    "workstream_c_sfc2_hill48": {
+      "classification": "MODEL_FORM_DIAGNOSTIC_NOT_BLIND_RD_TO_TD",
+      "dual_solver_parity_l2_lt": 0.05,
+      "dual_solver_parity_corr_gt": 0.99,
+      "ccx_errors": 0,
+      "ccx_warnings": 0,
+      "aster_errors": 0
+    }
+  }
+}

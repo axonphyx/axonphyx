@@ -1,0 +1,8 @@
+{
+  "family": "bolted_clevis_v1_service",
+  "locked": true,
+  "sealed_utc": "2026-12-28T18:27:35Z",
+  "beacon_type": "LOCAL_SELF_SEALED_NO_EXTERNAL_BEACON",
+  "prereg_root_sha256": "666316ac91a675333a10586f46539ebc65f17dbd22e4d1f71fdac567163efd22",
+  "results_sha256": "8ad0a4fdcc63c09f552bba39caf80a90bcf5d124a6376b2009276455eeec2d10"
+}

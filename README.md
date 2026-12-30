@@ -1,169 +1,140 @@
-![AXONPHYX Banner](assets/axonphyx-banner.png)
+<p><img src="assets/axonphyx-lockup.png" alt="AXONPHYX" width="260"></p>
 
-# AXONPHYX
+# AXONPHYX V3.0
 
-**Air-gapped 3D hybrid thermomechanical solver: surface-only 3D neural field operator first, OOD & weak-equilibrium gate (`R_PDE`), and automatic fallback to the reference FEA solver (`CalculiX 2.21` verified in V2.0; `Code_Aster` supported via Week-1 parity in pilot evaluations).**
+AXONPHYX V3.0 is an offline, air-gapped campaign proxy for parametric finite element analysis (FEA). It wraps existing `Code_Aster 18.1` and `CalculiX 2.21` decks behind an online Gaussian Process surrogate (`OnlineARDGP`), finite-sample conformal uncertainty gating (`OnlineConformalGovernor`), out-of-distribution (OOD) detection, and crash-safe JSONL auditing. The user's mesh, material laws, and external FEA binaries stay unchanged.
 
-`V2.0: 15/16 Preregistered Gates PASS (1 Conformal FAIL Published)` · `Cold Speedup (0% Cache): 61×–75× Med / 31×–38× DC` · `826/826 CalculiX 2.21 Solves (0 Errors)` · `Air-Gapped < 0.46 GiB VRAM (FP32)`
+Current verified maturity is `TRL 4 (hardened + Type A physical validation)` on `linux_x86_64_airgapped`. Core V3.0 campaign orchestration runs on CPU only (Python 3.10, NumPy 2.2.6, SciPy 1.15.3, `0.0 GiB` GPU VRAM).
 
-<<<<<<< HEAD
-This repository separates two clean, verifiable milestones:
-1. **AXONPHYX V2.0 (`v2.0.0`, current generation — `demos/05_v2_0_preregistered/`):** Surface-only 3D neural field operator (`0` upstream `C3D10` meshing) paired with OOD guardrails, on-demand weak-residual verification (`R_PDE`), and automatic FEA fallback, evaluated in a single Bitcoin-timestamped pass (`826` `CalculiX 2.21` solves).
-2. **Direct GPU FEA & Analytical Parity Foundation (`v0.3.0`, preserved in `demos/01`–`04`):** Closed-form analytical & nonlinear verification suite (Lamé, Robin `erfc`, Timoshenko, 2-body Dual-Mortar contact, J2 Voce elastoplasticity), two industrial `C3D10` CAD cross-checks, and the initial 282-run meshed baseline (`v0.3.0`) used as the pre-surface comparison baseline in V2.0.
-=======
-This repository publishes the verifiable evidence behind AXONPHYX: the **V2.3 `TRL 4 (hardened + Type A physical validation)` evidence bundle** anchored in **Bitcoin mainnet block `981831`** (including Type A multi-replicate physical validation on the Second Sandia Fracture Challenge SFC2 Ti-6Al-4V tensile coupons), sealed outputs from the **282-run blind verification campaign** against `/usr/bin/ccx 2.21`, **two real industrial 3D `C3D10` CAD benchmarks**, a **5-case analytical & nonlinear suite** (2-body Dual-Mortar contact & J2 Voce elastoplasticity), SHA-256 verified `.inp` / `.k` decks, and standalone Python 3 verification scripts.
+This public showcase repository distributes verifiable benchmark decks, sealed AXONPHYX output arrays, unretouched JSON verdict files, cryptographic digests, numerical audit reports, and read-only Python 3 verification scripts. Proprietary solver source code, compiled binaries, neural weights, and third-party `.stp` CAD files are not distributed here. The detailed V3.0 scientific and technical reference is available upon technical request.
 
----
+## Governance and scientific boundaries
 
-## 0. AXONPHYX V2.3 — TRL 4 (hardened + Type A physical validation)
+Every governance flag below comes from the closed V3.0 repository state (`axonphyx-v3.0-campaign-proxy`, frozen algorithmic commit `883e52b`, documentation closure commit `f1d9ebe`, branched from `axonphyx-v2.4-closed` at `0e4bffc`).
 
-Verified on `linux_x86_64_airgapped` (`wsl2_scope = out_of_scope_unverified`, `third_party_independent_auditor = false`, `asme_vv40_formal_certification = false`). Full release notes and audit disclosures are published in [RELEASE_NOTES_V2_3.md](RELEASE_NOTES_V2_3.md) and [demos/05_v2_3_trl4_hardened/](demos/05_v2_3_trl4_hardened/).
+| Attribute | Verified V3.0 status |
+| :--- | :--- |
+| Target operating system | `linux_x86_64_airgapped` (`wsl2_scope = out_of_scope_unverified`, `wsl2_live_verified = false`) |
+| Regulatory posture | Follows ASME V&V 20 and ASME V&V 40 principles; `asme_vv40_formal_certification = false` |
+| External audit and pilot status | `third_party_independent_auditor = false`, `industrial_pilot = false` |
+| Sealed V2 test split isolation | `sealed_v2_test_accessed = false` across all V3.0 runs |
+| License isolation in core | `0` GPL, LGPL, or AGPL imports across `74` Python files; `gmsh`, `CalculiX`, and `Code_Aster` execute strictly as external subprocesses (`shell=False`) |
+| Network and telemetry | Offline runtime, `0` outbound calls, `0` external CDNs, verified `docker build --network=none` and `docker run --network=none` |
+| Industrial scope | Energy, industrial mechanics, pressure vessels, offshore structures, and medical devices (automotive and pyrotechnic applications excluded) |
 
-| V2.3 Validation Pillar | Models & Reference Oracle | Sealed Blind Metrics & Honest Caveats | Proof Artifact |
+Phases 0, 1, and 2 of V3.0 are closed with one documented statistical reserve on `datacenter` seed `50003` (`5/6` Checkpoint 2c gates PASS, `overall_checkpoint_2_pass = false`). Phase 3 (commercial adapters for Abaqus, LS-DYNA, and Slurm) and Phase 4 (3D Proper Orthogonal Decomposition field reduction) remain frozen until an external pilot specifies requirements.
+
+## V3.0 release results (Phases 0 to 2c)
+
+All four V3.0 verdict JSON files were archived without post-run edits in [demos/07_v3_0_campaign_proxy/](demos/07_v3_0_campaign_proxy/), accompanied by a SHA-256 release manifest (`v3_0_release_sha256.txt`) and an OpenTimestamps proof (`v3_0_release_sha256.txt.ots`, submitted to Bitcoin calendars; Bitcoin block confirmation pending at release publication). Full audit details are in [RELEASE_NOTES_V3_0.md](RELEASE_NOTES_V3_0.md) and [demos/07_v3_0_campaign_proxy/V3_PHASE0_2_VERDICTS.md](demos/07_v3_0_campaign_proxy/V3_PHASE0_2_VERDICTS.md).
+
+### Phase 0: multi-fidelity L0 to L1 cascade on bolted clevis
+
+On the pre-trained 3-body bolted clevis family (`bolted_clevis_v1_service`, `d = 13`), Phase 0 relaxes the lower `log_sn` bound from `-6.0` to `-8.5` and places a parameter-only `L0` ARD GP (30 analytical descriptors, zero meshing, zero FEA) ahead of `L1` (`M1 Code_Aster` linear tie pre-solve plus 24D residual GP). The two stages share the error budget via a union bound (`alpha_L0 = 0.025`, `alpha_L1 = 0.025`, sum `0.05`).
+
+Evaluated by 5-fold cross-validation on `cal_v23` (`n = 239`, `zero_test_200_access = true`, mixed tolerance `max(10%, 10 um)` on `u_max_mm` and `10%` relative on `sigma_p99_bracket_mpa`):
+
+| Metric (`cal_v23`, `n = 239`) | V2.4 baseline (`L1` only) | V3.0 cascade (`L0` to `L1`) | Checkpoint 0 gate |
+| :--- | ---: | ---: | :--- |
+| Mean `L0` latency | n/a | `1.331 ms` | `< 10 ms` PASS |
+| Mean fast-path time `T_fast` | `6.3482 s` | `0.962 s` | `< 1.0 s` PASS |
+| Served fraction `f_served` (`L0` / `L1`) | `76.57%` | `86.61%` (`84.52%` / `2.09%`, `202` / `5` / `32` oracle) | `>= 75%` PASS |
+| Net campaign speedup `S_campagne` | `3.713x` | `7.465x` | `>= 4.0x` PASS |
+| Simultaneous coverage on served cases | `96.17%` | `98.07%` (`S_low 97.80%`, `S_high 98.28%`) | `>= 95%` PASS |
+| `L1` calls wasted on `L0` OOD probes | n/a | `0` | `0` PASS |
+| Invariant 4 strict invalidation | `100%` | `100%` | `100%` PASS |
+
+Under a stricter `5%` diagnostic tolerance on `cal_v23`, `f_served` drops to `0.0%` (`239/239` routed fail-closed to the oracle).
+
+### Phase 1: solver-agnostic command adapter and crash recovery
+
+`DeckMaterializer` expands `mustache` placeholders, CalculiX `*PARAMETER` blocks, and top-level Code_Aster `.comm` assignments while computing per-run SHA-256 deck digests. `CommandOracleAdapter` executes solvers in isolated temporary directories (`shell=False`, process-group `SIGKILL` on timeout) and logs steps to an atomic JSONL journal.
+
+| Checkpoint 1 test | Solver and mesh | Max relative diff | Errors / Warnings | Crash recovery | Verdict |
+| :--- | :--- | ---: | :--- | :--- | :--- |
+| Adapter vs native (`bolted_clevis_m1_tie`) | `Code_Aster 18.1` (`BC-NOM`, `BC-VAR`) | `1.25e-12` (4 QoIs) | `0` errors | `1` resumed, `1` corrupted line repaired, `0` duplicates | PASS |
+| Adapter vs native (`datacenter_316L_manifold`) | `CalculiX 2.21` | `0.0` (bit-for-bit, 4 QoIs) | `0 / 0` | Temp directories cleaned | PASS |
+| Inter-solver guardrail (`SFC2_L2`, 7,574 nodes) | `CalculiX 2.21` vs `Code_Aster 18.1` | `2.07e-7` force, `3.71e-10` `u_max` | `0 / 0` | MED nodal identity `7.11e-15 mm` | PASS |
+
+### Phase 2c: cold-start online campaign proxy and live dual-solver runs
+
+`OnlineCampaignEngine` accelerates parametric sweeps from scratch without prior offline training. It fits `OnlineARDGP` strictly on `D_train`, maintains physical separation `D_train ∩ D_cal = ∅` (blocking active escalations from entering `D_cal`), screens service readiness with a `D_train`-only closed-form leave-one-out (LOO) admissibility gate (`>= 0.65`), and checks ongoing coverage through random audit probes (`p_audit`) backed by a Clopper-Pearson circuit breaker. Any rejected, OOD, or audited query sets `conformal_valid = False`, `lower_95 = None`, and `upper_95 = None` (Invariant 4).
+
+Phase 2c runs a single generic schedule across all families (`rel_tol = 10%`, `alpha = 0.05`, `n_init_cal = 25`, 10 unseen seeds `50000..50009` per campaign). Across Phase 2 dev, 2b, and 2c, seeds draw independent permutations from the same four finite FEA pools (280 to 500 cases); these runs measure Monte Carlo split generalization on finite pools rather than out-of-dataset generalization.
+
+| Campaign | Mode | `N` / `d` | 2c served | 2c pooled coverage (95% CP CI) | 2c net speedup `S_mean` (`S_med`, range) | OOD / Inv4 leaks | 2c status |
+| :--- | :--- | ---: | ---: | :--- | :--- | ---: | :--- |
+| `sfc2` (`force_peak_n`, `peeq_max`) | `BATCH_EXCHANGEABLE` | `280` / `6` | `2,316` | `96.29%` `[95.43, 97.02]` | `5.79x` (`5.76x`, `5.37..6.39x`) | `0 / 0` | PASS |
+| `datacenter` Option B (`u_max`, `sigma_p99`, `T_rise`) | `BATCH_EXCHANGEABLE` | `440` / `9` | `3,407` | `96.95%` `[96.31, 97.50]` | `4.87x` (`5.19x`, `2.04..6.57x`) | `0 / 0` | PASS cov / reserve `< 5x` |
+| `hip_v2` (`u_max`, `sigma_p99`) | `BATCH_EXCHANGEABLE` | `500` / `10` | `47` | `85.11%` `[71.69, 93.80]` | `1.01x` (`1.00x`, `1.00..1.08x`) | `0 / 0` | FAIL_CLOSED (`LOW_N`) |
+| `bolted_clevis` (`u_max_mm`, `sigma_p99_bracket_mpa`) | `BATCH_EXCHANGEABLE` | `500` / `13` | `0` | `None` (`0/0`) | `1.00x` (`1.00x`, `1.00..1.00x`) | `0 / 0` | FAIL_CLOSED |
+| `bolted_clevis_mf_m1` (MF diagnostic, `log_ratio`) | `BATCH_EXCHANGEABLE` | `500` / `13` | `0` | `None` (`0/0`) | `0.96x` (`t_coarse = 3,303.9 s`) | `0 / 0` | FAIL_CLOSED (MF) |
+| `datacenter_drift_aci` | `SEQUENTIAL_ACI` | `440` / `9` | `3,167` | `98.01%` `[97.46, 98.47]` | `3.61x` (`3.48x`, `2.93..4.37x`) | `0 / 0` | ACI_DIAGNOSTIC |
+| `hip_v2_drift_aci` | `SEQUENTIAL_ACI` | `500` / `10` | `918` | `79.85%` `[77.10, 82.40]` | `1.23x` (`1.21x`, `1.07..1.46x`) | `0 / 0` | ACI_DIAGNOSTIC |
+
+Live dual-solver integration ran `N = 60` variants per solver (`d = 3`, crash plus corrupted JSONL line injected at step 50, followed by 10 live spot-checks):
+
+| Live campaign (Phase 2c) | Served / Esc / Audit | Net speedup `S_net` | Errors / Warnings | Crash parity (`sha`/`ord`/`0-dup`) | Live spot-checks | Status |
+| :--- | :--- | ---: | :--- | :--- | :--- | :--- |
+| `Code_Aster 18.1` (`bolted_clevis_m1_tie`) | `19` / `0` / `2` (`41/41` unique) | `1.46x` | `0 / 0` | `True` / `True` / `True` | `10/10` (`max_rel_err = 1.39%`) | PASS |
+| `CalculiX 2.21` (`sfc2_l2`, `OMP=1`) | `20` / `0` / `1` (`40/40` unique) | `1.50x` | `0 / 0` | `True` / `True` / `True` | `10/10` (`max_rel_err = 0.020%`) | PASS |
+
+During Phase 2b live testing, Ubuntu `/usr/bin/ccx 2.21` running its default Spooles direct solver under `OMP_NUM_THREADS=4` produced silent numerical corruptions on `5/30` runs (`16.7%`, up to `+1030%` on `sigma_p99` with `rc == 0`, `0 *ERROR`, and `0 *WARNING`). Enforcing `OMP_NUM_THREADS=1`, `CCX_NPROC_STIFFNESS=1`, and `CCX_NPROC_EQUATION_SOLVER=1` unconditionally inside `CommandOracleAdapter._build_env` eliminated the anomaly (`0/30`).
+
+### Root cause of the single V3.0 reserve (`datacenter`, seed `50003`)
+
+Checkpoint 2c passes 5 of 6 gates (`active_served_coverage_ge_94pct`, `zero_silent_ood_leaks_and_zero_inv4_violations`, `all_batch_d_train_cal_disjoint_and_pure`, `aci_drift_mode_honestly_labeled`, and `live_dual_solver_integration_and_crash_recovery_pass`). The sixth gate (`target_at_least_2_families_ge_5x_pass`) fails by `0.135x` because `datacenter` mean speedup is `4.87x` (`5.19x` median; mean across the other 9 seeds is `5.18x`).
+
+Read-only inspection of seed `50003` (`S = 2.04x`, `99.56%` coverage) traced the drop to a single clean calibration case (`V21-D-CA-0078`, `4.21%` error on `sigma_p99` against `1.03%` predicted `t_std`, `|z| = 4.01`) landing at `cal[1]`. Under exact unrelaxed split-conformal calibration at `alpha = 0.05`, the rank formula `k = ceil((n_cal + 1)(1 - 0.05))` equals `n_cal` whenever `n_cal <= 38`, which locks `q_cal` to the raw sample maximum (`6.54..8.13`) across 10 epochs until accumulated audit probes bring `n_cal` to `42` around step 410 of 440. No post-hoc retuning was applied. For industrial campaigns of `800` to `1,000` variants, starting at `n_init_cal = 39` exits the `k = n_cal` regime from epoch 0 for under `5%` warm-start overhead.
+
+## V2.4 and V2.3 sealed validation foundations
+
+V3.0 builds on sealed V2.4 single-pass evaluations ([demos/06_v2_4_sealed_verdicts/](demos/06_v2_4_sealed_verdicts/)), V2.3 Type A physical validation anchored in Bitcoin mainnet block `981831` ([demos/05_v2_3_trl4_hardened/](demos/05_v2_3_trl4_hardened/)), V2.0 surface-only preregistration anchored in Bitcoin mainnet block `979344` ([demos/05_v2_0_preregistered/](demos/05_v2_0_preregistered/)), and the `v0.3.0` analytical and nonlinear solver suite ([demos/01](demos/01_medical_hip_morse_taper/) to [demos/04](demos/04_blind_validation/)).
+
+| Validation milestone | Physics and oracle | Key verified blind metrics and disclosed limits | Proof directory |
 | :--- | :--- | :--- | :--- |
-| **`hip_v2` (Ti-6Al-4V `*PLASTIC + NLGEOM`)** | JAX/Equinox `M = 5` + `CalculiX 2.21` | `H1 = 98.5%` (`197/200`), global conformal coverage `98.0%` (`boot_p05 = 96.5%`), **`Q2 = 100.0%` (`58/58`, `boot_p05 = 100.0%`)**, `300/300` OOD invalidated. Q2 median half-width `7.6%` routes uncertain cases to FEA. Raw unadjusted `peeq` recall (`tau = 1e-4`): `6/7 = 85.7%` at `0.52%` FPR (`cal_420`: `92.3%` at `0.0%` FPR). | [v2_3_hip_single_pass_results.json](demos/05_v2_3_trl4_hardened/v2_3_hip_single_pass_results.json) |
-| **`bolted_clevis_v1_service` (3-body S355 + 10.9)** | Linear M1 + 24D ARD GP + VDI 2230 + `Code_Aster 18.1` / `CalculiX 2.21` | Mixed tolerance `max(10%, 10 um)` on `u_max_mm` and strict `10%` on `sigma_p99_bracket_mpa`: **`4/4` gates pass**, `f_served = 37.5%` (`75/200`, `1.497x` campaign speedup vs. `0.0%` in V2.2), simultaneous coverage `98.49%` (`boot_p05 = 96.98%`), `300/300` OOD invalidated. Raw GP under-dispersion (`q_low = 24.93`, `q_high = 22.32`) routes `62.5%` to `Code_Aster`. | [v2_3_bolted_single_pass_results.json](demos/05_v2_3_trl4_hardened/v2_3_bolted_single_pass_results.json) |
-| **SFC2 Ti-6Al-4V Multi-Replicate Physical Validation (`Type A u_D`)** | Dual FEA (`CalculiX 2.21` vs. `Code_Aster 18.1 GDEF_LOG`) + FEA-only `SFCARDGPModel` (`280` runs, zero experimental leakage) | `5` RD calibration bars + `5` blind TD physical coupons (`Boyce et al. 2016`, Zenodo MIT `10.5281/zenodo.21251671`, pre-necking `[0.30, 1.00] mm`). Dual-solver parity `0.405%` L2 on `F(u)` (`0.010%` on nodal `U`), Roache `GCI = 0.070%`. Surrogate vs. blind TD mean: **`1.34%` mean error (`10/10` within `U_val_surr_95`)**, `50/50` OOD/post-peak invalidated, `2/5` individual coupons simultaneously covered (`74.0%` pointwise, reflecting RD/TD anisotropy under isotropic J2 + nominal `0.025 mm` ASTM E8 `u_input`). | [v2_3_sfc_experimental_vv40_report.md](demos/05_v2_3_trl4_hardened/v2_3_sfc_experimental_vv40_report.md) |
-| **Cryptographic Sealing** | SHA-256 + OpenTimestamps | `51`-file V2.3 release manifest (`14` public evidence files verified byte-for-byte in this repository; `37` private weights/runtime files omitted), confirmed in **Bitcoin mainnet block `981831`**. | [v2_3_release_sha256.txt.ots](demos/05_v2_3_trl4_hardened/v2_3_release_sha256.txt.ots) |
->>>>>>> b79c64d (feat(v2.3): publish TRL 4 (hardened + Type A physical validation) evidence bundle and Bitcoin block 981831 OTS proof)
+| V2.4 `bolted_clevis_v1_service` (`5/5` PASS) | 3-body S355 + 10.9 contact, `Code_Aster 18.1` / `CalculiX 2.21` | Mixed `max(10%, 10 um)` / `10%` on 200 blind disjoint cases: `f_served = 78.5%` (`157/200`, `3.88x` speedup, up from `37.5%` in V2.3; pure-relative `10%` comparator `25.0%`), simultaneous coverage `97.5%` (`boot_p05 = 95.5%`), `300/300` OOD rejected. | [demos/06_v2_4_sealed_verdicts/](demos/06_v2_4_sealed_verdicts/) |
+| V2.4 `hip_v2` (`9/9` PASS) | Ti-6Al-4V `*PLASTIC + NLGEOM`, JAX/Equinox `M = 5` + `CalculiX 2.21` | Local-scale Mondrian conformal on 200 uniform + 64 plastic-boundary cases: `H1 = 97.5%`, global coverage `96.0%`, `Q2 = 96.83%` (`med_rel_hw_u = 6.67%`, `98.41%` served vs `0.0%` in V2.3), `plastic_45` PEEQ recall `96.0%` (`48/50`, `2` FN), elastic FPR `0.0%` (`0/185`), `300/300` OOD rejected. | [demos/06_v2_4_sealed_verdicts/](demos/06_v2_4_sealed_verdicts/) |
+| V2.3 / V2.4 SFC2 Ti-6Al-4V physical validation | Type A multi-replicate (`Boyce et al. 2016`, Zenodo MIT `10.5281/zenodo.21251671`), `CalculiX` vs `Code_Aster` | 5 RD calibration bars + 5 blind TD physical coupons over pre-necking `[0.30, 1.00] mm`. Dual-solver `F(u)` parity `0.405%` L2 (`0.010%` on nodal `U`), Roache `GCI_fine = 0.070%`. Both dual FEA and FEA-only `SFCARDGPModel` achieve `1.34%` mean error vs blind TD mean (`10/10` within `U_val_95`, `50/50` OOD invalidated, `2/5` individual coupons covered simultaneously). V2.4 Hill'48 MGIS MFront diagnostic (`0.334%` dual-solver L2 parity) removes yield-onset offset (`-51.05 N` vs `-451.83 N`) but overpredicts post-yield (`+745.21 N`), confirming rolled Ti-6Al-4V requires directional or distortional hardening. | [demos/05_v2_3_trl4_hardened/](demos/05_v2_3_trl4_hardened/), [demos/06_v2_4_sealed_verdicts/](demos/06_v2_4_sealed_verdicts/) |
+| V2.0 surface-only operator (`15/16` PASS, `1` FAIL) | 3D surface-only neural operator (`0` upstream `C3D10` meshing) + `CalculiX 2.21` | Frozen on Bitcoin block `979344` (`826` solves, `0` errors, `< 0.46 GiB` VRAM). Cold speedup `61x..75x` medical (`420.5 ms` med.) and `31x..38x` datacenter (`1,012.6 ms` med., above 1 s). Single published FAIL on datacenter split-conformal `p05` (`89.64%` vs `90.00%` floor), resolved in V2.1+. | [demos/05_v2_0_preregistered/](demos/05_v2_0_preregistered/) |
+| `v0.3.0` analytical, contact, and industrial `C3D10` suite | Lamé, Robin `erfc`, Timoshenko, 2-body Dual-Mortar contact, J2 Voce plasticity, 2 CAD benchmarks | Exact theory and `CalculiX 2.21` parity `0.000%` to `1.690%` L2 across all 7 cases (`0.29%` on 2-body contact pressure `p_c`; `0.335%` `u` and `0.354%` `PEEQ` on elastoplastic cylinder; `0.018%` `u` on hip stem; `0.570%` `T - T0` on `T6` Robin manifold). | [demos/03_verification_suite/](demos/03_verification_suite/) |
 
----
+## Local offline verification
 
-## 1. V2.0 Hybrid Execution Flow (Neural Network First, FEA Fallback on Doubt)
-
-In `v0.3.0`, neural inference ran in milliseconds once meshed, yet upstream `C3D10` volume meshing consumed over 99% of wall-clock time (`3.9×–6.6×` real end-to-end speedup). **AXONPHYX V2.0** eliminates upstream volume meshing for in-domain screening while keeping the FEA solver authoritative whenever any case drifts:
-
-1. **Stage 1 — 3D Neural Field Operator (Surface-Only):** Extracts the `dim = 2` B-Rep skin, `64` geodesic patches, and `4,096` interior QMC query points (`0` upstream `C3D10` elements, `M = 5` native-FP32 ensemble, `< 0.46 GiB` VRAM on an `8 GiB` Quadro M4000). Runs in **`420.5 ms`** median on the Ti-6Al-4V hip stem and **`1,012.6 ms`** median on the 316L cooling manifold (above `1 s`, therefore not claimed to finish below 1 s).
-2. **Stage 2 — OOD Guardrail & Weak Equilibrium (`R_PDE`):** Screens convex hull, constant-parameter locks, latent/ensemble spread, and—on demand—meshes `C3D10` to compute the unbiased weak residual `R_PDE = ||r_weak||₂ / ||f_ext||₂` (`≤ 0.05` gate).
-3. **Stage 3 — Automatic FEA Fallback (`CalculiX 2.21` / `Code_Aster`):** On any OOD trigger, lock breach, or `R_PDE > 0.05`, conformal bounds are explicitly invalidated (`conformal_valid = false`) and the geometry routes to the reference FEA solver (`CalculiX 2.21` across all `826` V2.0 benchmark solves; `Code_Aster` / `Abaqus` supported via Week-1 BC and mesh parity verification in pilot evaluations).
-
----
-
-## 2. V2.0 Preregistered Scorecard (`15 / 16` PASS, `1 / 16` FAIL — Block `#979344`)
-
-All `66` files (code, checkpoints, calibrators, OOD thresholds, and pass/fail criteria) were SHA-256 frozen in [PREREGISTRATION_V2.json](demos/05_v2_0_preregistered/PREREGISTRATION_V2.json) and anchored on **Bitcoin mainnet block `#979344`** (`2026-12-08T22:22:21Z`, confirmed on `blockstream.info` and `mempool.space`) **prior** to generating disjoint test cases seeded from that block hash. Zero post-hoc tuning or reclassification was applied (`third_party_independent_auditor = false`, local self-sealing):
-
-| Verification Criterion | Target | `v0.3.0` Meshed Baseline | Medical (`Ti-6Al-4V` Hip Stem) | Datacenter (`316L` Manifold) | Verdict (`med` / `dc`) |
-| :--- | :--- | :--- | :--- | :--- | :---: |
-| **Cold Speedup (`0%` cache)** | `≥ 30.0×` vs. 8T `CalculiX` | `3.92×` (`6.54 s`) / `6.64×` (`4.75 s`) | **`60.98×` / `74.96×`** (`420.5 ms` med.) | **`31.14×` / `37.66×`** (`1,012.6 ms` med.*) | **`PASS` / `PASS`** |
-| **In-Domain Accuracy (200 unseen)** | `med ≥ 95%`, `dc ≥ 99.5%`, `p95 ≤ 2` | `87.0%` (`σ_p99 89.5%`) / `99.5%` | **`190/200 (95.00%)`** · `σ_p99 98.00%` | **`200/200 (100.00%)`** · `max_cs 0.903` | **`PASS` / `PASS`** |
-| **Equal-Budget Gain vs. GP (240 train)** | `med CI95_lo > 0`, `dc` non-reg. | Failed vs. GP (`med`) | **`+6.50 pts`** (`95% CI [+2.50, +10.50]`) | **`+0.50 pts`** (`95% CI [0.00, +1.50]`) | **`PASS` / `PASS`** |
-| **Graded OOD Silent Failures (`n = 198`)** | `≤ 1.0%` silent, `FAR ≤ 5%`, `FP = 0` | `7.15% (FAIL)` / `0.61%` | **`1/198 (0.51%)`** · `0/180 (>0)` · `FAR 1.0%` | **`0/198 (0.00%)`** · `FAR 3.5%` | **`PASS` / `PASS`** |
-| **95% Split-Conformal (`served_only`)** | `n ≥ 50`, `mean ≥ 93%`, `p05 ≥ 90%` | N/A | `cs 96.97%` · `p05` **`92.42%`** | `cs 94.82%` · `sim 89.64%` · `p05` **`89.64%`** | **`PASS` / `FAIL`** |
-| **LoRA Replay (`≥ 50%`) + Rollback** | `0` golden regressions | Golden forgetting | `4 → 0` (rollback rejected `11.78%` ID) | `16 → 0` (rollback rejected `21.09%` ID) | **`PASS` / `PASS`** |
-| **Hardware Footprint (`Quadro M4000`)** | Native FP32, `< 5.0 GiB` VRAM | `v0.3.0` footprint | **`0.4362 GiB`** peak VRAM | **`0.4576 GiB`** peak VRAM | **`PASS` / `PASS`** |
-| **Solver & Equilibrium (`R_PDE`)** | `0 err/warn`, `5/5` hidden shifts | `v0.3.0` invariants | `413/413` `ccx` `0/0` · `5/5` (linear) | `413/413` `ccx` `0/0` · `5/5` | **`PASS` / `PASS`** |
-
-*\*Datacenter `1,012.6 ms` cold median (`1,152.3 ms` p95) exceeds 1 second and is not claimed to finish below 1 s. Before the first test case was solved (`0/200`), two Python generator I/O calls were isolated outside the frozen manifest (`66/66` anchored SHA-256 digests intact).*
-
-### V2.0 Visual Evidence (Generated Directly from Frozen Checkpoints)
-
-| Surface-Only Mode (`0` Upstream `C3D10` Meshing) | Predicted 3D `σ_vm` & `ΔT` Fields vs. `CalculiX 2.21` |
-| :---: | :---: |
-| ![Mode A B-Rep and QMC](assets/v2_0/fig_v2_00_geometries_mode_a_en.png) | ![3D Predicted Fields](assets/v2_0/fig_v2_04_3d_fields_hip_manifold_en.png) |
-| **Cold End-to-End Runtime (`0%` Cache)** | **In-Domain Accuracy & Equal-Budget GP Comparison** |
-| ![Cold Latency C05](assets/v2_0/fig_v2_01_cold_latency_c05_en.png) | ![H1 and C04_b6 Parity](assets/v2_0/fig_v2_02_h1_c04b6_parity_en.png) |
-
-#### OOD Detection Ablation & Root Cause of the Single `FAIL` (Datacenter Conformal)
-
-On the 316L manifold, direct joint empirical coverage on the `193` served cases is `94.82%`, yet simultaneous all-QoI coverage is `89.64%` and the 200-draw bootstrap 5th percentile lands at **`89.64%`** against the frozen `90.00%` floor (`−0.36 pts`), driven by a `98`-geometry calibration pool and an `89.5%` coverage dip near the OOD edge (quintiles 3–4). The `FAIL` stands unmodified in V2.0; V2.1 remediation expands `n_cal ≥ 200` with distance-stratified conformal quantiles.
-
-![OOD Ablation and Conformal Quintiles](assets/v2_0/fig_v2_03_c11_ablation_and_h5_en.png)
-
----
-
-## 3. Verify Locally in 60 Seconds (`v2.0.0` + `v0.3.0`)
-
-Every V2.0 cryptographic proof, SHA-256 digest, exported `.inp` / `.k` deck, analytical/nonlinear benchmark, and industrial `C3D10` cross-check can be audited locally using Python 3 stdlib + `/usr/bin/ccx`:
+Every published SHA-256 digest, OpenTimestamps proof, exported `.inp` / `.k` deck, analytical benchmark, and industrial `C3D10` cross-check runs locally with Python 3 stdlib and `/usr/bin/ccx`:
 
 ```bash
-<<<<<<< HEAD
-# 1. Verify all 25 SHA-256 checksums, inspect .inp/.k decks, AND verify V2.0 Bitcoin #979344 proof
-python3 scripts/verify_benchmarks.py
+# 1. Verify V3.0 and V2.4 manifest digests, OTS proof, and raw verdicts (no solver needed)
+python3 scripts/verify_v3_0_public_evidence.py
 
-# 2. Run CalculiX 2.21 live on all 5 analytical & nonlinear verification cases (v0.3.0 suite)
-=======
-# 1. Verify all SHA-256 checksums and inspect every exported .inp / .k deck (no solver needed)
-python3 scripts/verify_benchmarks.py
-
-# 2. Verify all 14 published V2.3 evidence files against the Bitcoin block 981831 OTS manifest (no solver needed)
+# 2. Verify all 14 published V2.3 files against the Bitcoin block 981831 OTS manifest (no solver needed)
 python3 scripts/verify_v2_3_public_evidence.py
 
-# 3. Run CalculiX 2.21 live on all 5 verification cases (exact theory + 2-body contact + PEEQ plasticity)
->>>>>>> b79c64d (feat(v2.3): publish TRL 4 (hardened + Type A physical validation) evidence bundle and Bitcoin block 981831 OTS proof)
+# 3. Verify historical SHA-256 checksums, FEA decks, and V2.0 Bitcoin block 979344 proof (no solver needed)
+python3 scripts/verify_benchmarks.py
+
+# 4. Run CalculiX 2.21 live on all 5 analytical and nonlinear verification cases
 python3 scripts/verify_analytical_benchmarks.py
 
-# 4. Reproduce the live CalculiX 2.21 apple-to-apple cross-check on both industrial C3D10 CADs (< 5% L2 gate)
+# 5. Run live CalculiX 2.21 apple-to-apple cross-check on both industrial C3D10 CADs (< 5% L2 gate)
 python3 scripts/crosscheck_ccx.py
 ```
 
----
+## Remaining gates for TRL 5
 
-## 4. Direct GPU FEA & 5-Case Verification Suite (`v0.3.0` Foundation)
+Moving from `TRL 4` to `TRL 5` requires two external milestones that cannot be self-certified:
 
-The `v0.3.0` direct FEA verification artifacts remain preserved in [demos/01_medical_hip_morse_taper/](demos/01_medical_hip_morse_taper/), [demos/02_datacenter_liquid_manifold/](demos/02_datacenter_liquid_manifold/), [demos/03_verification_suite/](demos/03_verification_suite/), and [demos/04_blind_validation/](demos/04_blind_validation/):
+1. An independent third-party audit on an external industrial pilot geometry and parametric campaign.
+2. Live verification on Windows 11 and WSL2 if non-Linux deployment enters scope.
 
-| Benchmark (`scripts/verify_analytical_benchmarks.py` & `scripts/crosscheck_ccx.py`) | AXONPHYX Path | Parity vs. Theory / `CalculiX 2.21` | Status |
-| :--- | :--- | :--- | :---: |
-| **01 — Thick-Walled Lamé Cylinder** (`C3D8`, `316L`) | Direct 3-level AMG PCG | `0.168%` vs. Lamé · `0.000%` vs. `ccx` | **PASS** |
-| **02 — 1D Semi-Infinite Robin `erfc`** (`C3D8`, `316L`, `t = 4.0 s`) | Direct Scalar AMG Euler | `0.430%` on `T − T₀` vs. `erfc` · `0.000%` vs. `ccx` | **PASS** |
-| **03 — 3D Cantilever Beam** (`C3D10`, `Ti-6Al-4V`) | Direct 3-level AMG `C3D10` | `1.688%` vs. Timoshenko · `0.000%` vs. `ccx` | **PASS** |
-| **04 — 2-Body Frictional Contact** (`C3D8`, `μ = 0.15`, `δ = 0.04 mm`) | Dual-Mortar Augmented Lagrangian | `1.13%` `p_c` vs. Lamé · `0.29%` `p_c` vs. `ccx` | **PASS** |
-| **05 — Elastoplastic Thick-Walled Cylinder** (`C3D8`, `*PLASTIC` Voce) | J2 Voce Newton-AMG (`192/192` yielded) | `0.335%` `u`, `0.047%` `σ_vm`, `0.354%` `PEEQ` vs. `ccx` | **PASS** |
-| **Industrial 01 — Hip Stem** (`12,304` `C3D10` nodes, ISO 7206-4) | Direct GPU AMG (`R_PDE = 0.0165`) | `0.018%` `\|u\|_max`, `0.077%` `σ_vm (p99)` vs. `ccx` | **PASS** |
-| **Industrial 02 — Cooling Manifold** (`14,945` `C3D10` nodes, `T6` Robin) | Direct GPU AMG (`R_PDE = 0.000497`) | `0.570%` `T − T₀`, `1.690%` `\|u\|_max`, `0.669%` `σ_vm` vs. `ccx` | **PASS** |
+Engineering teams evaluating parametric `Code_Aster` or `CalculiX` campaigns, or requesting the detailed V3.0 scientific and technical reference, can open a technical inquiry via [GitHub Issues](https://github.com/axonphyx/axonphyx/issues).
 
-<details>
-<summary><strong>Click to inspect v0.3.0 validation figures and industrial CAD screenshots</strong></summary>
-
-- **Amortized ROI & Break-Even (`N* = 16.1–16.5`):** [assets/validation/fig4_pareto_amortized_compute_time_en.png](assets/validation/fig4_pareto_amortized_compute_time_en.png)
-- **In-Distribution Parity (`N_test = 60`):** [assets/validation/fig1_id_calibration_and_parity_en.png](assets/validation/fig1_id_calibration_and_parity_en.png)
-- **OOD Separation (`AUROC = 1.0000`) & 6-Regime Fallback Parity:** [assets/validation/fig2_ood_detection_and_multiphysics_parity_en.png](assets/validation/fig2_ood_detection_and_multiphysics_parity_en.png)
-- **Few-Shot LoRA Adaptation (`K = 16`, `0.000%` ID Forgetting):** [assets/validation/fig3_fewshot_lora_adaptation_curves_en.png](assets/validation/fig3_fewshot_lora_adaptation_curves_en.png)
-- **Hip Stem & Manifold Captures:** `assets/screenshots/demo1_*.jpg`, `assets/screenshots/demo2_*.jpg`
-
-</details>
-
----
-
-## 5. Honest Scientific Boundaries & Air-Gapped Evaluation
-
-- **Numerical Verification Only:** All reports and datasets in this repository constitute automated **numerical verification** against `CalculiX 2.21` and closed-form analytical theory — **not** formal ASME V&V 40 regulatory certification and include **no experimental physical testing** yet.
-- **Monolithic V2.0 Scope & V2.1 Roadmap:** V2.0 surface screening covers monolithic `Ti-6Al-4V` and `316L` geometries; multi-body contact and nonlinear `NLGEOM` `*PLASTIC` weak-residual checks are scoped for V2.1 (while `v0.3.0`'s Dual-Mortar 2-body contact and J2 Voce solvers remain validated in `demos/03_verification_suite/`).
-- **Local Self-Sealing:** The V2.0 Bitcoin `#979344` freeze is an internal self-sealed preregistration (`third_party_independent_auditor = false`), published openly so engineering teams can run independent cross-checks.
-- **On-Premise Air-Gapped Evaluations:** Bounded **3-week air-gapped pilot evaluations** (Week 1 FEA parity alignment on `CalculiX 2.21` / `Code_Aster` → Week 2 local calibration & OOD/conformal locks → Week 3 frozen blind pass on your parametric `.step` family) are available via [GitHub Issues / Discussions](https://github.com/axonphyx/axonphyx/issues).
-
----
-
-<<<<<<< HEAD
-*This public showcase repository distributes verifiable benchmark decks, sealed output summaries, cryptographic preregistration proofs, numerical audit reports, brand graphics, and read-only verification scripts only. No proprietary solver source code, compiled binaries, or neural model weights are distributed here.*
-=======
-## 6. Honest Scientific Boundaries & Interoperability
-
-- **Verification & Physical Validation Scope (V2.3):** Numerical verification covers `CalculiX 2.21`, `Code_Aster 18.1`, and closed-form analytical theory. V2.3 adds **Type A multi-replicate physical validation** on public SFC2 Ti-6Al-4V tensile coupons (`n = 5` blind TD replicates, Zenodo MIT) for both the dual FEA oracle and a learned surrogate trained strictly on FEA runs. Methodology follows ASME V&V 20 and ASME V&V 40 principles without claiming formal regulatory certification (`asme_vv40_formal_certification = false`), third-party independent audit, industrial pilot qualification, or live Windows 11 + WSL2 verification.
-- **Monolithic CAD Demos vs. 2-Body Contact Suite:** Benchmarks 01 and 02 use single-body monolithic STEP meshes where interference pressures (`187.3 MPa`, `55.6 MPa`) are analytical estimates; AXONPHYX's genuine **3D Dual-Mortar Augmented Lagrangian 2-body frictional contact solver** is validated separately in **Verification Suite Case 04** (`0.29%` on `p_c` vs. `ccx *CONTACT PAIR`) and **OOD-1c / OOD-2c** (`0.10%` and `0.77%` vs. exact Lamé).
-- **Zero Vendor Lock-In & Air-Gapped Sovereignty:** Runs 100% locally (`< 2.0 GiB` peak VRAM on an 8 GB workstation GPU, zero outbound network calls). Every simulation exports native CalculiX/Abaqus (`.inp`) and LS-DYNA (`.k`) decks signed with `SHA-256`. External open-source tools (`Gmsh`, `CalculiX`, `code_aster`) are invoked exclusively as independent subprocesses.
-
----
-
-## 7. Evaluate AXONPHYX on Your Own Parametric `.step` Assembly
-
-We run bounded **2-Week Air-Gapped Feasibility Sprints** (under mutual NDA) for engineering teams in:
-- **Data Center Liquid Cooling** (cold plates, multi-port manifolds, `316L` / `CuCrZr` thermal-shock assemblies)
-- **Implantable Medical Devices** (`Ti-6Al-4V` orthopedic / structural implants, ISO 7206-4 mechanical & fatigue verification)
-- **Industrial Pressure & Thermal Equipment** (valves, heat exchangers, pressure vessels, `code_aster` / `CalculiX` workflows)
-
-**Deliverables of a 2-week evaluation:** apple-to-apple CalculiX / `code_aster` parity report on your sanitized `.step` family, real `N*` break-even study on your design-sweep size, and SHA-256 signed `.inp` / `.k` verification decks.
-
-- **Direct technical inquiry:** reach out via [GitHub Discussions / Issues](https://github.com/axonphyx/axonphyx/issues) or LinkedIn (`AXONPHYX`).
-
----
-
-## Repository Contents
+## Repository layout
 
 ```text
 .
 ├── README.md
+├── RELEASE_NOTES_V3_0.md
 ├── RELEASE_NOTES_V2_3.md
 ├── CHANGELOG.md
 ├── LICENSE
@@ -172,15 +143,8 @@ We run bounded **2-Week Air-Gapped Feasibility Sprints** (under mutual NDA) for 
 │   ├── axonphyx-lockup.png
 │   ├── axonphyx-mark.png
 │   ├── screenshots/
-│   │   ├── demo1_medical_taper_bc_pre.jpg
-│   │   ├── demo1_medical_taper_clipped.jpg
-│   │   ├── demo2_datacenter_manifold_bc_pre.jpg
-│   │   └── demo2_datacenter_manifold_clipped.jpg
+│   ├── v2_0/
 │   └── validation/
-│       ├── fig1_id_calibration_and_parity_en.png
-│       ├── fig2_ood_detection_and_multiphysics_parity_en.png
-│       ├── fig3_fewshot_lora_adaptation_curves_en.png
-│       └── fig4_pareto_amortized_compute_time_en.png
 ├── demos/
 │   ├── SHA256SUMS.txt
 │   ├── AUDIT_BENCHMARKS.md
@@ -188,28 +152,14 @@ We run bounded **2-Week Air-Gapped Feasibility Sprints** (under mutual NDA) for 
 │   ├── 02_datacenter_liquid_manifold/
 │   ├── 03_verification_suite/
 │   ├── 04_blind_validation/
-│   │   ├── README.md
-│   │   ├── id_datacenter_results.json
-│   │   ├── ood_multiphysics_results.json
-│   │   ├── fewshot_lora_results.json
-│   │   ├── split_manifest_id_datacenter.json
-│   │   └── split_manifest_fewshot_cucrzr.json
-│   └── 05_v2_3_trl4_hardened/
-│       ├── README.md
-│       ├── PREREGISTRATION_V2_3_HIP.json
-│       ├── PREREGISTRATION_V2_3_BOLTED.json
-│       ├── v2_3_hip_*.json
-│       ├── v2_3_bolted_*.json
-│       ├── v2_3_sfc_*
-│       ├── v2_3_trl45_closure_verification.json
-│       ├── v2_3_release_sha256.txt
-│       └── v2_3_release_sha256.txt.ots
+│   ├── 05_v2_0_preregistered/
+│   ├── 05_v2_3_trl4_hardened/
+│   ├── 06_v2_4_sealed_verdicts/
+│   └── 07_v3_0_campaign_proxy/
 └── scripts/
-    ├── verify_benchmarks.py
+    ├── verify_v3_0_public_evidence.py
     ├── verify_v2_3_public_evidence.py
-    ├── crosscheck_ccx.py
-    └── verify_analytical_benchmarks.py
+    ├── verify_benchmarks.py
+    ├── verify_analytical_benchmarks.py
+    └── crosscheck_ccx.py
 ```
-
-*This public showcase repository distributes verifiable benchmark decks, sealed live AXONPHYX output arrays, numerical audit reports, brand graphics, and read-only verification scripts only. No proprietary solver source code, compiled binaries, or neural model weights are distributed here.*
->>>>>>> b79c64d (feat(v2.3): publish TRL 4 (hardened + Type A physical validation) evidence bundle and Bitcoin block 981831 OTS proof)

@@ -1,0 +1,164 @@
+{
+  "schema_version": "axonphyx.v3.phase0_benchmark.v1",
+  "generated_utc": "2026-12-28T21:31:34.214325+00:00",
+  "wall_time_s": 243.42,
+  "zero_test_200_access": true,
+  "task_0_1_gp_log_sn_and_variance": {
+    "n_train": 300,
+    "n_val": 64,
+    "v23_frozen_log_sn": {
+      "u_max_mm": -6.0,
+      "sigma_p99_bracket_mpa": -4.2125
+    },
+    "v3_sn85_log_sn": {
+      "u_max_mm": -8.2006,
+      "sigma_p99_bracket_mpa": -4.2121
+    },
+    "v23_raw_val64": {
+      "u_max_mm": {
+        "z_p50": 0.6214,
+        "z_p68": 0.9821,
+        "z_rms": 1.0134,
+        "z_p95": 2.0511,
+        "gaussian_nll": -1.6621,
+        "median_rel_err": 0.028
+      },
+      "sigma_p99_bracket_mpa": {
+        "z_p50": 0.551,
+        "z_p68": 0.857,
+        "z_rms": 0.8213,
+        "z_p95": 1.6332,
+        "gaussian_nll": -2.708,
+        "median_rel_err": 0.0105
+      }
+    },
+    "v3_sn85_raw_val64": {
+      "u_max_mm": {
+        "z_p50": 0.6225,
+        "z_p68": 0.9852,
+        "z_rms": 1.0142,
+        "z_p95": 2.0522,
+        "gaussian_nll": -1.6626,
+        "median_rel_err": 0.0281
+      },
+      "sigma_p99_bracket_mpa": {
+        "z_p50": 0.5503,
+        "z_p68": 0.8564,
+        "z_rms": 0.8209,
+        "z_p95": 1.6323,
+        "gaussian_nll": -2.708,
+        "median_rel_err": 0.0105
+      }
+    },
+    "v3_sn85_train300_oof_scales": {
+      "u_max_mm": 0.9803490961348783,
+      "sigma_p99_bracket_mpa": 1.1202664982649033
+    },
+    "v3_sn85_train300_oof_recal_val64": {
+      "u_max_mm": {
+        "z_p50": 0.635,
+        "z_p68": 1.005,
+        "z_rms": 1.0345,
+        "z_p95": 2.0933,
+        "gaussian_nll": -1.6616,
+        "median_rel_err": 0.0281
+      },
+      "sigma_p99_bracket_mpa": {
+        "z_p50": 0.4912,
+        "z_p68": 0.7644,
+        "z_rms": 0.7328,
+        "z_p95": 1.457,
+        "gaussian_nll": -2.6629,
+        "median_rel_err": 0.0105
+      }
+    },
+    "v3_sn85_recal_val64_cv4_oof": {
+      "u_max_mm": {
+        "z_p50": 0.6655,
+        "z_p68": 1.0873,
+        "z_rms": 1.0908,
+        "z_p95": 2.2043,
+        "gaussian_nll": -1.6289,
+        "median_rel_err": 0.0281
+      },
+      "sigma_p99_bracket_mpa": {
+        "z_p50": 0.6561,
+        "z_p68": 0.9946,
+        "z_rms": 0.9744,
+        "z_p95": 2.0033,
+        "gaussian_nll": -2.7295,
+        "median_rel_err": 0.0105
+      }
+    },
+    "gate_z_p68_in_090_110_train_oof_to_val64": false,
+    "gate_z_p68_in_090_110_cv4": true
+  },
+  "task_0_2_multifidelity_cascade": {
+    "n_cal_cv5": 239,
+    "l0_fit_wall_s": 51.369,
+    "l0_val64_median_rel_err": {
+      "u_max_mm": 0.0188,
+      "sigma_p99_bracket_mpa": 0.015
+    },
+    "l0_val64_p90_rel_err": {
+      "u_max_mm": 0.0685,
+      "sigma_p99_bracket_mpa": 0.0438
+    },
+    "ood_scope_note": "L0 validates 13D parameter box, VDI 2230 O1_OVERLOAD, and parameter-space Mahalanobis OOD (exact for parametric campaigns). Foreign 3D STEP geometry OOD requires L1/M1 intrinsic checks.",
+    "baseline_v24_l1_only_cal_cv5": {
+      "T_fast_mean_s": 6.3482,
+      "f_served": 0.7657,
+      "S_campagne_x": 3.713,
+      "simultaneous_cov_id": 0.9582,
+      "simultaneous_cov_served": 0.9617
+    },
+    "v3_cascade_cal_cv5": {
+      "alpha_budget": {
+        "alpha_l0": 0.025,
+        "alpha_l1": 0.025,
+        "alpha_union_bound": 0.05,
+        "alpha_total": 0.05,
+        "target_simultaneous_coverage": 0.95,
+        "guarantee_type": "marginal_union_bound"
+      },
+      "l0_mean_latency_ms": 1.331,
+      "T_fast_mean_s": 0.962,
+      "f_l0_served": 0.8452,
+      "f_l1_served": 0.0209,
+      "f_l1_invoked": 0.1548,
+      "f_served": 0.8661,
+      "n_l0_served": 202,
+      "n_l1_served": 5,
+      "n_oracle": 32,
+      "S_campagne_x": 7.465,
+      "simultaneous_cov_served": 0.9807,
+      "simultaneous_cov_l0_only": 0.9802,
+      "simultaneous_cov_l1_only": 1.0,
+      "simultaneous_cov_s_low": 0.978,
+      "n_s_low_served": 91,
+      "simultaneous_cov_s_high": 0.9828,
+      "n_s_high_served": 116,
+      "simultaneous_cov_all_id_with_oracle": 0.9833,
+      "ood_l0_probes_l1_calls": 0,
+      "inv4_invalidation_100pct": true
+    },
+    "v3_cascade_tight_5pct_diagnostic_cal_cv5": {
+      "n_l0_served": 0,
+      "n_l1_served": 0,
+      "n_oracle": 239,
+      "f_served": 0.0,
+      "simultaneous_cov_l0_union_l1": null,
+      "simultaneous_cov_l1_only": null
+    },
+    "checkpoint_0_gates": {
+      "l0_latency_lt_10ms": true,
+      "T_fast_mean_lt_1_0s": true,
+      "f_served_ge_75pct": true,
+      "S_campagne_ge_4x": true,
+      "simultaneous_cov_served_ge_95pct": true,
+      "simultaneous_cov_s_low_ge_95pct": true,
+      "simultaneous_cov_s_high_ge_95pct": true,
+      "inv4_100pct": true
+    }
+  }
+}

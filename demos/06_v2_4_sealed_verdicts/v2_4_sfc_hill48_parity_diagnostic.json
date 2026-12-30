@@ -1,0 +1,150 @@
+{
+  "schema_version": "axonphyx.v2.4.sfc_hill48_parity_diagnostic.v1",
+  "generated_utc": "2026-12-28T20:36:21.121389+00:00",
+  "wall_time_s": 658.56,
+  "prereg_root_sha256": "666316ac91a675333a10586f46539ebc65f17dbd22e4d1f71fdac567163efd22",
+  "exec_note": "Executed via scripts/v2_4_sfc_hill48_exec.py using Code_Aster 18.1 MGIS API (mfront --interface=generic + MGISBuilder.from_library + COMPOR_MFRONT) while keeping all 23/23 frozen SHA-256 digests in docs/PREREGISTRATION_V2_4.json completely untouched.",
+  "validation_classification": "MODEL_FORM_DIAGNOSTIC_NOT_BLIND_RD_TO_TD",
+  "classification_rationale": "R22 = 1.020205 is calibrated from the measured TD/RD onset force ratio at u = 0.30 mm. Accordingly, this experiment is strictly classified as a constitutive model-form and dual-solver parity diagnostic, never as a blind RD -> TD prediction.",
+  "asme_vv40_formal_certification": false,
+  "solver_capability_disclosure": {
+    "code_aster_18_1_mgis_mfront_5_1": "TRUE_3D_ORTHOTROPIC_HILL48_VOCE_NATIVE_MGIS_MFRONT",
+    "calculix_2_21_ubuntu_binary": "Standard /usr/bin/ccx 2.21 does not parse Abaqus *POTENTIAL (emits *WARNING and falls back to isotropic J2) and does not link libdl for dynamic MFront UMAT libraries. CalculiX parity is verified with 0 *ERROR / 0 *WARNING in (a) the isotropic limit R22=1.0 and (b) uniaxial TD-scaled equivalent Voce flow curve (R22 * sigma_Voce)."
+  },
+  "mesh_L2": {
+    "n_nodes": 7574,
+    "n_tets": 3562,
+    "med_nodal_identity_max_diff_mm": 7.105427357601002e-15
+  },
+  "hill48_parameters": {
+    "R11": 1.0,
+    "R22": 1.0202048010259082,
+    "R33": 1.0,
+    "R12": 1.0,
+    "R13": 1.0,
+    "R23": 1.0,
+    "F": 0.48039146014649536,
+    "G": 0.5196085398535046,
+    "H": 0.48039146014649536,
+    "L": 1.5,
+    "M": 1.5,
+    "N": 1.5
+  },
+  "hill48_parameters_tfel_mfront_lemaitre_chaboche": {
+    "H_F": 0.48039146014649536,
+    "H_G": 0.48039146014649536,
+    "H_H": 0.5196085398535046,
+    "H_L": 1.5,
+    "H_M": 1.5,
+    "H_N": 1.5,
+    "convention_ref": "TFEL/Material/Hill.hxx (Lemaitre-Chaboche cyclic permutation of Abaqus F,G,H)"
+  },
+  "abaqus_potential_card_reference": "*POTENTIAL\n1.000000, 1.020205, 1.000000, 1.000000, 1.000000, 1.000000",
+  "parity_1_isotropic_limit_ccx_vs_aster_mfront": {
+    "ccx_errors": 0,
+    "ccx_warnings": 0,
+    "aster_errors": 0,
+    "aster_warnings": 4,
+    "aster_vm_peak_mb": 2449.71,
+    "force_curve_l2_rel_err": 0.003978,
+    "force_curve_corr": 0.999999,
+    "nodal_u_l2_rel_err": 0.000216,
+    "nodal_u_corr": 1.0,
+    "invariant_1_pass": true
+  },
+  "parity_2_hill48_td_aster_mfront_vs_ccx_uniaxial_td_equiv": {
+    "ccx_errors": 0,
+    "ccx_warnings": 0,
+    "aster_errors": 0,
+    "aster_warnings": 4,
+    "aster_vm_peak_mb": 2449.44,
+    "force_curve_l2_rel_err": 0.00334,
+    "force_curve_corr": 0.999999,
+    "nodal_u_l2_rel_err": 0.000615,
+    "nodal_u_corr": 1.0,
+    "simulated_hill48_TD_over_RD_ratio_min_max": [
+      1.01977,
+      1.02091
+    ],
+    "invariant_1_pass": true
+  },
+  "model_form_diagnostic_vs_td_n5": {
+    "u_grid_mm": [
+      0.3,
+      0.37777777777777777,
+      0.45555555555555555,
+      0.5333333333333333,
+      0.6111111111111112,
+      0.6888888888888889,
+      0.7666666666666666,
+      0.8444444444444446,
+      0.9222222222222223,
+      1.0
+    ],
+    "TD_exp_D_bar_n": [
+      20722.52313435322,
+      20691.20540490444,
+      20634.941739857622,
+      20580.083871842045,
+      20574.662430092005,
+      20609.130817114572,
+      20650.23578549708,
+      20700.943408053223,
+      20748.32729959682,
+      20787.460748250385
+    ],
+    "aster_isotropic_rd_n": [
+      20270.69010342956,
+      20407.644872085628,
+      20530.324654833126,
+      20641.2705038699,
+      20740.965618333918,
+      20829.34252155587,
+      20908.25724178436,
+      20977.84561692237,
+      21038.521370098824,
+      21091.576149241304
+    ],
+    "aster_hill48_rd_n": [
+      20270.66427550023,
+      20407.60707332175,
+      20530.299219593653,
+      20641.231204711938,
+      20740.958850777002,
+      20829.326948859656,
+      20908.221335797596,
+      20977.866713121348,
+      21038.520557344313,
+      21091.548194467112
+    ],
+    "aster_hill48_td_n": [
+      20671.472326005187,
+      20815.39456523655,
+      20944.46501205053,
+      21060.87703359003,
+      21165.652253391458,
+      21258.237643549655,
+      21340.848172162518,
+      21413.874175248468,
+      21477.280019091908,
+      21532.67529921236
+    ],
+    "isotropic_vs_td_err_at_0_30mm_n": -451.83,
+    "hill48_td_vs_td_err_at_0_30mm_n": -51.05,
+    "isotropic_vs_td_err_at_1_00mm_n": 304.12,
+    "hill48_td_vs_td_err_at_1_00mm_n": 745.21,
+    "isotropic_dual_summary": {
+      "mean_rel_err_pct": 1.168,
+      "type_b_within": 9,
+      "model_form_diag_within": 5,
+      "model_form_bias_detected": true
+    },
+    "hill48_td_dual_summary": {
+      "mean_rel_err_pct": 2.459,
+      "type_b_within": 3,
+      "model_form_diag_within": 2,
+      "model_form_bias_detected": true
+    },
+    "physical_finding": "Pure Hill'48 with a single isotropic Voce hardening curve removes the u=0.30 mm yield-onset discrepancy, while increasing the u=1.00 mm overestimate because rolled Ti-6Al-4V TD exhibits a mild yield plateau and lower strain hardening than RD. Full RD+TD curve fidelity requires directional/distortional hardening beyond single-curve Hill'48."
+  }
+}

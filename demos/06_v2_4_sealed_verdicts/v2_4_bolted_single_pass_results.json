@@ -1,0 +1,61 @@
+{
+  "milestone": "V2.4_PHASE2_BOLTED_SINGLE_PASS",
+  "family": "bolted_clevis_v1_service",
+  "beacon_type": "LOCAL_SELF_SEALED_NO_EXTERNAL_BEACON",
+  "completed_utc": "2026-12-28T18:27:35Z",
+  "prereg_root_sha256": "666316ac91a675333a10586f46539ebc65f17dbd22e4d1f71fdac567163efd22",
+  "n_test_attempted": 200,
+  "n_test": 200,
+  "n_oracle_nonconvergence": 0,
+  "failed_case_ids": [],
+  "calibrator_summary": {
+    "q_low": 1.9860068086804108,
+    "q_high": 1.7862395674265854,
+    "weights": {
+      "u_max_mm": 8.532666172210416,
+      "sigma_p99_bracket_mpa": 3.0995708601966117
+    },
+    "eps_qoi": {
+      "u_max_mm": 0.01,
+      "sigma_p99_bracket_mpa": 0.08
+    },
+    "use_hetero": {
+      "u_max_mm": true,
+      "sigma_p99_bracket_mpa": true
+    }
+  },
+  "f_served_mixed": 0.785,
+  "n_served_mixed": 157,
+  "f_served_pure_rel_10pct_comparator": 0.25,
+  "escalated_by_qoi_fraction": {
+    "u_max_mm": 0.215,
+    "sigma_p99_bracket_mpa": 0.0
+  },
+  "S_campagne_mixed_vs_oracle_x": 3.879,
+  "simultaneous_cov_in_domain": 0.975,
+  "n_in_domain_valid": 200,
+  "wilson_95": [
+    0.9428,
+    0.9893
+  ],
+  "boot200_p05": 0.955,
+  "stratum_low_cov": 0.9875,
+  "stratum_high_cov": 0.9667,
+  "n_low_valid": 80,
+  "n_high_valid": 120,
+  "ood_id_far": 0.0,
+  "inv4_invalidation_100pct": true,
+  "ood_300": {
+    "n_probes": 300,
+    "flagged": 300,
+    "silent_failures": 0,
+    "cp95_ub": 0.01222
+  },
+  "verdicts": {
+    "f_served_ge_65pct": true,
+    "sim_cov_ge_94pct_and_p05_ge_91pct": true,
+    "strata_cov_ge_92pct": true,
+    "ood_300_zero_silent": true,
+    "inv4_ok": true
+  }
+}

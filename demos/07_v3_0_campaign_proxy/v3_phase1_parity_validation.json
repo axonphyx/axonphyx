@@ -1,0 +1,132 @@
+{
+  "schema_version": "axonphyx.v3.phase1_parity_validation.v1",
+  "generated_utc": "2026-12-28T22:38:37.821459+00:00",
+  "wall_time_s": 60.55,
+  "asme_vv40_formal_certification": false,
+  "deck_a_code_aster_bolted_clevis": {
+    "solver": "Code_Aster_18.1",
+    "deck_family": "bolted_clevis_m1_tie",
+    "cases": {
+      "BC-NOM": {
+        "wall_time_s": 3.918,
+        "deck_sha256": "6c6a9f933c0d281a5b79ed9298c5c74ee6b39e3f7f9b7d3a3c56462b33788c08",
+        "errors": 0,
+        "qois": {
+          "u_max_tie_mm": {
+            "adapter": 0.02568607,
+            "native": 0.02568607,
+            "rel_err": 1.0254601843469136e-12
+          },
+          "sigma_p99_bracket_tie_mpa": {
+            "adapter": 128.5929175,
+            "native": 128.5929175,
+            "rel_err": 1.2456732257313964e-12
+          },
+          "p_contact_p99_tie_mpa": {
+            "adapter": 153.88167811,
+            "native": 153.88167811,
+            "rel_err": 1.1434681843913914e-12
+          },
+          "f_bolt_step2_tie_n": {
+            "adapter": 33929.191788,
+            "native": 33929.19178803,
+            "rel_err": 9.392706595906809e-13
+          }
+        }
+      },
+      "BC-VAR": {
+        "wall_time_s": 4.045,
+        "deck_sha256": "c78102dd4cdb219e40f29677def9bc5898c25328270d8d80bf51fb59f1178de9",
+        "errors": 0,
+        "qois": {
+          "u_max_tie_mm": {
+            "adapter": 0.0222487,
+            "native": 0.0222487,
+            "rel_err": 4.631398376373044e-14
+          },
+          "sigma_p99_bracket_tie_mpa": {
+            "adapter": 111.44707942,
+            "native": 111.44707942,
+            "rel_err": 2.3411227455917524e-13
+          },
+          "p_contact_p99_tie_mpa": {
+            "adapter": 133.11661157,
+            "native": 133.11661157,
+            "rel_err": 3.0467857375762435e-13
+          },
+          "f_bolt_step2_tie_n": {
+            "adapter": 29405.29955028,
+            "native": 29405.29955028,
+            "rel_err": 5.517843969548559e-14
+          }
+        }
+      }
+    },
+    "max_rel_err": 1.2456732257313964e-12,
+    "parity_lt_1e6_pass": true,
+    "crash_recovery": {
+      "n_completed_prior": 1,
+      "n_executed_now": 1,
+      "repaired_corrupted_lines": 1,
+      "exec_counts": {
+        "BC-NOM": 1,
+        "BC-VAR": 1
+      },
+      "zero_duplicate_executions": true,
+      "temp_dirs_cleaned": true
+    }
+  },
+  "deck_b_calculix_datacenter_316l": {
+    "solver": "CalculiX_2.21",
+    "deck_family": "datacenter_316L_manifold",
+    "wall_time_s": 12.383,
+    "deck_sha256": "4105a09070bfda103139cc1c37b90b398ef038528870c008b6845732ab516274",
+    "ccx_errors": 0,
+    "ccx_warnings": 0,
+    "qois": {
+      "u_max_mm": {
+        "adapter": 0.00732884,
+        "native": 0.00732884,
+        "rel_err": 0.0
+      },
+      "sigma_max_mpa": {
+        "adapter": 101.94031999,
+        "native": 101.94031999,
+        "rel_err": 0.0
+      },
+      "sigma_p99_mpa": {
+        "adapter": 56.77834957,
+        "native": 56.77834957,
+        "rel_err": 0.0
+      },
+      "peeq_gp_max": {
+        "adapter": 0.0,
+        "native": 0.0,
+        "rel_err": 0.0
+      }
+    },
+    "max_rel_err": 0.0,
+    "parity_lt_1e6_pass": true,
+    "temp_dirs_cleaned": true
+  },
+  "inter_solver_guardrail_sfc2": {
+    "mesh": "SFC2_L2 (7574 nodes, 3562 C3D10)",
+    "med_nodal_identity_max_diff_mm": 7.105427357601002e-15,
+    "ccx_force_n": 8181.3587,
+    "aster_force_n": 8181.3604,
+    "force_rel_err": 2.0668103209980987e-07,
+    "ccx_u_max_mm": 0.20000063,
+    "aster_u_max_mm": 0.20000063,
+    "u_max_rel_err": 3.713825871304554e-10,
+    "ccx_errors": 0,
+    "ccx_warnings": 0,
+    "aster_errors": 0,
+    "inter_solver_lt_5pct_pass": true
+  },
+  "checkpoint_1_verdicts": {
+    "aster_adapter_vs_native_lt_1e6": true,
+    "aster_crash_recovery_zero_duplicates": true,
+    "ccx_adapter_vs_native_lt_1e6_zero_err_warn": true,
+    "inter_solver_ccx_vs_aster_lt_5pct": true
+  }
+}

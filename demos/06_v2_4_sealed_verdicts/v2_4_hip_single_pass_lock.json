@@ -1,0 +1,8 @@
+{
+  "family": "hip_v2",
+  "locked": true,
+  "sealed_utc": "2026-12-28T19:34:38Z",
+  "beacon_type": "LOCAL_SELF_SEALED_NO_EXTERNAL_BEACON",
+  "prereg_root_sha256": "666316ac91a675333a10586f46539ebc65f17dbd22e4d1f71fdac567163efd22",
+  "results_sha256": "ebba242b17fdda6f04d45009d3f075b2c3a381a700b021b76a5066c2d6444fe7"
+}
